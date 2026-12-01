@@ -146,9 +146,9 @@ Create a new file with content and metadata
 | Input            | Comments                                                                                                                                                                                                                                                                         | Default |
 | ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
 | Connection       | The Connection to use for Google Drive authorization.                                                                                                                                                                                                                            |         |
-| Parent Folder ID | A unique opaque ID for each folder.                                                                                                                                                                                                                                              |         |
 | File Content     | The binary or text body of the file. Images, videos, text, and PDF files can be stored in Google Drive.                                                                                                                                                                          |         |
 | File Name        | The name of the file.                                                                                                                                                                                                                                                            |         |
+| Parent Folder ID | A unique opaque ID for each folder.                                                                                                                                                                                                                                              |         |
 | Fields           | Fields to return in the response. For list operations, wrap field names in files(), e.g., files(id,name,mimeType). If unspecified, returns all fields. See [Google's fields parameter documentation](https://developers.google.com/workspace/drive/api/guides/fields-parameter). | \*      |
 
 ### Create Folder {#createfolder}
@@ -165,12 +165,12 @@ Create a directory file
 
 Create a webhook to receive notifications of changes with a Google Drive
 
-| Input           | Comments                                                                                                                                                         | Default |
-| --------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
-| Connection      | The Connection to use for Google Drive authorization.                                                                                                            |         |
-| Drive ID        | The ID of a shared drive to search for the file in. If not provided, the search will be performed across all drives. Enter 'my-drive' to search only "My Drive". |         |
-| Endpoint        | The URL where webhook notifications will be sent.                                                                                                                |         |
-| Expiration Time | The time at which the webhook will expire as a UNIX timestamp in milliseconds. Defaults to 1 hour from now, and can be set to a maximum of 1 day from now.       |         |
+| Input           | Comments                                                                                                                                                   | Default |
+| --------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
+| Connection      | The Connection to use for Google Drive authorization.                                                                                                      |         |
+| Drive ID        | The ID of the shared drive to watch for changes. Leave empty, or enter 'my-drive', to watch the user's own changes instead.                                |         |
+| Endpoint        | The URL where webhook notifications will be sent.                                                                                                          |         |
+| Expiration Time | The time at which the webhook will expire as a UNIX timestamp in milliseconds. Defaults to 1 hour from now, and can be set to a maximum of 1 day from now. |         |
 
 ### Create Webhook for File or Folder {#createfilewebhook}
 
@@ -232,11 +232,11 @@ Get the information and metadata of the user that is currently logged in
 
 Gets a file's metadata and content by ID.
 
-| Input                 | Comments                                                                                                                                  | Default |
-| --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- | ------- |
-| Connection            | The Connection to use for Google Drive authorization.                                                                                     |         |
-| File ID               | A unique opaque ID for each file. File IDs are stable throughout the life of the file, even if the file name changes.                     |         |
-| Preferred Export Type | The MIME type to export the file as. If not compatible, the first available export type will be used. Only required for non-binary files. |         |
+| Input                 | Comments                                                                                                                                                                                                                                               | Default |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------- |
+| Connection            | The Connection to use for Google Drive authorization.                                                                                                                                                                                                  |         |
+| File ID               | A unique opaque ID for each file. File IDs are stable throughout the life of the file, even if the file name changes.                                                                                                                                  |         |
+| Preferred Export Type | The MIME type to export the file as. Required for Google Workspace files (Docs, Sheets, Slides), which can only be downloaded by export, and must be one of the file's available export types (see List File's Export Types). Ignored for other files. |         |
 
 ### Get File Metadata {#getfilemetadata}
 
@@ -387,12 +387,12 @@ Search for an existing directory by Name
 
 ### Update File {#updatefile}
 
-Updates a file's content by file id
+Updates a file's name, content, or both by ID.
 
 | Input        | Comments                                                                                                                                                                                                                                                                         | Default |
 | ------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
 | Connection   | The Connection to use for Google Drive authorization.                                                                                                                                                                                                                            |         |
 | File ID      | A unique opaque ID for each file. File IDs are stable throughout the life of the file, even if the file name changes.                                                                                                                                                            |         |
-| File Content | The binary or text body of the file. Images, videos, text, and PDF files can be stored in Google Drive.                                                                                                                                                                          |         |
-| File Name    | The name of the file.                                                                                                                                                                                                                                                            |         |
+| File Content | The new binary or text body of the file. Leave empty to keep the current content and update only the file's metadata.                                                                                                                                                            |         |
+| File Name    | The new name of the file, including its extension. Leave empty to keep the current name.                                                                                                                                                                                         |         |
 | Fields       | Fields to return in the response. For list operations, wrap field names in files(), e.g., files(id,name,mimeType). If unspecified, returns all fields. See [Google's fields parameter documentation](https://developers.google.com/workspace/drive/api/guides/fields-parameter). | \*      |

@@ -120,20 +120,20 @@ Receive and validate webhook requests from Dropbox for webhooks you configure.
 
 Copy a Folder or File from one path to another
 
-| Input      | Comments                                                                        | Default |
-| ---------- | ------------------------------------------------------------------------------- | ------- |
-| Connection | The Dropbox connection to use.                                                  |         |
-| From Path  | The location of a source file within a Dropbox share. Include a leading /.      |         |
-| To Path    | The location of a destination file within a Dropbox share. Include a leading /. |         |
+| Input      | Comments                                                                                                  | Default |
+| ---------- | --------------------------------------------------------------------------------------------------------- | ------- |
+| Connection | The Dropbox connection to use.                                                                            |         |
+| From Path  | The source file or folder. Accepts a path with a leading / or a Dropbox file ID (id: or ns: prefix).      |         |
+| To Path    | The destination file or folder. Accepts a path with a leading / or a Dropbox file ID (id: or ns: prefix). |         |
 
 ### Create Folder {#createfolder}
 
 Create a Folder at the specified path
 
-| Input      | Comments                                                            | Default |
-| ---------- | ------------------------------------------------------------------- | ------- |
-| Connection | The Dropbox connection to use.                                      |         |
-| Path       | The location of a file within a Dropbox share. Include a leading /. |         |
+| Input      | Comments                                                                          | Default |
+| ---------- | --------------------------------------------------------------------------------- | ------- |
+| Connection | The Dropbox connection to use.                                                    |         |
+| Path       | The path for the new folder. Accepts a path with a leading / or an ns: reference. |         |
 
 ### Create Shared Link {#createsharedlink}
 
@@ -157,10 +157,10 @@ Create a shared link with custom settings. If no settings are given then the def
 
 Delete a Folder or File at the specified path
 
-| Input      | Comments                                                            | Default |
-| ---------- | ------------------------------------------------------------------- | ------- |
-| Connection | The Dropbox connection to use.                                      |         |
-| Path       | The location of a file within a Dropbox share. Include a leading /. |         |
+| Input      | Comments                                                                                                | Default |
+| ---------- | ------------------------------------------------------------------------------------------------------- | ------- |
+| Connection | The Dropbox connection to use.                                                                          |         |
+| Path       | The file or folder to delete. Accepts a path with a leading / or a Dropbox file ID (id: or ns: prefix). |         |
 
 ### Download File {#downloadfile}
 
@@ -169,7 +169,7 @@ Download the file (< 150MB) at the specified path
 | Input           | Comments                                                                                                                                                        | Default |
 | --------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
 | Connection      | The Dropbox connection to use.                                                                                                                                  |         |
-| Path            | The location of a file within a Dropbox share. Include a leading /.                                                                                             |         |
+| Path            | The file to download. Accepts a path with a leading / or a Dropbox file ID (id:, rev:, or ns: prefix).                                                          |         |
 | Download as Zip | Download a folder from the user's Dropbox, as a zip file. The folder must be less than 20 GB in size and any single file within must be less than 4 GB in size. | false   |
 
 ### Export File {#exportfile}
@@ -204,12 +204,12 @@ Get the status of a file download from a URL to Dropbox
 
 Return the lock metadata for the given list of paths
 
-| Input          | Comments                                                                                                             | Default         |
-| -------------- | -------------------------------------------------------------------------------------------------------------------- | --------------- |
-| Connection     | The Dropbox connection to use.                                                                                       |                 |
-| Team Member ID | Used to specify the user to act on behalf of.                                                                        |                 |
-| File Path      | The paths of the files to act on. Each path must include a leading /. Supply this input, Dynamic Paths, or both.     | <code>[]</code> |
-| Dynamic Paths  | A list of file paths referenced from a previous step, each with a leading /. Supply this input, File Paths, or both. |                 |
+| Input          | Comments                                                                                                                                                                           | Default         |
+| -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------- |
+| Connection     | The Dropbox connection to use.                                                                                                                                                     |                 |
+| Team Member ID | Used to specify the user to act on behalf of.                                                                                                                                      |                 |
+| File Path      | The paths of the files to act on. Each entry accepts a path with a leading / or a Dropbox file ID (id: or ns: prefix). Supply this input, Dynamic Paths, or both.                  | <code>[]</code> |
+| Dynamic Paths  | A list of file paths referenced from a previous step. Each entry accepts a path with a leading / or a Dropbox file ID (id: or ns: prefix). Supply this input, File Paths, or both. |                 |
 
 ### Get Metadata for File or Folder {#getmetadata}
 
@@ -275,11 +275,11 @@ Get Team Members by Member ID, External ID, or Email
 
 Get a temporary link to stream content of a file.
 
-| Input          | Comments                                               | Default |
-| -------------- | ------------------------------------------------------ | ------- |
-| Connection     | The Dropbox connection to use.                         |         |
-| Path           | The path of the file to generate a temporary link for. |         |
-| Team Member ID | Used to specify the user to act on behalf of.          |         |
+| Input          | Comments                                                                                                                    | Default |
+| -------------- | --------------------------------------------------------------------------------------------------------------------------- | ------- |
+| Connection     | The Dropbox connection to use.                                                                                              |         |
+| Path           | The file to generate a temporary link for. Accepts a path with a leading / or a Dropbox file ID (id:, rev:, or ns: prefix). |         |
+| Team Member ID | Used to specify the user to act on behalf of.                                                                               |         |
 
 ### Get Temporary Upload Link {#gettemporaryuploadlink}
 
@@ -365,22 +365,22 @@ List team folders.
 
 Lock the files at the given paths
 
-| Input          | Comments                                                                                                             | Default         |
-| -------------- | -------------------------------------------------------------------------------------------------------------------- | --------------- |
-| Connection     | The Dropbox connection to use.                                                                                       |                 |
-| Team Member ID | Used to specify the user to act on behalf of.                                                                        |                 |
-| File Path      | The paths of the files to act on. Each path must include a leading /. Supply this input, Dynamic Paths, or both.     | <code>[]</code> |
-| Dynamic Paths  | A list of file paths referenced from a previous step, each with a leading /. Supply this input, File Paths, or both. |                 |
+| Input          | Comments                                                                                                                                                                           | Default         |
+| -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------- |
+| Connection     | The Dropbox connection to use.                                                                                                                                                     |                 |
+| Team Member ID | Used to specify the user to act on behalf of.                                                                                                                                      |                 |
+| File Path      | The paths of the files to act on. Each entry accepts a path with a leading / or a Dropbox file ID (id: or ns: prefix). Supply this input, Dynamic Paths, or both.                  | <code>[]</code> |
+| Dynamic Paths  | A list of file paths referenced from a previous step. Each entry accepts a path with a leading / or a Dropbox file ID (id: or ns: prefix). Supply this input, File Paths, or both. |                 |
 
 ### Move Object {#moveobject}
 
 Move a Folder or File from one path to another
 
-| Input      | Comments                                                                        | Default |
-| ---------- | ------------------------------------------------------------------------------- | ------- |
-| Connection | The Dropbox connection to use.                                                  |         |
-| From Path  | The location of a source file within a Dropbox share. Include a leading /.      |         |
-| To Path    | The location of a destination file within a Dropbox share. Include a leading /. |         |
+| Input      | Comments                                                                                                  | Default |
+| ---------- | --------------------------------------------------------------------------------------------------------- | ------- |
+| Connection | The Dropbox connection to use.                                                                            |         |
+| From Path  | The source file or folder. Accepts a path with a leading / or a Dropbox file ID (id: or ns: prefix).      |         |
+| To Path    | The destination file or folder. Accepts a path with a leading / or a Dropbox file ID (id: or ns: prefix). |         |
 
 ### Raw Request {#rawrequest}
 
@@ -472,13 +472,13 @@ Share a folder with collaborators. Most sharing will be completed synchronously.
 
 Unlock the files at the given paths
 
-| Input          | Comments                                                                                                                                                                        | Default         |
-| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------- |
-| Connection     | The Dropbox connection to use.                                                                                                                                                  |                 |
-| Team User Type | The team member context the request runs as: Admin acts with team admin privileges, User acts as the member themselves. This takes effect only when Team Member ID is also set. |                 |
-| Team Member ID | The ID of the team member. Required if Team User Type is set                                                                                                                    |                 |
-| File Path      | The paths of the files to act on. Each path must include a leading /. Supply this input, Dynamic Paths, or both.                                                                | <code>[]</code> |
-| Dynamic Paths  | A list of file paths referenced from a previous step, each with a leading /. Supply this input, File Paths, or both.                                                            |                 |
+| Input          | Comments                                                                                                                                                                           | Default         |
+| -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------- |
+| Connection     | The Dropbox connection to use.                                                                                                                                                     |                 |
+| Team User Type | The team member context the request runs as: Admin acts with team admin privileges, User acts as the member themselves. This takes effect only when Team Member ID is also set.    |                 |
+| Team Member ID | The ID of the team member. Required if Team User Type is set                                                                                                                       |                 |
+| File Path      | The paths of the files to act on. Each entry accepts a path with a leading / or a Dropbox file ID (id: or ns: prefix). Supply this input, Dynamic Paths, or both.                  | <code>[]</code> |
+| Dynamic Paths  | A list of file paths referenced from a previous step. Each entry accepts a path with a leading / or a Dropbox file ID (id: or ns: prefix). Supply this input, File Paths, or both. |                 |
 
 ### Unshare File {#unsharefile}
 
@@ -510,5 +510,5 @@ Upload a file to the specified path
 | Input         | Comments                                                                                                                                           | Default |
 | ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
 | Connection    | The Dropbox connection to use.                                                                                                                     |         |
-| Path          | The location of a file within a Dropbox share. Include a leading /.                                                                                |         |
+| Path          | The destination path for the uploaded file. Accepts a path with a leading / or a Dropbox file ID (id: or ns: prefix).                              |         |
 | File Contents | The contents to write to a file. This can be a string of text, it can be binary data (like an image or PDF) that was generated in a previous step. |         |
