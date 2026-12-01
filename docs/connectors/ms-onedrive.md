@@ -270,7 +270,7 @@ Returns a list of all drives available to the given user.
 
 ### List Files Shared With Me (Deprecation Notice) {#listsharedfiles}
 
-Returns all files shared with the current account. Deprecated: the underlying Microsoft Graph endpoint is degraded and scheduled for removal around November 2026, and may return incomplete results. Use the "List Shared" action instead.
+Returns all files shared with the current account. Deprecated: the underlying Microsoft Graph endpoint is degraded and scheduled for removal around November 2026, and may return incomplete results.
 
 | Input      | Comments                                                                                                                                               | Default |
 | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ | ------- |
@@ -317,9 +317,9 @@ Returns a list of all drives available to the current user.
 | Page Limit | The maximum number of results to return per page.                                                                                                      |         |
 | Page Token | The $skiptoken value from the @odata.nextLink of a previous response, used to retrieve the next page of results.                                       |         |
 
-### List Shared {#listshared}
+### List Shared (Deprecated) {#listshared}
 
-Lists shared items in SharePoint or OneDrive.
+Lists shared items in SharePoint or OneDrive. Deprecated: Microsoft Graph stops returning data from this endpoint after November 2026; after that the action returns an empty list rather than an error.
 
 | Input      | Comments                                  | Default |
 | ---------- | ----------------------------------------- | ------- |
@@ -378,6 +378,7 @@ Sends a raw HTTP request to Microsoft OneDrive.
 | Retry On All Errors     | If true, retries on all erroneous responses regardless of type. This is helpful when retrying after HTTP 429 or other 3xx or 4xx errors. Otherwise, only retries on HTTP 5xx and network errors.                     | false           |
 | Max Retry Count         | The maximum number of retries to attempt. Specify 0 for no retries.                                                                                                                                                  | 0               |
 | Use Exponential Backoff | Specifies whether to use a pre-defined exponential backoff strategy for retries. When enabled, 'Retry Delay (ms)' is ignored.                                                                                        | false           |
+| Include Full Response   | When true, returns the response status and headers alongside the data, and the response body moves to data.data.                                                                                                     | false           |
 
 ### Renew Subscription {#renewsubscription}
 
@@ -411,13 +412,13 @@ Finds the information and metadata of an existing user.
 
 Updates the information and metadata of a given file.
 
-| Input           | Comments                                                                                      | Default         |
-| --------------- | --------------------------------------------------------------------------------------------- | --------------- |
-| Connection      | The Microsoft OneDrive connection to use.                                                     |                 |
-| File Location   | Provide a leading slash, followed by the location and name of the file.                       |                 |
-| New File Name   | The new name for the file.                                                                    |                 |
-| New File Path   | The path to the desired SharePoint resource. The root directory does not need to be included. |                 |
-| Optional Values | Optional key-value pairs to include in the request body.                                      | <code>[]</code> |
+| Input           | Comments                                                                                                              | Default         |
+| --------------- | --------------------------------------------------------------------------------------------------------------------- | --------------- |
+| Connection      | The Microsoft OneDrive connection to use.                                                                             |                 |
+| File Location   | Provide a leading slash, followed by the location and name of the file.                                               |                 |
+| New File Name   | The new name for the file.                                                                                            |                 |
+| New File Path   | The destination folder path, starting with a forward slash (/). The /drive/root: prefix does not need to be included. |                 |
+| Optional Values | Optional key-value pairs to include in the request body.                                                              | <code>[]</code> |
 
 ### Upload File {#uploadfile}
 

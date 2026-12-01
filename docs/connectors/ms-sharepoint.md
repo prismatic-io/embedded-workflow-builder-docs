@@ -16,7 +16,7 @@ This component was built using the [Microsoft Graph Rest API v1.0](https://learn
 
 ### Certificate Credentials {#certificatecredentials}
 
-Authenticates actions in all Microsoft's Graph API services.
+Authenticates requests to Microsoft Graph API services.
 
 #### Prerequisites
 
@@ -100,19 +100,19 @@ Or for RSA keys:
 -----END RSA PRIVATE KEY-----
 ```
 
-| Input                       | Comments                                                                                                                                                                                                                             | Default                              |
-| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------ |
-| Base URL                    | The base URL for the Microsoft Graph API. Depending on your cloud environment, you can choose the correct one [here](https://learn.microsoft.com/en-us/graph/deployments#microsoft-graph-and-graph-explorer-service-root-endpoints). | https://graph.microsoft.com          |
-| Microsoft Entra ID Endpoint | The Microsoft Entra ID endpoint for the Microsoft Graph API. You can find this in the Azure portal or [here](https://learn.microsoft.com/en-us/graph/deployments#app-registration-and-token-service-root-endpoints).                 | https://login.microsoftonline.com    |
-| Tenant                      | The tenant ID or name for the Microsoft Graph API. This is the ID or name of the tenant that you are connecting to.                                                                                                                  |                                      |
-| Client ID                   | Client Id of your Azure application.                                                                                                                                                                                                 |                                      |
-| Private Certificate         | Your X.509 private certificate.                                                                                                                                                                                                      |                                      |
-| Certificate Thumbprint      | Thumbprint of the certificate.                                                                                                                                                                                                       |                                      |
-| Scopes                      | Microsoft Graph API Scopes.                                                                                                                                                                                                          | https://graph.microsoft.com/.default |
+| Input                       | Comments                                                                                                                                                                                                                                                   | Default                              |
+| --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------ |
+| Base URL                    | The base URL for the Microsoft Graph API, which depends on the cloud environment. See [Microsoft Graph service root endpoints](https://learn.microsoft.com/en-us/graph/deployments#microsoft-graph-and-graph-explorer-service-root-endpoints).             | https://graph.microsoft.com          |
+| Microsoft Entra ID Endpoint | The Microsoft Entra ID endpoint for the Microsoft Graph API. Find it in the Azure portal or in [app registration and token service root endpoints](https://learn.microsoft.com/en-us/graph/deployments#app-registration-and-token-service-root-endpoints). | https://login.microsoftonline.com    |
+| Tenant                      | The ID or name of the Microsoft Entra tenant to connect to.                                                                                                                                                                                                |                                      |
+| Client ID                   | The client ID of the Azure application.                                                                                                                                                                                                                    |                                      |
+| Private Certificate         | The X.509 private certificate.                                                                                                                                                                                                                             |                                      |
+| Certificate Thumbprint      | Thumbprint of the certificate.                                                                                                                                                                                                                             |                                      |
+| Scopes                      | Microsoft Graph API Scopes.                                                                                                                                                                                                                                | https://graph.microsoft.com/.default |
 
 ### OAuth 2.0 Authorization Code {#sharepointtemplatedoauth}
 
-Authenticates actions in all Microsoft's Graph API services.
+Authenticates requests to Microsoft Graph API services.
 
 <Vimeo video="907604023" />
 
@@ -189,18 +189,18 @@ Navigate to the following URL, replacing `{tenant}` with the Directory tenant ID
 This connection uses OAuth 2.0, a common authentication mechanism for integrations.
 Read about how OAuth 2.0 works [here](../oauth2.md).
 
-| Input                               | Comments                                                                                                                                                                                                                                                                                 | Default                                             |
-| ----------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------- |
-| Base URL                            | The base URL for the Microsoft Graph API. Depending on your cloud environment, you can choose the correct one [here](https://learn.microsoft.com/en-us/graph/deployments#microsoft-graph-and-graph-explorer-service-root-endpoints).                                                     | https://graph.microsoft.com                         |
-| Tenant URL                          | The tenant URL for the Microsoft Graph API. This is the URL of the tenant that you are connecting to. You can find this in the Azure portal or [here](https://learn.microsoft.com/en-us/entra/identity-platform/authentication-national-cloud#microsoft-entra-authentication-endpoints). | login.microsoftonline.com/common                    |
-| Scopes                              | Microsoft Graph API permission scopes are set on the OAuth application.                                                                                                                                                                                                                  | Sites.ReadWrite.All Sites.Manage.All offline_access |
-| Client ID                           | Client Id of your Azure application.                                                                                                                                                                                                                                                     |                                                     |
-| Client secret value                 | Client Secret generated under 'Certificates & Secrets' in your Azure application.                                                                                                                                                                                                        |                                                     |
-| Additional Authorization Parameters | Query string parameters to append to the OAuth authorization URL. Common parameters include `prompt=consent` to force the consent screen or `login_hint=user@example.com` to pre-fill the login email.                                                                                   |                                                     |
+| Input                               | Comments                                                                                                                                                                                                                                                             | Default                                             |
+| ----------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------- |
+| Base URL                            | The base URL for the Microsoft Graph API, which depends on the cloud environment. See [Microsoft Graph service root endpoints](https://learn.microsoft.com/en-us/graph/deployments#microsoft-graph-and-graph-explorer-service-root-endpoints).                       | https://graph.microsoft.com                         |
+| Tenant URL                          | The URL of the Microsoft Entra tenant to connect to. Find it in the Azure portal or in [Microsoft Entra authentication endpoints](https://learn.microsoft.com/en-us/entra/identity-platform/authentication-national-cloud#microsoft-entra-authentication-endpoints). | login.microsoftonline.com/common                    |
+| Scopes                              | Microsoft Graph API permission scopes are set on the OAuth application.                                                                                                                                                                                              | Sites.ReadWrite.All Sites.Manage.All offline_access |
+| Client ID                           | The client ID of the Azure application.                                                                                                                                                                                                                              |                                                     |
+| Client secret value                 | The client secret generated under 'Certificates & Secrets' in the Azure application.                                                                                                                                                                                 |                                                     |
+| Additional Authorization Parameters | Query string parameters to append to the OAuth authorization URL. Common parameters include `prompt=consent` to force the consent screen or `login_hint=user@example.com` to pre-fill the login email.                                                               |                                                     |
 
 ### OAuth 2.0 Client Credentials {#oauthclientcredentials}
 
-Authenticates actions in all Microsoft's Graph API services.
+Authenticates requests to Microsoft Graph API services.
 
 #### Prerequisites
 
@@ -256,14 +256,14 @@ Create a connection of type **OAuth 2.0 Client Credentials**:
 This connection uses OAuth 2.0, a common authentication mechanism for integrations.
 Read about how OAuth 2.0 works [here](../oauth2.md).
 
-| Input                       | Comments                                                                                                                                                                                                                             | Default                              |
-| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------ |
-| Base URL                    | The base URL for the Microsoft Graph API. Depending on your cloud environment, you can choose the correct one [here](https://learn.microsoft.com/en-us/graph/deployments#microsoft-graph-and-graph-explorer-service-root-endpoints). | https://graph.microsoft.com          |
-| Microsoft Entra ID Endpoint | The Microsoft Entra ID endpoint for the Microsoft Graph API. You can find this in the Azure portal or [here](https://learn.microsoft.com/en-us/graph/deployments#app-registration-and-token-service-root-endpoints).                 | https://login.microsoftonline.com    |
-| Tenant                      | The tenant ID or name for the Microsoft Graph API. This is the ID or name of the tenant that you are connecting to.                                                                                                                  |                                      |
-| Client ID                   | Client Id of your Azure application.                                                                                                                                                                                                 |                                      |
-| Client Secret               | Client Secret generated under 'Certificates & Secrets' in your Azure application.                                                                                                                                                    |                                      |
-| Scopes                      | Microsoft Graph API Scopes.                                                                                                                                                                                                          | https://graph.microsoft.com/.default |
+| Input                       | Comments                                                                                                                                                                                                                                                   | Default                              |
+| --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------ |
+| Base URL                    | The base URL for the Microsoft Graph API, which depends on the cloud environment. See [Microsoft Graph service root endpoints](https://learn.microsoft.com/en-us/graph/deployments#microsoft-graph-and-graph-explorer-service-root-endpoints).             | https://graph.microsoft.com          |
+| Microsoft Entra ID Endpoint | The Microsoft Entra ID endpoint for the Microsoft Graph API. Find it in the Azure portal or in [app registration and token service root endpoints](https://learn.microsoft.com/en-us/graph/deployments#app-registration-and-token-service-root-endpoints). | https://login.microsoftonline.com    |
+| Tenant                      | The ID or name of the Microsoft Entra tenant to connect to.                                                                                                                                                                                                |                                      |
+| Client ID                   | The client ID of the Azure application.                                                                                                                                                                                                                    |                                      |
+| Client Secret               | The client secret generated under 'Certificates & Secrets' in the Azure application.                                                                                                                                                                       |                                      |
+| Scopes                      | Microsoft Graph API Scopes.                                                                                                                                                                                                                                | https://graph.microsoft.com/.default |
 
 ### OAuth 2.0 (Deprecated) {#oauth}
 
@@ -691,9 +691,9 @@ Return all items inside the given site list.
 | Page Token    | The token for the desired page from a previous response.                    |         |
 | Opt In Fields | Comma-separated list of fields to return. Overrides the default result set. |         |
 
-### List Shared Documents {#listshareddocuments}
+### List Shared Documents (Deprecated) {#listshareddocuments}
 
-Lists documents shared with the user.
+Lists documents shared with the user. Deprecated: Microsoft Graph stops returning data from this endpoint after November 2026; after that the action returns an empty list rather than an error.
 
 | Input      | Comments                                    | Default |
 | ---------- | ------------------------------------------- | ------- |
@@ -764,6 +764,7 @@ Send raw HTTP request to Microsoft SharePoint.
 | Retry On All Errors     | If true, retries on all erroneous responses regardless of type. This is helpful when retrying after HTTP 429 or other 3xx or 4xx errors. Otherwise, only retries on HTTP 5xx and network errors.                                             | false           |
 | Max Retry Count         | The maximum number of retries to attempt. Specify 0 for no retries.                                                                                                                                                                          | 0               |
 | Use Exponential Backoff | Specifies whether to use a pre-defined exponential backoff strategy for retries. When enabled, 'Retry Delay (ms)' is ignored.                                                                                                                | false           |
+| Include Full Response   | When true, returns the response status and headers alongside the data, and the response body moves to data.data.                                                                                                                             | false           |
 
 ### Rename Folder {#renamefolder}
 
@@ -790,6 +791,16 @@ Extend the expiration date of an existing SharePoint subscription.
 ### Search Items {#searchitems}
 
 Search for items across all drives in a SharePoint site.
+
+| Input      | Comments                                           | Default |
+| ---------- | -------------------------------------------------- | ------- |
+| Connection | The Microsoft SharePoint connection to use.        |         |
+| Site ID    | Provide the id of the site to search the items in. |         |
+| Query      | Provide the query to search for items by name.     |         |
+
+### Search Items by Drive {#searchitemsbydrive}
+
+Search for items across all drives in a SharePoint site, returning each drive's ID and name with its matches.
 
 | Input      | Comments                                           | Default |
 | ---------- | -------------------------------------------------- | ------- |
