@@ -114,6 +114,8 @@ Read about how OAuth 2.0 works [here](../oauth2.md).
 
 Receive resource change notifications from Microsoft Intune. Handles URL validation challenges automatically and manages webhook subscriptions on deploy and deletion.
 
+> **Creates webhook:** This trigger configures a webhook in Microsoft Intune when your %WORKFLOW% is enabled.
+
 | Input                | Comments                                                                                                                                                                                                                                                                                                                                                        | Default         |
 | -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------- |
 | Connection           | The Microsoft Intune connection to use.                                                                                                                                                                                                                                                                                                                         |                 |

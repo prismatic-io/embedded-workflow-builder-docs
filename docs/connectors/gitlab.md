@@ -171,6 +171,8 @@ Receive events from a manually configured GitLab webhook, branching by event typ
 
 Receive project event notifications from GitLab. Automatically creates and manages a webhook in each selected project for the selected events when the instance is deployed, and removes the webhooks when the instance is deleted.
 
+> **Creates webhook:** This trigger configures a webhook in GitLab when your %WORKFLOW% is enabled.
+
 | Input         | Comments                                                                                                                                                                                                                           | Default         |
 | ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------- |
 | Connection    | The GitLab connection to use.                                                                                                                                                                                                      |                 |

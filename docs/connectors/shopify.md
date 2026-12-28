@@ -188,6 +188,8 @@ Read about how OAuth 2.0 works [here](../oauth2.md).
 
 Receive event notifications from Shopify. Automatically creates and manages a webhook subscription for selected event topics when the instance is deployed, and removes the subscription when the instance is deleted.
 
+> **Creates webhook:** This trigger configures a webhook in Shopify when your %WORKFLOW% is enabled.
+
 | Input         | Comments                                                                    | Default         |
 | ------------- | --------------------------------------------------------------------------- | --------------- |
 | Connection    | The Shopify connection to use.                                              |                 |

@@ -82,6 +82,8 @@ Retrieves existing and ongoing shipments for a specified ShipStation account. Lo
 
 Receive webhook event notifications from ShipStation. Automatically creates and manages a webhook subscription for the selected event type when the instance is deployed, and removes the subscription when the instance is deleted.
 
+> **Creates webhook:** This trigger configures a webhook in ShipStation when your %WORKFLOW% is enabled.
+
 | Input         | Comments                                                                                           | Default |
 | ------------- | -------------------------------------------------------------------------------------------------- | ------- |
 | Connection    | The ShipStation connection to use.                                                                 |         |

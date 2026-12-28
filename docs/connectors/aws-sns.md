@@ -179,6 +179,8 @@ Receive and validate webhook requests from SNS for manually configured webhook s
 
 Receive notifications from an SNS topic. Automatically creates and manages a topic subscription when the instance is deployed, and removes the subscription when the instance is deleted.
 
+> **Creates webhook:** This trigger configures a webhook in Amazon SNS when your %WORKFLOW% is enabled.
+
 | Input         | Comments                                                                                                                       | Default |
 | ------------- | ------------------------------------------------------------------------------------------------------------------------------ | ------- |
 | Parse Message | When enabled, the message from SNS will be parsed as JSON and returned. When disabled, it will be passed as received.          | false   |

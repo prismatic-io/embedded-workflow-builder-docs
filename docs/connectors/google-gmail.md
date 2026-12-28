@@ -191,6 +191,8 @@ For more information on Gmail API scopes, refer to the [Gmail API documentation]
 
 Receive mailbox event notifications from Gmail. Automatically creates and manages a Push Notifications subscription for mailbox events when the instance is deployed, and removes the subscription when the instance is deleted.
 
+> **Creates webhook:** This trigger configures a webhook in Gmail when your %WORKFLOW% is enabled.
+
 | Input           | Comments                                                                                                                                                                                                                                                     | Default         |
 | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------- |
 | Connection      | The connection to use for Gmail authorization.                                                                                                                                                                                                               |                 |

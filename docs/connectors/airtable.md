@@ -128,6 +128,8 @@ Store the token securely. Personal access tokens do not expire but can be revoke
 
 Receive base change notifications from Airtable. Automatically creates and manages a webhook subscription when the instance is deployed, and removes the subscription when the instance is deleted.
 
+> **Creates webhook:** This trigger configures a webhook in Airtable when your %WORKFLOW% is enabled.
+
 | Input               | Comments                                                                                                         | Default                    |
 | ------------------- | ---------------------------------------------------------------------------------------------------------------- | -------------------------- |
 | Connection          | The Airtable connection to use.                                                                                  |                            |

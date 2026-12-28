@@ -165,6 +165,8 @@ Read about how OAuth 2.0 works [here](../oauth2.md).
 
 Receive group change notifications from Microsoft Entra ID. Automatically creates and manages a webhook subscription for groups when the instance is deployed, and removes the subscription when the instance is deleted.
 
+> **Creates webhook:** This trigger configures a webhook in Microsoft Entra ID when your %WORKFLOW% is enabled.
+
 | Input                | Comments                                                                                                                                                                                                          | Default         |
 | -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------- |
 | Connection           | The Microsoft Entra ID connection to use.                                                                                                                                                                         |                 |
@@ -174,6 +176,8 @@ Receive group change notifications from Microsoft Entra ID. Automatically create
 ### User Changes {#usertrigger}
 
 Receive user change notifications from Microsoft Entra ID. Automatically creates and manages a webhook subscription for users when the instance is deployed, and removes the subscription when the instance is deleted.
+
+> **Creates webhook:** This trigger configures a webhook in Microsoft Entra ID when your %WORKFLOW% is enabled.
 
 | Input                | Comments                                                                                                                                                                                                          | Default         |
 | -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------- |

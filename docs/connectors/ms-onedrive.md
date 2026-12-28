@@ -100,6 +100,8 @@ Read about how OAuth 2.0 works [here](../oauth2.md).
 
 Receive webhook notifications from OneDrive drives. Automatically creates and manages a webhook subscription when the instance is deployed, and removes the subscription when the instance is deleted. Supports scheduled renewal to keep the subscription active.
 
+> **Creates webhook:** This trigger configures a webhook in Microsoft OneDrive when your %WORKFLOW% is enabled.
+
 | Input                | Comments                                                                                                                                                                                                                                                  | Default        |
 | -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------- |
 | Connection           | The Microsoft OneDrive connection to use.                                                                                                                                                                                                                 |                |

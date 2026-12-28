@@ -106,6 +106,8 @@ Read about how OAuth 2.0 works [here](../oauth2.md).
 
 Manages DocuSign Connect webhook subscriptions for your instance. On instance deploy, this trigger creates a Connect configuration for the selected events. On instance deletion, it removes the configuration.
 
+> **Creates webhook:** This trigger configures a webhook in DocuSign when your %WORKFLOW% is enabled.
+
 | Input         | Comments                                                                                                                                                                                                              | Default         |
 | ------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------- |
 | Connect Key   | This key is used to create the HMAC hash that DocuSign will send along with the message. See [setting up HMAC](https://developers.docusign.com/platform/webhooks/connect/setting-up-hmac/) for how to generate a key. |                 |

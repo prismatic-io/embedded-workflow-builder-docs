@@ -69,6 +69,8 @@ Retrieves existing and ongoing records for a selected Tableau resource type. Loa
 
 Receive event notifications from Tableau. Automatically creates and manages a webhook subscription for the selected events when the instance is deployed, and removes the subscription when the instance is deleted.
 
+> **Creates webhook:** This trigger configures a webhook in Tableau when your %WORKFLOW% is enabled.
+
 | Input          | Comments                                                     | Default         |
 | -------------- | ------------------------------------------------------------ | --------------- |
 | Connection     |                                                              |                 |

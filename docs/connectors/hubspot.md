@@ -313,6 +313,8 @@ Selecting an object type that needs a scope the app has not authorized prompts f
 
 Receive CRM event notifications from HubSpot. Automatically creates and manages a webhook subscription for selected event types when the instance is deployed, and removes the subscription when the instance is deleted.
 
+> **Creates webhook:** This trigger configures a webhook in HubSpot when your %WORKFLOW% is enabled.
+
 | Input                      | Comments                                                                                                                                                                                                        | Default         |
 | -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------- |
 | Connection                 | The connection to use for authenticating requests to HubSpot.                                                                                                                                                   |                 |

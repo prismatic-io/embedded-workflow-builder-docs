@@ -185,6 +185,8 @@ For any additional setup information, refer to the [Meta Ads Docs](https://devel
 
 Receive data from the Ad Account in real time with webhook subscriptions.
 
+> **Creates webhook:** This trigger configures a webhook in Meta Ads when your %WORKFLOW% is enabled.
+
 | Input                     | Comments                                                                                          | Default         |
 | ------------------------- | ------------------------------------------------------------------------------------------------- | --------------- |
 | Connection                | This connection must be a Meta Ads Client Credentials connection to be able to use webhooks APIs. |                 |
@@ -196,6 +198,8 @@ Receive data from the Ad Account in real time with webhook subscriptions.
 ### Page {#metaadspagetrigger}
 
 Receive data from the Page in real time with webhook subscriptions.
+
+> **Creates webhook:** This trigger configures a webhook in Meta Ads when your %WORKFLOW% is enabled.
 
 | Input               | Comments                                                                                          | Default         |
 | ------------------- | ------------------------------------------------------------------------------------------------- | --------------- |

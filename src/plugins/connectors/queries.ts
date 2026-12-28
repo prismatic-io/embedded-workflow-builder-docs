@@ -24,6 +24,7 @@ interface Trigger {
   key: string;
   label: string;
   description: string;
+  hasWebhookCreateFunction: boolean;
   inputs: { nodes: Input[] };
 }
 
@@ -86,6 +87,7 @@ const componentFragment = `
         key
         label
         description
+        hasWebhookCreateFunction
         inputs {
           nodes {
             key

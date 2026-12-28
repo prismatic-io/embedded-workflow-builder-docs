@@ -90,6 +90,8 @@ Read about how OAuth 2.0 works [here](../oauth2.md).
 
 Receive list event notifications from Mailchimp. Automatically creates and manages a webhook subscription for selected event types when the instance is deployed, and removes the subscription when the instance is deleted.
 
+> **Creates webhook:** This trigger configures a webhook in Mailchimp when your %WORKFLOW% is enabled.
+
 | Input      | Comments                                                                                                                                                     | Default         |
 | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------- |
 | Connection | The Mailchimp connection to use.                                                                                                                             |                 |
