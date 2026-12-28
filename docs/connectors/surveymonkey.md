@@ -146,6 +146,8 @@ Retrieves existing and ongoing survey responses from SurveyMonkey. Load history 
 
 Receive real-time notifications for SurveyMonkey events. Automatically creates and manages a webhook subscription when the instance is deployed, and removes the subscription when the instance is deleted.
 
+> **Creates webhook:** This trigger configures a webhook in SurveyMonkey when your %WORKFLOW% is enabled.
+
 | Input       | Comments                                                               | Default         |
 | ----------- | ---------------------------------------------------------------------- | --------------- |
 | Connection  | The SurveyMonkey connection to use.                                    |                 |

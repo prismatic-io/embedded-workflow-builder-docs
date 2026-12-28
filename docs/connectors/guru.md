@@ -49,6 +49,8 @@ Retrieves existing and ongoing Cards from Guru. Load history once, check for cha
 
 Manages Guru webhook subscriptions for your instance. On instance deploy, this trigger creates a webhook subscription in Guru (or reuses an existing one with matching URL and events). On instance deletion, it removes the subscription. The trigger validates incoming webhook requests and handles all webhook lifecycle management automatically.
 
+> **Creates webhook:** This trigger configures a webhook in Guru when your %WORKFLOW% is enabled.
+
 | Input         | Comments                                                                                                             | Default                                       |
 | ------------- | -------------------------------------------------------------------------------------------------------------------- | --------------------------------------------- |
 | Connection    |                                                                                                                      |                                               |

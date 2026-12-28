@@ -130,6 +130,8 @@ Checks for newly enrolled mobile devices in Jamf Pro on a configured schedule.
 
 Subscribe to Jamf Pro events. On deploy, this trigger creates a webhook in Jamf Pro for each selected event (secured with a generated authentication header) and removes them when the instance is deleted. Incoming requests are validated against that header.
 
+> **Creates webhook:** This trigger configures a webhook in Jamf when your %WORKFLOW% is enabled.
+
 | Input      | Comments                                                                        | Default                        |
 | ---------- | ------------------------------------------------------------------------------- | ------------------------------ |
 | Connection | The Jamf Pro connection to use.                                                 |                                |

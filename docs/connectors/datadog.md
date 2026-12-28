@@ -102,6 +102,8 @@ Read about how OAuth 2.0 works [here](../oauth2.md).
 
 Receive Datadog monitor alert notifications via webhook. Automatically registers a webhook in Datadog on deploy and removes it on delete.
 
+> **Creates webhook:** This trigger configures a webhook in Datadog when your %WORKFLOW% is enabled.
+
 | Input          | Comments                                                                                                                                              | Default |
 | -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
 | Connection     | The Datadog connection to use for authentication.                                                                                                     |         |

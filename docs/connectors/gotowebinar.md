@@ -65,6 +65,8 @@ Retrieves existing and ongoing registrants for a specified GoTo Webinar webinar.
 
 Receive event notifications from GoTo Webinar. Automatically creates and manages a webhook subscription for the selected event when the instance is deployed, and removes the subscription when the instance is deleted.
 
+> **Creates webhook:** This trigger configures a webhook in GoTo Webinar when your %WORKFLOW% is enabled.
+
 | Input         | Comments                                            | Default |
 | ------------- | --------------------------------------------------- | ------- |
 | Connection    |                                                     |         |

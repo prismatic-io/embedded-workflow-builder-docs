@@ -402,6 +402,8 @@ Checks for new and updated items in a specified SharePoint drive on a configured
 
 Receive webhook notifications from SharePoint drives. Automatically creates and manages a webhook subscription when the instance is deployed, and removes the subscription when the instance is deleted. Supports scheduled renewal to keep the subscription active.
 
+> **Creates webhook:** This trigger configures a webhook in Microsoft SharePoint when your %WORKFLOW% is enabled.
+
 | Input                | Comments                                                                                                                                                                                                                                                             | Default |
 | -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
 | Connection           | The Microsoft SharePoint connection to use.                                                                                                                                                                                                                          |         |

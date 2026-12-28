@@ -75,6 +75,8 @@ Checks for new and updated Events in Calendly on a configured schedule.
 
 Receive data from scheduled events in real time with webhook subscriptions.
 
+> **Creates webhook:** This trigger configures a webhook in Calendly when your %WORKFLOW% is enabled.
+
 | Input              | Comments                                                                                                                                                                                                    | Default         |
 | ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------- |
 | Connection         | The Calendly connection to use.                                                                                                                                                                             |                 |

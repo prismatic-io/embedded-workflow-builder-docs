@@ -486,6 +486,8 @@ Read about how OAuth 2.0 works [here](../oauth2.md).
 
 Receive Flow-based outbound messages from Salesforce. Automatically creates and manages a record-triggered flow and outbound message when the instance is deployed, and removes them when the instance is deleted.
 
+> **Creates webhook:** This trigger configures a webhook in Salesforce when your %WORKFLOW% is enabled.
+
 | Input               | Comments                                                                                                                                                         | Default         |
 | ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------- |
 | Version             | The Salesforce API version number to use for requests.                                                                                                           | 63.0            |
@@ -524,6 +526,8 @@ Receive and validate webhook requests from Salesforce for manually configured we
 ### Workflow Outbound Message Webhook (Deprecated) {#workflowtrigger}
 
 Receive workflow rule outbound messages from Salesforce. Automatically creates and manages a workflow rule and outbound message when the instance is deployed, and removes them when the instance is deleted.
+
+> **Creates webhook:** This trigger configures a webhook in Salesforce when your %WORKFLOW% is enabled.
 
 | Input                 | Comments                                                                                                                                                                                                                                                                                | Default         |
 | --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------- |

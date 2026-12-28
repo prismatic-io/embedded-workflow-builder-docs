@@ -106,6 +106,8 @@ Read about how OAuth 2.0 works [here](../oauth2.md).
 
 Receive CRM event notifications from Zoho CRM. Automatically creates and manages a notification channel subscription for selected event types when the instance is deployed, and removes the subscription when the instance is deleted.
 
+> **Creates webhook:** This trigger configures a webhook in Zoho when your %WORKFLOW% is enabled.
+
 | Input                        | Comments                                                                                           | Default |
 | ---------------------------- | -------------------------------------------------------------------------------------------------- | ------- |
 | Connection                   | The Zoho connection to use.                                                                        |         |

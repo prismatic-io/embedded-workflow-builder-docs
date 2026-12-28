@@ -46,6 +46,12 @@ Read about how OAuth 2.0 works [here](../oauth2.md).
 
 {{{description}}}
 
+{{#if hasWebhookCreateFunction}}
+
+> **Creates webhook:** This trigger configures a webhook in {{{../label}}} when your %WORKFLOW% is enabled.
+
+{{/if}} {{!-- hasWebhookCreateFunction --}}
+
 {{>inputsTable inputs=inputs.nodes}}
 
 {{/each}} {{!-- triggers.nodes --}}

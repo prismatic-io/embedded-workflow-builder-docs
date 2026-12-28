@@ -125,6 +125,8 @@ Read about how OAuth 2.0 works [here](../oauth2.md).
 
 Receive and validate asset events from Adobe Experience Manager, including metadata updates that the New and Updated Assets trigger cannot detect. Handles URL verification challenges automatically, and automatically creates and manages an Adobe I/O Events webhook registration with the environment's AEM Assets event provider when the instance is deployed, removing it when the instance is deleted.
 
+> **Creates webhook:** This trigger configures a webhook in Adobe Experience Manager when your %WORKFLOW% is enabled.
+
 | Input                    | Comments                                                                                                                                                                   | Default                                                                                                                                                                               |
 | ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Connection               | The AEM as a Cloud Service connection to use.                                                                                                                              |                                                                                                                                                                                       |
@@ -138,6 +140,8 @@ Receive and validate asset events from Adobe Experience Manager, including metad
 ### AEM Sites Event Subscription {#aemsiteseventwebhook}
 
 Receive and validate content fragment and page events from Adobe Experience Manager. Handles URL verification challenges automatically, and automatically creates and manages an Adobe I/O Events webhook registration with the environment's AEM Sites event provider when the instance is deployed, removing it when the instance is deleted. With a Publish Base URL, page events carry the published page URL for Get Published Page HTML.
+
+> **Creates webhook:** This trigger configures a webhook in Adobe Experience Manager when your %WORKFLOW% is enabled.
 
 | Input                    | Comments                                                                                                                                                                  | Default                                                                                                                                                                                                                                                                                                                                                |
 | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |

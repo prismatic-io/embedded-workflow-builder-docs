@@ -161,6 +161,8 @@ Read about how OAuth 2.0 works [here](../oauth2.md).
 
 Automatically registers and manages webhook subscriptions for resource changes in Business Central.
 
+> **Creates webhook:** This trigger configures a webhook in Microsoft Dynamics 365 Business Central when your %WORKFLOW% is enabled.
+
 | Input      | Comments                                          | Default |
 | ---------- | ------------------------------------------------- | ------- |
 | Connection | The Microsoft Business Central connection to use. |         |

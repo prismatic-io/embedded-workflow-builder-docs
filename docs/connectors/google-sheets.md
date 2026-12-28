@@ -103,6 +103,8 @@ Read about how OAuth 2.0 works [here](../oauth2.md).
 
 Receive change notifications for a Google Spreadsheet. Automatically creates and manages a Google Drive push notification subscription when the instance is deployed, and removes the subscription when the instance is deleted.
 
+> **Creates webhook:** This trigger configures a webhook in Google Sheets when your %WORKFLOW% is enabled.
+
 | Input          | Comments                                | Default |
 | -------------- | --------------------------------------- | ------- |
 | Connection     | The Google Sheets connection to use.    |         |

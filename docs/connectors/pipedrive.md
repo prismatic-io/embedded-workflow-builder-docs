@@ -47,6 +47,8 @@ Checks for new and updated records in a selected Pipedrive resource type on a co
 
 Receive event notifications from Pipedrive. Automatically creates and manages a webhook subscription for the selected event action and object type.
 
+> **Creates webhook:** This trigger configures a webhook in Pipedrive when your %WORKFLOW% is enabled.
+
 | Input              | Comments                                                                                                                                                                                                                                                                                                                                                                               | Default |
 | ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
 | Connection         | The Pipedrive connection to use.                                                                                                                                                                                                                                                                                                                                                       |         |

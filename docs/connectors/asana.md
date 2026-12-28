@@ -113,6 +113,8 @@ For more information on personal access tokens, refer to the [Asana Docs](https:
 
 Receive comment and activity notifications from Asana. Automatically creates and manages a webhook subscription for story events in the selected project.
 
+> **Creates webhook:** This trigger configures a webhook in Asana when your %WORKFLOW% is enabled.
+
 | Input                  | Comments                                                                        | Default |
 | ---------------------- | ------------------------------------------------------------------------------- | ------- |
 | Connection             | The Asana connection to use.                                                    |         |
@@ -139,6 +141,8 @@ Retrieves existing and ongoing tasks for a specified Asana project. Load history
 
 Receive task notifications from Asana. Automatically creates and manages a webhook subscription for task events in the selected project.
 
+> **Creates webhook:** This trigger configures a webhook in Asana when your %WORKFLOW% is enabled.
+
 | Input                  | Comments                                                         | Default |
 | ---------------------- | ---------------------------------------------------------------- | ------- |
 | Connection             | The Asana connection to use.                                     |         |
@@ -156,6 +160,8 @@ Receive and validate webhook requests from Asana for manually configured webhook
 ### Workspace Projects {#workspaceprojectstrigger}
 
 Receive project notifications from Asana. Automatically creates and manages a webhook subscription for project events in the selected workspace.
+
+> **Creates webhook:** This trigger configures a webhook in Asana when your %WORKFLOW% is enabled.
 
 | Input                  | Comments                                                                                    | Default |
 | ---------------------- | ------------------------------------------------------------------------------------------- | ------- |

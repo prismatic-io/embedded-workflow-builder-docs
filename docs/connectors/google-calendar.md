@@ -98,6 +98,8 @@ Read about how OAuth 2.0 works [here](../oauth2.md).
 
 Receive change notifications for a Google Calendar. Automatically creates and manages a Google Calendar push notification subscription when the instance is deployed, and removes the subscription when the instance is deleted.
 
+> **Creates webhook:** This trigger configures a webhook in Google Calendar when your %WORKFLOW% is enabled.
+
 | Input       | Comments                               | Default |
 | ----------- | -------------------------------------- | ------- |
 | Connection  | The Google Calendar connection to use. |         |

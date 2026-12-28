@@ -69,6 +69,8 @@ Receive and validate webhook requests from Stripe for configured webhooks.
 
 Receive event notifications from Stripe. Automatically creates and manages a webhook subscription for the selected events when the instance is deployed, and removes the subscription when the instance is deleted. Incoming webhook signatures are validated by default.
 
+> **Creates webhook:** This trigger configures a webhook in Stripe when your %WORKFLOW% is enabled.
+
 | Input                      | Comments                                                                                                                                                                                                                                                                                                                                                        | Default         |
 | -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------- |
 | Webhook Events             | For each item, provide a string value representing the event type to track. For more information, see [Stripe event types](https://docs.stripe.com/api/events/types).                                                                                                                                                                                           | <code>[]</code> |

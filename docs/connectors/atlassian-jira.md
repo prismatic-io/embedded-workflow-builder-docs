@@ -180,6 +180,8 @@ Read about how OAuth 2.0 works [here](../oauth2.md).
 
 Receive real-time notifications when Jira issues are created, updated, or deleted. Automatically creates and manages a webhook subscription for selected issue events when the instance is deployed, and removes the subscription when the instance is deleted.
 
+> **Creates webhook:** This trigger configures a webhook in Jira when your %WORKFLOW% is enabled.
+
 | Input            | Comments                                                                                                                                                                                                                             | Default         |
 | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------- |
 | Connection       | The Jira connection to use.                                                                                                                                                                                                          |                 |
