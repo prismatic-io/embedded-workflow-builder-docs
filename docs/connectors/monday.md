@@ -42,11 +42,13 @@ Create a connection of type **API Key** and enter:
 | ------- | -------------------------------------------------------------------------------------------------- | ------- |
 | API Key | The Monday.com API key used for authentication. Generate one from the Monday.com account settings. |         |
 
-### OAuth 2.0 {#oauth}
+### OAuth 2.0 (Deprecated) {#oauth}
 
-Authenticate using OAuth 2.0.
+Authenticate using OAuth 2.0. For monday apps that do not use OAuth 2.1.
 
-To use OAuth 2.0 authentication with Monday, [register a Monday app](https://developer.monday.com/apps/docs/oauth) in the Monday developer portal.
+Use this connection if the app uses the legacy OAuth 2.0 flow. To check, open **OAuth & Permissions** in the Developer Center and go to the **Scopes** tab: if the **New OAuth flow** toggle is present and disabled, the app uses legacy OAuth 2.0. If the tab reads "New monday.com apps use OAuth 2.1" or the toggle is enabled, use the **OAuth 2.1** connection instead.
+
+To use OAuth 2.0 authentication with monday, [register a monday app](https://developer.monday.com/apps/docs/oauth) in the monday developer portal.
 
 #### Prerequisites
 
@@ -64,7 +66,7 @@ To use OAuth 2.0 authentication with Monday, [register a Monday app](https://dev
 
 #### Configure the Connection
 
-Create a connection of type **OAuth 2.0** and enter:
+Create a connection of type **OAuth 2.0 (Deprecated)** and enter:
 
 - **Client ID**: The Client ID from the Monday app
 - **Client Secret**: The Client Secret from the Monday app
@@ -73,11 +75,48 @@ Create a connection of type **OAuth 2.0** and enter:
 This connection uses OAuth 2.0, a common authentication mechanism for integrations.
 Read about how OAuth 2.0 works [here](../oauth2.md).
 
-| Input         | Comments                                                                                                                                                              | Default                                                                                                                                                                                                            |
-| ------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Scopes        | Space-separated list of OAuth 2.0 permission scopes for Monday. See [Monday.com OAuth scopes](https://developer.monday.com/apps/docs/oauth#set-up-permission-scopes). | account:read assets:read boards:read boards:write me:read notifications:write tags:read teams:read updates:read updates:write users:read users:write webhooks:read webhooks:write workspaces:read workspaces:write |
-| Client ID     | The Client ID from the Monday.com OAuth application credentials.                                                                                                      |                                                                                                                                                                                                                    |
-| Client Secret | The Client Secret from the Monday.com OAuth application credentials.                                                                                                  |                                                                                                                                                                                                                    |
+| Input         | Comments                                                                                                                                                       | Default                                                                                                                                                                                                            |
+| ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Scopes        | Space-separated list of OAuth 2.0 permission scopes for Monday. See [Monday.com OAuth scopes](https://developer.monday.com/apps/docs/oauth#permission-scopes). | account:read assets:read boards:read boards:write me:read notifications:write tags:read teams:read updates:read updates:write users:read users:write webhooks:read webhooks:write workspaces:read workspaces:write |
+| Client ID     | The Client ID from the Monday.com OAuth application credentials.                                                                                               |                                                                                                                                                                                                                    |
+| Client Secret | The Client Secret from the Monday.com OAuth application credentials.                                                                                           |                                                                                                                                                                                                                    |
+
+### OAuth 2.1 {#oauth21}
+
+Authenticate using OAuth 2.1 with PKCE. For monday apps that use OAuth 2.1.
+
+Use this connection if the app uses OAuth 2.1. To check, open **OAuth & Permissions** in the Developer Center and go to the **Scopes** tab: if it reads "New monday.com apps use OAuth 2.1", or if the **New OAuth flow** toggle is enabled, the app uses OAuth 2.1. Otherwise, use the **OAuth 2.0 (Deprecated)** connection.
+
+#### Prerequisites
+
+- A monday account with developer access
+- Access to the [monday Developer Center](https://developer.monday.com/)
+
+#### Setup Steps
+
+1. Navigate to the [monday Developer Center](https://developer.monday.com/apps/) and create a new app
+2. In the app, open **OAuth & Permissions** and configure the OAuth settings:
+   - Add `https://oauth2.%WHITE_LABEL_BASE_URL%/callback` as the **Redirect URL**
+3. On the **Scopes** tab, select the OAuth scopes required for the integration
+4. Open **General settings** and copy the **Client ID** and **Client Secret** from the **App credentials** tab
+5. For scope reference, see [monday's OAuth documentation](https://developer.monday.com/apps/docs/oauth#permission-scopes)
+
+#### Configure the Connection
+
+Create a connection of type **OAuth 2.1** and enter:
+
+- **Client ID**: The Client ID from the monday app
+- **Client Secret**: The Client Secret from the monday app
+- **Scopes**: The OAuth permission scopes required for the integration (space-separated). Refer to [monday's OAuth documentation](https://developer.monday.com/apps/docs/oauth#permission-scopes) for available scopes
+
+This connection uses OAuth 2.0, a common authentication mechanism for integrations.
+Read about how OAuth 2.0 works [here](../oauth2.md).
+
+| Input         | Comments                                                                                                                                                       | Default                                                                                                                                                                                                            |
+| ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Scopes        | Space-separated list of OAuth 2.1 permission scopes for monday. See [monday.com OAuth scopes](https://developer.monday.com/apps/docs/oauth#permission-scopes). | account:read assets:read boards:read boards:write me:read notifications:write tags:read teams:read updates:read updates:write users:read users:write webhooks:read webhooks:write workspaces:read workspaces:write |
+| Client ID     | The Client ID from the monday.com OAuth application credentials.                                                                                               |                                                                                                                                                                                                                    |
+| Client Secret | The Client Secret from the monday.com OAuth application credentials.                                                                                           |                                                                                                                                                                                                                    |
 
 ## Triggers
 
@@ -88,7 +127,7 @@ Retrieves existing and ongoing items for a specified Monday.com board. Load hist
 | Input                | Comments                                                                                                                                                                                                                                                                | Default |
 | -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
 | Connection           | The Monday.com connection to use.                                                                                                                                                                                                                                       |         |
-| Board ID             | The unique identifier for the Monday.com board that the action targets.                                                                                                                                                                                                 |         |
+| Board ID             | The unique identifier for the Monday.com board.                                                                                                                                                                                                                         |         |
 | Look-back Date       | The date the initial sync starts from, in YYYY-MM-DD format. Cannot be a future date. Leave empty to start from the first recurrence with no backfill. When set, the initial sync seeds each item modified on or after this date once, ignoring the visibility filters. |         |
 | Show New Records     | When true, newly created items are included in the trigger output.                                                                                                                                                                                                      | true    |
 | Show Updated Records | When true, items updated since the last poll are included in the trigger output.                                                                                                                                                                                        | true    |
@@ -102,7 +141,7 @@ Receive webhook events from Monday. Automatically creates and manages webhook su
 | Input          | Comments                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 | Default |
 | -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
 | Connection     | The Monday.com connection to use.                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |         |
-| Board ID       | The unique identifier for the Monday.com board that the action targets.                                                                                                                                                                                                                                                                                                                                                                                                                                  |         |
+| Board ID       | The unique identifier for the Monday.com board.                                                                                                                                                                                                                                                                                                                                                                                                                                                          |         |
 | Event          | The type of board event to subscribe to.                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |         |
 | Config         | Optional event-specific configuration as a JSON object. For example, {"columnId": "status"} for change_specific_column_value events.                                                                                                                                                                                                                                                                                                                                                                     |         |
 | Signing Secret | The Signing Secret from the Monday.com app whose OAuth token creates the webhook. When provided, the JWT in each delivery's Authorization header is verified against this secret, and unsigned or invalid deliveries are rejected. Monday.com signs board webhooks only when they are created with an integration app's OAuth token, so leave this empty otherwise. See [Monday.com JWT verification docs](https://developer.monday.com/apps/docs/integration-authorization#verify-the-jwt) for details. |         |
@@ -113,10 +152,10 @@ Receive webhook events from Monday. Automatically creates and manages webhook su
 
 Archives a board by ID.
 
-| Input      | Comments                                                                | Default |
-| ---------- | ----------------------------------------------------------------------- | ------- |
-| Connection | The Monday.com connection to use.                                       |         |
-| Board ID   | The unique identifier for the Monday.com board that the action targets. |         |
+| Input      | Comments                                        | Default |
+| ---------- | ----------------------------------------------- | ------- |
+| Connection | The Monday.com connection to use.               |         |
+| Board ID   | The unique identifier for the Monday.com board. |         |
 
 ### Create Board {#createboard}
 
@@ -125,10 +164,10 @@ Creates a new board in Monday.
 | Input        | Comments                                                                                                                                                                        | Default |
 | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
 | Connection   | The Monday.com connection to use.                                                                                                                                               |         |
+| Workspace ID | The unique identifier of the workspace where the board will be created.                                                                                                         |         |
 | Board Name   | The display name of the Monday.com board to create.                                                                                                                             |         |
 | Board Kind   | The visibility level of the board. Public boards are visible to all team members; private boards are restricted to invited members; shareable boards can be shared with guests. |         |
 | Folder ID    | The unique identifier of the folder in which the board will be created.                                                                                                         |         |
-| Workspace ID | The unique identifier of the workspace where the board will be created.                                                                                                         |         |
 | Template ID  | The unique identifier of the Monday.com template the board is based on.                                                                                                         |         |
 
 ### Create Webhook {#createwebhook}
@@ -138,7 +177,7 @@ Creates a webhook subscription for a board event.
 | Input       | Comments                                                                                                                             | Default |
 | ----------- | ------------------------------------------------------------------------------------------------------------------------------------ | ------- |
 | Connection  | The Monday.com connection to use.                                                                                                    |         |
-| Board ID    | The unique identifier for the Monday.com board that the action targets.                                                              |         |
+| Board ID    | The unique identifier for the Monday.com board.                                                                                      |         |
 | Webhook URL | The URL to receive webhook events. Must be a publicly accessible HTTPS endpoint (255 character limit).                               |         |
 | Event       | The type of board event to subscribe to.                                                                                             |         |
 | Config      | Optional event-specific configuration as a JSON object. For example, {"columnId": "status"} for change_specific_column_value events. |         |
@@ -147,11 +186,11 @@ Creates a webhook subscription for a board event.
 
 Deletes an existing webhook subscription by ID.
 
-| Input      | Comments                                                                | Default |
-| ---------- | ----------------------------------------------------------------------- | ------- |
-| Connection | The Monday.com connection to use.                                       |         |
-| Board ID   | The unique identifier for the Monday.com board that the action targets. |         |
-| Webhook ID | The unique identifier of the Monday.com webhook.                        |         |
+| Input      | Comments                                         | Default |
+| ---------- | ------------------------------------------------ | ------- |
+| Connection | The Monday.com connection to use.                |         |
+| Board ID   | The unique identifier for the Monday.com board.  |         |
+| Webhook ID | The unique identifier of the Monday.com webhook. |         |
 
 ### Generic GraphQL Request {#genericrequest}
 
@@ -169,10 +208,10 @@ Issues any GraphQL query or mutation with variables.
 
 Gets the information and metadata of a board by ID.
 
-| Input      | Comments                                                                | Default |
-| ---------- | ----------------------------------------------------------------------- | ------- |
-| Connection | The Monday.com connection to use.                                       |         |
-| Board ID   | The unique identifier for the Monday.com board that the action targets. |         |
+| Input      | Comments                                        | Default |
+| ---------- | ----------------------------------------------- | ------- |
+| Connection | The Monday.com connection to use.               |         |
+| Board ID   | The unique identifier for the Monday.com board. |         |
 
 ### Get Items By Column Value {#getitemsbycolumnvaluenew}
 
@@ -181,7 +220,7 @@ Fetches items that have a certain column value.
 | Input        | Comments                                                                                                                                                                                           | Default |
 | ------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
 | Connection   | The Monday.com connection to use.                                                                                                                                                                  |         |
-| Board ID     | The unique identifier for the Monday.com board that the action targets.                                                                                                                            |         |
+| Board ID     | The unique identifier for the Monday.com board.                                                                                                                                                    |         |
 | Column ID    | The ID of the column to filter by. For possible values see the [Monday.com column types reference](https://developer.monday.com/api-reference/reference/column-types-reference#supported-columns). |         |
 | Column Value | The value to match against the specified column when searching for items.                                                                                                                          |         |
 | Fetch All    | When true, automatically fetches all pages of items matching the column value. When false, a maximum of 500 items will be returned.                                                                | false   |
@@ -190,19 +229,19 @@ Fetches items that have a certain column value.
 
 Lists all available boards in the Monday account.
 
-| Input        | Comments                                                                                                                 | Default |
-| ------------ | ------------------------------------------------------------------------------------------------------------------------ | ------- |
-| Connection   | The Monday.com connection to use.                                                                                        |         |
-| Fetch All    | When true, automatically fetches all pages of results using pagination. Ignores the Result Limit and Page Offset inputs. | false   |
-| Pagination   | Page and page-size controls.                                                                                             |         |
-| Page Offset  | The page number to retrieve from paginated results. Uses 1-based indexing.                                               |         |
-| Result Limit | The maximum number of results to return. Accepts a value from 1 to 500.                                                  |         |
+| Input      | Comments                                                                                                   | Default |
+| ---------- | ---------------------------------------------------------------------------------------------------------- | ------- |
+| Connection | The Monday.com connection to use.                                                                          |         |
+| Fetch All  | When true, automatically fetches all pages of results using pagination. Ignores the Limit and Page inputs. | false   |
+| Pagination | Page and page-size controls.                                                                               |         |
+| Page       | The page number to retrieve from paginated results. Uses 1-based indexing.                                 |         |
+| Limit      | The maximum number of results to return. Accepts a value from 1 to 500.                                    |         |
 
 ### List Webhooks {#listwebhooks}
 
 Lists all webhook subscriptions for a board.
 
-| Input      | Comments                                                                | Default |
-| ---------- | ----------------------------------------------------------------------- | ------- |
-| Connection | The Monday.com connection to use.                                       |         |
-| Board ID   | The unique identifier for the Monday.com board that the action targets. |         |
+| Input      | Comments                                        | Default |
+| ---------- | ----------------------------------------------- | ------- |
+| Connection | The Monday.com connection to use.               |         |
+| Board ID   | The unique identifier for the Monday.com board. |         |

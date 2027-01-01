@@ -21,6 +21,10 @@ This component was built using the following API References:
 
 Authenticate requests to Slack using OAuth 2.0.
 
+:::note[Build-Only Connection Available]
+If **Components** > **Slack** > **Connections** lists a **Build Only** connection, it can be used for development, testing and proofs of concept without creating an OAuth app. It cannot be used in production or by customers, so complete the steps below before deploying.
+:::
+
 The vast majority of actions in this component use OAuth 2.0 for authentication.
 
 #### Prerequisites
@@ -225,21 +229,21 @@ Create a new conversation.
 
 Delete the content and metadata of an existing message.
 
-| Input      | Comments                                                              | Default |
-| ---------- | --------------------------------------------------------------------- | ------- |
-| Connection | The Slack connection to use.                                          |         |
-| Channel ID | The static ID of the Slack channel.                                   |         |
-| Message ID | The unique identifier of a message or thread to reply to (thread_ts). |         |
+| Input      | Comments                                             | Default |
+| ---------- | ---------------------------------------------------- | ------- |
+| Connection | The Slack connection to use.                         |         |
+| Channel ID | The static ID of the Slack channel.                  |         |
+| Message ID | The unique identifier (ts) of the message to delete. |         |
 
 ### Delete Pending Scheduled Message {#deletependingmessage}
 
 Delete the content and metadata of a pending scheduled message from a queue.
 
-| Input      | Comments                                                              | Default |
-| ---------- | --------------------------------------------------------------------- | ------- |
-| Connection | The Slack connection to use.                                          |         |
-| Channel ID | The static ID of the Slack channel.                                   |         |
-| Message ID | The unique identifier of a message or thread to reply to (thread_ts). |         |
+| Input      | Comments                                                  | Default |
+| ---------- | --------------------------------------------------------- | ------- |
+| Connection | The Slack connection to use.                              |         |
+| Channel ID | The static ID of the Slack channel.                       |         |
+| Message ID | The unique identifier of the scheduled message to delete. |         |
 
 ### Get Conversation History {#getconversationshistory}
 
@@ -417,7 +421,7 @@ Post an ephemeral message to a user or channel.
 | Connection         | The Slack connection to use.                                                                           |         |
 | Channel Name or ID | The name or static ID of the Slack channel.                                                            |         |
 | User ID            | The unique identifier for the Slack user.                                                              |         |
-| Message            | The message to send the Slack channel.                                                                 |         |
+| Message            | The message to send to the Slack channel.                                                              |         |
 | Bot Username       | The username of the bot the message will be sent from. This requires the 'chat:write.customize' scope. |         |
 
 ### Post Message {#postmessage}
@@ -428,7 +432,7 @@ Post a message to a Slack channel.
 | ------------------ | ------------------------------------------------------------------------------------------------------ | ------- |
 | Connection         | The Slack connection to use.                                                                           |         |
 | Channel Name or ID | The name or static ID of the Slack channel.                                                            |         |
-| Message            | The message to send the Slack channel.                                                                 |         |
+| Message            | The message to send to the Slack channel.                                                              |         |
 | Bot Username       | The username of the bot the message will be sent from. This requires the 'chat:write.customize' scope. |         |
 | Message ID         | The unique identifier of a message or thread to reply to (thread_ts).                                  |         |
 
@@ -446,10 +450,10 @@ Post a block-formatted message to a Slack channel from a webhook URL.
 
 Post a message to a Slack channel from a webhook URL.
 
-| Input      | Comments                               | Default |
-| ---------- | -------------------------------------- | ------- |
-| Connection | The Slack connection to use.           |         |
-| Message    | The message to send the Slack channel. |         |
+| Input      | Comments                                  | Default |
+| ---------- | ----------------------------------------- | ------- |
+| Connection | The Slack connection to use.              |         |
+| Message    | The message to send to the Slack channel. |         |
 
 ### Publish View {#publishview}
 
@@ -594,12 +598,12 @@ Set the topic of an existing conversation.
 
 Update the contents of an existing message.
 
-| Input      | Comments                                                              | Default |
-| ---------- | --------------------------------------------------------------------- | ------- |
-| Connection | The Slack connection to use.                                          |         |
-| Channel ID | The static ID of the Slack channel.                                   |         |
-| Message ID | The unique identifier of a message or thread to reply to (thread_ts). |         |
-| Message    | The message to send the Slack channel.                                |         |
+| Input      | Comments                                             | Default |
+| ---------- | ---------------------------------------------------- | ------- |
+| Connection | The Slack connection to use.                         |         |
+| Channel ID | The static ID of the Slack channel.                  |         |
+| Message ID | The unique identifier (ts) of the message to update. |         |
+| Message    | The message to send to the Slack channel.            |         |
 
 ### Update View {#updateview}
 

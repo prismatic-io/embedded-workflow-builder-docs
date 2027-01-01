@@ -328,7 +328,7 @@ List alerts for an incident.
 | Offset      | The number of results to skip before starting to return results. Used for pagination.                                                          |                 |
 | Total       | When true, the total field in pagination responses is populated. By default this field is null to provide the fastest possible response times. | false           |
 | Alert Key   | The de-duplication key used to prevent duplicate alerts from being created.                                                                    |                 |
-| Statuses    | The statuses to filter incidents by.                                                                                                           | <code>[]</code> |
+| Statuses    | The statuses to filter alerts by.                                                                                                              | <code>[]</code> |
 | Sort By     | The field and direction used to sort results. Field options: created_at, resolved_at. Direction: asc or desc.                                  |                 |
 | Include     | The additional details to include in the response.                                                                                             | <code>[]</code> |
 
@@ -564,12 +564,12 @@ Update an existing incident.
 
 Update a single alert on an incident.
 
-| Input             | Comments                                                                            | Default |
-| ----------------- | ----------------------------------------------------------------------------------- | ------- |
-| Connection        | The PagerDuty connection to use.                                                    |         |
-| Incident ID       | The unique identifier for the incident.                                             |         |
-| Incident Alert ID | The unique identifier for the incident alert.                                       |         |
-| Alerts            | The JSON array of alert objects, including the parameters to update for each alert. |         |
+| Input             | Comments                                                   | Default |
+| ----------------- | ---------------------------------------------------------- | ------- |
+| Connection        | The PagerDuty connection to use.                           |         |
+| Incident ID       | The unique identifier for the incident.                    |         |
+| Incident Alert ID | The unique identifier for the incident alert.              |         |
+| Alerts            | The JSON alert object, including the parameters to update. |         |
 
 ### Update Service {#updateservice}
 

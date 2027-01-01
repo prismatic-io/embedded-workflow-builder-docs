@@ -1,7 +1,7 @@
 ---
 title: Jira Service Management Connector
 sidebar_label: Jira Service Management
-description: Interact with the Jira Service Management API to manage service requests, issues, request types, queues, and approvals.
+description: Interact with the Jira Service Management API to manage service requests, issues, request types, queues, and approvals, and react to new service requests and Ops alerts with polling triggers.
 ---
 
 ![Jira Service Management](./assets/jira-service-management.png#connector-icon)
@@ -13,7 +13,7 @@ This component allows managing service desks, requests, request types, queues, a
 This component was built using the following Atlassian APIs:
 
 - [Jira Service Management Cloud REST API](https://developer.atlassian.com/cloud/jira/service-desk/rest/api-group-servicedesk/) for service desk and request management
-- [Jira Service Management Ops REST API](https://developer.atlassian.com/cloud/jira/service-desk-ops/rest/intro/) for Operations alerts, schedules, and Integration Events
+- [Jira Service Management Ops REST API](https://developer.atlassian.com/cloud/jira/service-desk-ops/rest/v2/) for Operations alerts, schedules, and Integration Events
 - [Jira Service Management Assets REST API](https://developer.atlassian.com/cloud/assets/rest/intro/) for Assets / CMDB objects and schemas
 
 ## Connections
@@ -117,7 +117,7 @@ Read about how OAuth 2.0 works [here](../oauth2.md).
 
 Authenticate with the JSM Ops Integration Events API using a GenieKey integration API key.
 
-To authenticate with the Jira Service Management Ops Integration Events API, an integration **GenieKey API key** is required. This connection is only used by the Ops Integration Events actions (Create, Acknowledge, Close, Add Note, Get Request) — Ops Management and Assets actions use the OAuth 2.0 connection instead.
+To authenticate with the Jira Service Management Ops Integration Events API, an integration **GenieKey API key** is required. This connection is only used by the Ops Integration Events actions (Create, Acknowledge, Close, Add Note, Get Request). Ops Management and Assets actions use the OAuth 2.0 connection instead.
 
 #### Prerequisites
 
@@ -132,9 +132,9 @@ To authenticate with the Jira Service Management Ops Integration Events API, an 
 3. Click **Add integration** and choose **API**
 4. Enter a name for the integration (e.g., `My Integration`) and choose the team that should own the resulting alerts
 5. Click **Continue** and then **Turn on integration**
-6. Copy the generated **API key** (also referred to as the GenieKey) — this value is only shown once
+6. Copy the generated **API key** (also referred to as the GenieKey). This value is only shown once
 
-Refer to the [JSM Ops REST API documentation](https://developer.atlassian.com/cloud/jira/service-desk-ops/rest/intro/) for additional details about the integration endpoints and request shapes.
+Refer to the [JSM Ops REST API documentation](https://developer.atlassian.com/cloud/jira/service-desk-ops/rest/v1/) for additional details about the integration endpoints and request shapes.
 
 #### Configure the Connection
 
@@ -144,9 +144,9 @@ Create a connection of type **Ops Integration API Key** and configure the follow
 
 The connection sends requests to `https://api.atlassian.com/jsm/ops/integration/v2` with the header `Authorization: GenieKey <api-key>`. No additional configuration is required.
 
-| Input   | Comments                                                                                                                  | Default |
-| ------- | ------------------------------------------------------------------------------------------------------------------------- | ------- |
-| API Key | GenieKey API key generated from a JSM Ops API integration. Find this under Operations > Integrations in your JSM project. |         |
+| Input   | Comments                                                                                                                 | Default |
+| ------- | ------------------------------------------------------------------------------------------------------------------------ | ------- |
+| API Key | GenieKey API key generated from a JSM Ops API integration. Find this under Operations > Integrations in the JSM project. |         |
 
 ## Triggers
 
@@ -189,10 +189,10 @@ Acknowledges an alert via the integration API. Returns an asynchronous request I
 
 Acknowledges an Ops alert.
 
-| Input            | Comments                                       | Default |
-| ---------------- | ---------------------------------------------- | ------- |
-| Connection       | The Jira Service Management connection to use. |         |
-| Alert Identifier | The identifier of the alert.                   |         |
+| Input            | Comments                                                                 | Default |
+| ---------------- | ------------------------------------------------------------------------ | ------- |
+| Connection       | The Jira Service Management connection to use.                           |         |
+| Alert Identifier | The alert's ID (a UUID), as returned in the id field of List Ops Alerts. |         |
 
 ### Add Attachment {#addattachment}
 
@@ -286,10 +286,10 @@ Closes (resolves) an alert via the integration API. Returns an asynchronous requ
 
 Closes (resolves) an Ops alert.
 
-| Input            | Comments                                       | Default |
-| ---------------- | ---------------------------------------------- | ------- |
-| Connection       | The Jira Service Management connection to use. |         |
-| Alert Identifier | The identifier of the alert.                   |         |
+| Input            | Comments                                                                 | Default |
+| ---------------- | ------------------------------------------------------------------------ | ------- |
+| Connection       | The Jira Service Management connection to use.                           |         |
+| Alert Identifier | The alert's ID (a UUID), as returned in the id field of List Ops Alerts. |         |
 
 ### Create Asset Object {#createassetobject}
 
@@ -397,10 +397,10 @@ Deletes an Assets/CMDB object by ID.
 
 Deletes an Ops alert.
 
-| Input            | Comments                                       | Default |
-| ---------------- | ---------------------------------------------- | ------- |
-| Connection       | The Jira Service Management connection to use. |         |
-| Alert Identifier | The identifier of the alert.                   |         |
+| Input            | Comments                                                                 | Default |
+| ---------------- | ------------------------------------------------------------------------ | ------- |
+| Connection       | The Jira Service Management connection to use.                           |         |
+| Alert Identifier | The alert's ID (a UUID), as returned in the id field of List Ops Alerts. |         |
 
 ### Delete Organization {#deleteorganization}
 
@@ -419,7 +419,7 @@ Removes a custom property from an organization by key.
 | --------------- | ------------------------------------------------------------------------------------------------------------- | ------- |
 | Connection      | The Jira Service Management connection to use.                                                                |         |
 | Organization ID | The unique identifier of the organization. Use the List Organizations action or the Organization data source. |         |
-| Property Key    | The key identifying the custom property to store against the organization.                                    |         |
+| Property Key    | The key identifying the custom property to delete from the organization.                                      |         |
 
 ### Get Asset Object {#getassetobject}
 
@@ -452,10 +452,10 @@ Returns the processing status of an asynchronous Integration Events request by I
 
 Returns a single Ops alert by identifier.
 
-| Input            | Comments                                       | Default |
-| ---------------- | ---------------------------------------------- | ------- |
-| Connection       | The Jira Service Management connection to use. |         |
-| Alert Identifier | The identifier of the alert.                   |         |
+| Input            | Comments                                                                 | Default |
+| ---------------- | ------------------------------------------------------------------------ | ------- |
+| Connection       | The Jira Service Management connection to use.                           |         |
+| Alert Identifier | The alert's ID (a UUID), as returned in the id field of List Ops Alerts. |         |
 
 ### Get Ops On-Call {#getopsoncall}
 
@@ -546,7 +546,7 @@ Returns all Assets/CMDB object schemas in the workspace.
 | Connection                  | The Jira Service Management connection to use.                                                                                            |         |
 | Fetch All                   | When true, automatically fetches all pages of results using pagination. Ignores start and limit when true.                                | false   |
 | Pagination                  | Start index and page size controls.                                                                                                       |         |
-| Start At                    | Index of the first result to return.                                                                                                      | 0       |
+| Start At                    | Index of the first result to return. The first result is 0.                                                                               | 0       |
 | Max Results                 | Maximum number of results per page.                                                                                                       | 50      |
 | Additional Query Parameters | Extra query string parameters to merge into the request URL alongside the standard inputs. Provide a JSON object keyed by parameter name. |         |
 
@@ -588,7 +588,7 @@ Returns alerts in JSM Ops, optionally filtered by query.
 | Order                       | Sort order applied alongside the Sort field.                                                                                              | desc    |
 | Fetch All                   | When true, automatically fetches all pages of results using pagination. Ignores start and limit when true.                                | false   |
 | Pagination                  | Offset and page size controls.                                                                                                            |         |
-| Offset                      | Index of the first result to return.                                                                                                      | 0       |
+| Offset                      | Index of the first result to return. The first result is 0.                                                                               | 0       |
 | Size                        | Maximum number of results per page (Atlassian max: 100).                                                                                  | 20      |
 | Additional Query Parameters | Extra query string parameters to merge into the request URL alongside the standard inputs. Provide a JSON object keyed by parameter name. |         |
 
@@ -602,7 +602,7 @@ Returns all on-call schedules configured in JSM Ops.
 | Fetch All                   | When true, automatically fetches all pages of results using pagination. Ignores start and limit when true.                                | false   |
 | Query                       | Filters schedules by name (substring match).                                                                                              |         |
 | Pagination                  | Offset and page size controls.                                                                                                            |         |
-| Offset                      | Index of the first result to return.                                                                                                      | 0       |
+| Offset                      | Index of the first result to return. The first result is 0.                                                                               | 0       |
 | Size                        | Maximum number of results per page (Atlassian max: 50).                                                                                   | 25      |
 | Additional Query Parameters | Extra query string parameters to merge into the request URL alongside the standard inputs. Provide a JSON object keyed by parameter name. |         |
 
@@ -825,7 +825,7 @@ Searches Assets/CMDB objects using AQL (Asset Query Language).
 | AQL Query          | Asset Query Language expression used to filter objects (e.g. `objectType = "Computer" AND Name LIKE "web-*"`). |         |
 | Include Attributes | When true, full attribute values are returned for each object. Disable to reduce payload size.                 | true    |
 | Pagination         | Start index and page size controls.                                                                            |         |
-| Start At           | Index of the first result to return.                                                                           | 0       |
+| Start At           | Index of the first result to return. The first result is 0.                                                    | 0       |
 | Max Results        | Maximum number of results per page.                                                                            | 50      |
 
 ### Set Organization Property {#setorganizationproperty}
@@ -846,7 +846,7 @@ Snoozes an Ops alert until the supplied ISO-8601 timestamp.
 | Input            | Comments                                                                         | Default |
 | ---------------- | -------------------------------------------------------------------------------- | ------- |
 | Connection       | The Jira Service Management connection to use.                                   |         |
-| Alert Identifier | The identifier of the alert.                                                     |         |
+| Alert Identifier | The alert's ID (a UUID), as returned in the id field of List Ops Alerts.         |         |
 | Snooze Until     | ISO-8601 timestamp until which the alert is snoozed (e.g. 2026-05-04T18:30:00Z). |         |
 
 ### Transition Request {#transitionrequest}

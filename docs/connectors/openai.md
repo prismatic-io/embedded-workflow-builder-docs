@@ -6,7 +6,7 @@ description: Create chat completions, responses, and images with OpenAI models, 
 
 ![OpenAI](./assets/openai.png#connector-icon)
 [OpenAI](https://openai.com/) is an artificial intelligence research laboratory that develops AI models and APIs.
-It has produced models including [GPT-4](https://openai.com/research/gpt-4) and [GPT-3.5 Turbo](https://platform.openai.com/docs/models/gpt-3-5) for text generation, and [DALL·E 3](https://openai.com/dall-e-3) for image generation.
+It has produced models including [GPT-4](https://openai.com/research/gpt-4) and [GPT-3.5 Turbo](https://developers.openai.com/api/docs/models/gpt-3.5-turbo) for text generation, and [DALL·E 3](https://openai.com/dall-e-3) for image generation.
 
 ## Connections
 
@@ -17,7 +17,7 @@ API Key connection for OpenAI
 Integrations can authenticate with OpenAI using API keys.
 Generate an API key at [platform.openai.com/account/api-keys](https://platform.openai.com/account/api-keys).
 
-If your user is associate with one organization, you can leave the connection's organization field blank.
+If your user is associated with one organization, you can leave the connection's organization field blank.
 Otherwise, specify your organization's ID.
 
 | Input        | Comments                                                                         | Default |
@@ -272,7 +272,7 @@ Send raw HTTP request to OpenAI
 | Input                   | Comments                                                                                                                                                                                                                                | Default         |
 | ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------- |
 | Connection              |                                                                                                                                                                                                                                         |                 |
-| URL                     | Input the path only (/v1/images/generations), The base URL is already included (https://api.openai.com). For example, to connect to https://api.openai.com/v1/images/generations, only /v1/images/generations is entered in this field. | /v1/models      |
+| URL                     | Input the path only (/v1/images/generations). The base URL is already included (https://api.openai.com). For example, to connect to https://api.openai.com/v1/images/generations, only /v1/images/generations is entered in this field. | /v1/models      |
 | Method                  | The HTTP method to use.                                                                                                                                                                                                                 |                 |
 | Data                    | The HTTP body payload to send to the URL.                                                                                                                                                                                               |                 |
 | Form Data               | The Form Data to be sent as a multipart form upload.                                                                                                                                                                                    | <code>[]</code> |

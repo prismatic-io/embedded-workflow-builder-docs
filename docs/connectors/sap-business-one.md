@@ -115,12 +115,12 @@ Create an instance of Business Partners
 
 Create an instance of Invoices.
 
-| Input       | Comments                                                                                                                                     | Default |
-| ----------- | -------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
-| Card Code   | The unique code identifying the business partner (customer or supplier).                                                                     |         |
-| Doc Lines   | The document lines containing item details for the order. Each line should include ItemCode, Quantity, and optionally UnitPrice and TaxCode. |         |
-| Body Fields | Additional fields to include in the request body as a JSON object. These fields will be merged with the other input values.                  |         |
-| Connection  | The SAP Business One connection to use.                                                                                                      |         |
+| Input       | Comments                                                                                                                                       | Default |
+| ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
+| Card Code   | The unique code identifying the business partner (customer or supplier).                                                                       |         |
+| Doc Lines   | The document lines containing item details for the invoice. Each line should include ItemCode, Quantity, and optionally UnitPrice and TaxCode. |         |
+| Body Fields | Additional fields to include in the request body as a JSON object. These fields will be merged with the other input values.                    |         |
+| Connection  | The SAP Business One connection to use.                                                                                                        |         |
 
 ### Create Item {#createitem}
 
@@ -434,7 +434,7 @@ Retrieve a list of records from SAP Business One.
 
 ### List Warehouse Locations {#listwarehouselocations}
 
-Retrieve a collection of Warehouses Locations with all or some selected properties in the given order by specifying the given filter condition.
+Retrieve a collection of Warehouse Locations with all or some selected properties in the given order by specifying the given filter condition.
 
 | Input               | Comments                                                                                                                                                                                                                                                                                                    | Default         |
 | ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------- |

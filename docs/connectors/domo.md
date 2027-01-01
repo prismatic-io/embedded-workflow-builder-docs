@@ -156,7 +156,7 @@ Creates a new page in a Domo instance.
 | Connection | The Domo connection to use.                                                                   |                 |
 | Name       | The name of the page.                                                                         |                 |
 | Parent ID  | The unique identifier of the parent page. If provided, the page will be created as a subpage. |                 |
-| Locked     | When true, restricts other users the ability to make edits to page or its content.            |                 |
+| Locked     | When true, prevents other users from editing the page or its content.                         |                 |
 | Card ID    | The ID of the card to add to the page.                                                        | <code>[]</code> |
 | User ID    | The ID of the user that will be given access to view the page.                                | <code>[]</code> |
 | Group ID   | The ID of the group that will be given access to view the page.                               | <code>[]</code> |
@@ -511,7 +511,7 @@ Lists all DataSets in a Domo instance.
 | Sort       | The DataSet field to sort by. Prefix with a negative sign to reverse the sort (e.g., '-name'). |         |
 | Pagination | Page and page-size controls.                                                                   |         |
 | Limit      | The amount of DataSets to return in the list. The default is 50 and the maximum is 50.         |         |
-| Offset     | The offset of the DataSet ID to begin list of users within the response.                       |         |
+| Offset     | The offset of the DataSet ID to begin list of DataSets within the response.                    |         |
 
 ### List Groups {#listgroups}
 
@@ -572,26 +572,26 @@ Retrieves a list of all accessible projects.
 
 Lists all stream executions that match the specified criteria.
 
-| Input      | Comments                                                                              | Default |
-| ---------- | ------------------------------------------------------------------------------------- | ------- |
-| Connection | The Domo connection to use.                                                           |         |
-| Fetch All  | When true, automatically fetches all pages of results using pagination.               | false   |
-| Stream ID  | The ID of the Stream                                                                  |         |
-| Pagination | Page and page-size controls.                                                          |         |
-| Limit      | The amount of Stream to return in the list. The default is 50 and the maximum is 500. |         |
-| Offset     | The offset of the Stream ID to begin list of users within the response.               |         |
+| Input      | Comments                                                                               | Default |
+| ---------- | -------------------------------------------------------------------------------------- | ------- |
+| Connection | The Domo connection to use.                                                            |         |
+| Fetch All  | When true, automatically fetches all pages of results using pagination.                | false   |
+| Stream ID  | The ID of the Stream                                                                   |         |
+| Pagination | Page and page-size controls.                                                           |         |
+| Limit      | The number of streams to return in the list. The default is 50 and the maximum is 500. |         |
+| Offset     | The offset of the Stream ID to begin list of streams within the response.              |         |
 
 ### List Streams {#liststreams}
 
 Lists all streams the authenticated user has view permissions for.
 
-| Input      | Comments                                                                              | Default |
-| ---------- | ------------------------------------------------------------------------------------- | ------- |
-| Connection | The Domo connection to use.                                                           |         |
-| Fetch All  | When true, automatically fetches all pages of results using pagination.               | false   |
-| Pagination | Page and page-size controls.                                                          |         |
-| Limit      | The amount of Stream to return in the list. The default is 50 and the maximum is 500. |         |
-| Offset     | The offset of the Stream ID to begin list of users within the response.               |         |
+| Input      | Comments                                                                               | Default |
+| ---------- | -------------------------------------------------------------------------------------- | ------- |
+| Connection | The Domo connection to use.                                                            |         |
+| Fetch All  | When true, automatically fetches all pages of results using pagination.                | false   |
+| Pagination | Page and page-size controls.                                                           |         |
+| Limit      | The number of streams to return in the list. The default is 50 and the maximum is 500. |         |
+| Offset     | The offset of the Stream ID to begin list of streams within the response.              |         |
 
 ### List Users {#listusers}
 

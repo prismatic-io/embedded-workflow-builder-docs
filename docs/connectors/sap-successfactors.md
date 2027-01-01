@@ -5,7 +5,7 @@ description: Manage SAP SuccessFactors candidates, job requisitions, job applica
 ---
 
 ![SAP SuccessFactors](./assets/sap-successfactors.png#connector-icon)
-[SAP SuccessFactors](https://www.sap.com/products/hcm.html) is a cloud based human capital management (HCM) platform that helps organizations manage HR processes including recruiting, onboarding, performance management, and employee development.
+[SAP SuccessFactors](https://www.sap.com/products/hcm.html) is a cloud-based human capital management (HCM) platform that helps organizations manage HR processes including recruiting, onboarding, performance management, and employee development.
 This component allows interaction with the SAP SuccessFactors OData API.
 
 ## API Documentation
@@ -62,17 +62,17 @@ Save both `private.pem` (private key) and `public.pem` (certificate) files for l
    - **API Server** (optional): The SAP SuccessFactors API server (defaults to sandbox environment if not specified)
    - **Protocol**: The protocol to use for API connections
 
-| Input                   | Comments                                                                                                                                                                           | Default |
-| ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
-| Company ID              | SAP SuccessFactors Company ID                                                                                                                                                      |         |
-| User                    | Enter the SAP SuccessFactors user ID that you use to access the APIs                                                                                                               |         |
-| API Key                 | Your OAuth2 Success Factors API Key                                                                                                                                                |         |
-| Issuer                  | Issuer information of the SAML assertion                                                                                                                                           |         |
-| Certificate Private Key | Your Private Certificate Key for Success Factors OAuth2                                                                                                                            |         |
-| Certificate             | Your Public Certificate for Success Factors OAuth2                                                                                                                                 |         |
-| Audiences               | Audiences of the SAML assertion                                                                                                                                                    |         |
-| API Server              | Your SAP SuccessFactors api server, if you are not sure, please contact your SAP SuccessFactors administrator. If empty the sandbox environment will be used (sandbox.api.sap.com) |         |
-| Protocol                | The SAP SuccessFactors protocol to use                                                                                                                                             |         |
+| Input                   | Comments                                                                                                                                                                    | Default |
+| ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
+| Company ID              | SAP SuccessFactors Company ID                                                                                                                                               |         |
+| User                    | Enter the SAP SuccessFactors user ID that you use to access the APIs                                                                                                        |         |
+| API Key                 | Your OAuth2 SuccessFactors API Key                                                                                                                                          |         |
+| Issuer                  | Issuer information of the SAML assertion                                                                                                                                    |         |
+| Certificate Private Key | Your Private Certificate Key for SuccessFactors OAuth2                                                                                                                      |         |
+| Certificate             | Your Public Certificate for SuccessFactors OAuth2                                                                                                                           |         |
+| Audiences               | Audiences of the SAML assertion                                                                                                                                             |         |
+| API Server              | Your SAP SuccessFactors API server. If you are not sure, contact your SAP SuccessFactors administrator. If empty the sandbox environment will be used (sandbox.api.sap.com) |         |
+| Protocol                | The SAP SuccessFactors protocol to use                                                                                                                                      |         |
 
 ### Basic Authentication (Notice of Deprecation) {#sap-successfactors-basic-authentication}
 
@@ -113,13 +113,13 @@ Existing integrations using Basic Authentication must move to **API Key Authenti
 SAP SuccessFactors removes HTTP Basic Authentication on November 20, 2026. Instances still using Basic Authentication after that date will fail to connect.
 :::
 
-| Input      | Comments                                                                                                                                                                           | Default |
-| ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
-| Company ID | SAP SuccessFactors Company ID                                                                                                                                                      |         |
-| Username   | SAP SuccessFactors Username                                                                                                                                                        |         |
-| Password   | SAP SuccessFactors Password                                                                                                                                                        |         |
-| Protocol   | The SAP SuccessFactors protocol to use                                                                                                                                             |         |
-| API Server | Your SAP SuccessFactors api server, if you are not sure, please contact your SAP SuccessFactors administrator. If empty the sandbox environment will be used (sandbox.api.sap.com) |         |
+| Input      | Comments                                                                                                                                                                    | Default |
+| ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
+| Company ID | SAP SuccessFactors Company ID                                                                                                                                               |         |
+| Username   | SAP SuccessFactors Username                                                                                                                                                 |         |
+| Password   | SAP SuccessFactors Password                                                                                                                                                 |         |
+| Protocol   | The SAP SuccessFactors protocol to use                                                                                                                                      |         |
+| API Server | Your SAP SuccessFactors API server. If you are not sure, contact your SAP SuccessFactors administrator. If empty the sandbox environment will be used (sandbox.api.sap.com) |         |
 
 ## Triggers
 

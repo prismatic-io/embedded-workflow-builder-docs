@@ -38,21 +38,21 @@ The API key is used for authenticating API requests on behalf of the organizatio
 
 - Enter the API key into the **API Key** field in the connection configuration
 
-Refer to [Rippling's API documentation](https://developer.rippling.com/documentation/) for additional information on API key management and API authentication.
+Refer to [Rippling's API documentation](https://developer.rippling.com/documentation/rest-api) for additional information on API key management and API authentication.
 
 #### Verify Connection
 
 After saving the connection, the API key is ready for use in integration actions.
 
-| Input   | Comments                                                                                                                                                                                               | Default |
-| ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------- |
-| API Key | API key from the Rippling admin console. Navigate to <strong>Admin > Settings > API</strong> in Rippling to generate your API key. [Learn more](https://developer.rippling.com/documentation/rest-api) |         |
+| Input   | Comments                                                                                                                                                                                  | Default |
+| ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
+| API Key | API key from the Rippling admin console. Navigate to **Admin > Settings > API** in Rippling to generate your API key. [Learn more](https://developer.rippling.com/documentation/rest-api) |         |
 
 ### OAuth 2.0 {#authorizationcode}
 
 Authenticate using OAuth 2.0 Authorization Code flow for partner apps requiring user delegation.
 
-To authenticate with Rippling using OAuth 2.0, create and deploy an App Listing in the Rippling partner company dashboard. Refer to the [Developer Portal documentation](https://developer.rippling.com/documentation/developer-portal) for detailed guidance, including the [Partner Requirements](https://developer.rippling.com/documentation/distribute/getting-started/requirements) and [Installation OAuth Guide](https://developer.rippling.com/documentation/distribute/guides/installation).
+To authenticate with Rippling using OAuth 2.0, create and deploy an App Listing in the Rippling partner company dashboard. In the [Developer Portal documentation](https://developer.rippling.com/documentation/developer-portal), review the [partner requirements](https://developer.rippling.com/documentation/developer-portal/getting-started/requirements) and the OAuth installation guide for your app version ([V1](https://developer.rippling.com/documentation/developer-portal/v1-guides/installation) or [V2](https://developer.rippling.com/documentation/developer-portal/v2-guides/installation)).
 
 #### Prerequisites
 
@@ -747,7 +747,7 @@ Send raw HTTP request to Rippling API.
 | Input                   | Comments                                                                                                                                                                                                                                                  | Default         |
 | ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------- |
 | Connection              | The Rippling connection to use.                                                                                                                                                                                                                           |                 |
-| URL                     | Input the path only (/companies/current), The base URL is already included (https://api.rippling.com/platform/api). For example, to connect to https://api.rippling.com/platform/api/companies/current, only /companies/current is entered in this field. |                 |
+| URL                     | Input the path only (/companies/current). The base URL is already included (https://api.rippling.com/platform/api). For example, to connect to https://api.rippling.com/platform/api/companies/current, only /companies/current is entered in this field. |                 |
 | Method                  | The HTTP method to use.                                                                                                                                                                                                                                   |                 |
 | Data                    | The HTTP body payload to send to the URL.                                                                                                                                                                                                                 |                 |
 | Form Data               | The Form Data to be sent as a multipart form upload.                                                                                                                                                                                                      | <code>[]</code> |
@@ -769,7 +769,7 @@ Send raw HTTP request to Rippling API.
 | Input                   | Comments                                                                                                                                                                                                    | Default         |
 | ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------- |
 | Connection              | The Rippling connection to use.                                                                                                                                                                             |                 |
-| URL                     | Input the path only (/workers), The base URL is already included (https://rest.ripplingapis.com). For example, to connect to https://rest.ripplingapis.com/workers, only /workers is entered in this field. |                 |
+| URL                     | Input the path only (/workers). The base URL is already included (https://rest.ripplingapis.com). For example, to connect to https://rest.ripplingapis.com/workers, only /workers is entered in this field. |                 |
 | Method                  | The HTTP method to use.                                                                                                                                                                                     |                 |
 | Data                    | The HTTP body payload to send to the URL.                                                                                                                                                                   |                 |
 | Form Data               | The Form Data to be sent as a multipart form upload.                                                                                                                                                        | <code>[]</code> |

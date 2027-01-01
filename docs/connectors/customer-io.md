@@ -19,7 +19,7 @@ This component was built using the [Customer.io Track API Reference](https://doc
 Authenticate requests to Customer.io using an API key and secret.
 
 To authenticate with Customer.io, both an API Key and a Site ID are required.
-The Customer.io **API Key** serves as the API Key, and the **Site ID** serves as the API Secret.
+The Customer.io **Site ID** serves as the API username, and the **API Key** serves as the API secret.
 
 #### Prerequisites
 

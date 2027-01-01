@@ -67,7 +67,7 @@ Retrieve all documents in a collection that match a query.
 
 ### Find One {#findone}
 
-Retrieve one document in a collection that match a query. If no document is found, an error is thrown.
+Retrieve one document in a collection that matches a query. If no document is found, an error is thrown.
 
 | Input                     | Comments                                                                                                                                                                                                                                                                                                                     | Default         |
 | ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------- |
@@ -80,10 +80,10 @@ Retrieve one document in a collection that match a query. If no document is foun
 
 Insert new documents into a collection
 
-| Input      | Comments                                                                                    | Default         |
-| ---------- | ------------------------------------------------------------------------------------------- | --------------- |
-| Documents  | For each item, provide a document ( Javascript Object ) to be inserted into the collection. | <code>[]</code> |
-| Connection |                                                                                             |                 |
+| Input      | Comments                                                                                  | Default         |
+| ---------- | ----------------------------------------------------------------------------------------- | --------------- |
+| Documents  | For each item, provide a document (JavaScript object) to be inserted into the collection. | <code>[]</code> |
+| Connection |                                                                                           |                 |
 
 ### Insert One {#insertone}
 

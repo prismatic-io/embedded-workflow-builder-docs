@@ -185,7 +185,7 @@ Returns a worker demographic by Associate OID
 
 ### Get Worker Metadata {#getworkersmetadata}
 
-Retrieves a meta on workers
+Retrieves metadata on workers
 
 | Input      | Comments                                                                                                                                                                                                                                 | Default |
 | ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |

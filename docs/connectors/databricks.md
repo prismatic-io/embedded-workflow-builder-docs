@@ -115,12 +115,12 @@ Create a Databricks execution context
 
 Run a SQL query in the Databricks workspace. You can choose to wait for the result or asynchronously issue the request and return the statement ID.
 
-| Input          | Comments                                                                                                                                                                                      | Default |
-| -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
-| Connection     | The Databricks connection to use.                                                                                                                                                             |         |
-| Warehouse ID   | The unique identifier for the Databricks SQL warehouse.                                                                                                                                       |         |
-| SQL Statement  | The SQL statement to execute against the Databricks SQL warehouse.                                                                                                                            |         |
-| SQL Parameters | The parameters to use in the SQL statement. This should represent an array of objects, and each object should have a name and value. For example, [{ "name": "my_name", "value": "the name" } |         |
+| Input          | Comments                                                                                                                                                                                       | Default |
+| -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
+| Connection     | The Databricks connection to use.                                                                                                                                                              |         |
+| Warehouse ID   | The unique identifier for the Databricks SQL warehouse.                                                                                                                                        |         |
+| SQL Statement  | The SQL statement to execute against the Databricks SQL warehouse.                                                                                                                             |         |
+| SQL Parameters | The parameters to use in the SQL statement. This should represent an array of objects, and each object should have a name and value. For example, [{ "name": "my_name", "value": "the name" }] |         |
 
 ### Get Cluster {#getcluster}
 

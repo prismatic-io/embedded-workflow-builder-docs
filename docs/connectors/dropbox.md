@@ -19,6 +19,10 @@ This component was built using the [Dropbox API Documentation](https://www.dropb
 
 OAuth 2.0 Connectivity for Dropbox
 
+:::note[Build-Only Connection Available]
+If **Components** > **Dropbox** > **Connections** lists a **Build Only** connection, it can be used for development, testing and proofs of concept without creating an OAuth app. It cannot be used in production or by customers, so complete the steps below before deploying.
+:::
+
 This component uses OAuth 2.0 to connect to Dropbox's API.
 
 #### Prerequisites

@@ -44,7 +44,7 @@ The Greenhouse Harvest API uses Basic Auth over HTTPS for authentication. The us
 
 ### Notice of Deprecation
 
-This connection authenticates against the Harvest v1/v2 API, which sunsets on **August 31, 2026**. Please migrate integrations to the **OAuth 2.0 Client Credentials (Harvest v3)** connection and accompanying actions to utilize the go forward the Harvest v3 API.
+This connection authenticates against the Harvest v1/v2 API, which sunsets on **August 31, 2026**. Please migrate integrations to the **OAuth 2.0 Client Credentials (Harvest v3)** connection and accompanying actions to use the Harvest v3 API going forward.
 
 #### Migrating to Harvest v3 (deadline August 31, 2026)
 
@@ -530,7 +530,7 @@ Updates an existing user.
 | On Behalf Of User ID    | The unique identifier of the user issuing this request. Required for auditing purposes.                                                                                                                |                         |
 | First Name              | The user’s new first name. If included, this cannot be blank.                                                                                                                                          |                         |
 | Last Name               | The user’s new last name. If included, this cannot be blank.                                                                                                                                           |                         |
-| Email                   | The user element must contain one of ‘employee_id’, 'email’, or 'user_id’, but not more than one. If included, this cannot be blank, nor can it match any other email for a user in this organization. |                         |
+| Email                   | The user element must contain one of 'employee_id', 'email', or 'user_id', but not more than one. If included, this cannot be blank, nor can it match any other email for a user in this organization. |                         |
 | Employee ID             | The user’s external employee id. If included, this cannot be blank, nor can it match any other employee-id for a user in this organization.                                                            |                         |
 | Office IDs              | Replace the current offices for this user with new offices. An empty array will remove all offices on this user.                                                                                       | <code>["000xxx"]</code> |
 | External Office IDs     | This may be used instead of office_ids and represents the ID of the office in an external system. If this is used, office_ids must be blank and vice versa.                                            | <code>["000xxx"]</code> |
@@ -833,7 +833,7 @@ Sends a raw HTTP request to Greenhouse.
 | Input                   | Comments                                                                                                                                                                                                 | Default         |
 | ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------- |
 | Connection              | The Greenhouse connection to use.                                                                                                                                                                        |                 |
-| URL                     | Input the path only (/jobs), The base URL is already included (https://harvest.greenhouse.io/v3). For example, to connect to https://harvest.greenhouse.io/v3/jobs, only /jobs is entered in this field. |                 |
+| URL                     | Input the path only (/jobs). The base URL is already included (https://harvest.greenhouse.io/v3). For example, to connect to https://harvest.greenhouse.io/v3/jobs, only /jobs is entered in this field. |                 |
 | Method                  | The HTTP method to use.                                                                                                                                                                                  |                 |
 | Data                    | The HTTP body payload to send to the URL.                                                                                                                                                                |                 |
 | Form Data               | The Form Data to be sent as a multipart form upload.                                                                                                                                                     | <code>[]</code> |
@@ -856,7 +856,7 @@ Sends a raw HTTP request to Greenhouse.
 | ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------- |
 | Connection              | The Greenhouse connection to use.                                                                                                                                                                               |                 |
 | API Version             | The version of the Greenhouse Harvest API to use. Defaults to "v1".                                                                                                                                             | v1              |
-| URL                     | Input the path only (/jobs), The base URL is already included (https://harvest.greenhouse.io/{version}). For example, to connect to https://harvest.greenhouse.io/v1/jobs, only /jobs is entered in this field. |                 |
+| URL                     | Input the path only (/jobs). The base URL is already included (https://harvest.greenhouse.io/{version}). For example, to connect to https://harvest.greenhouse.io/v1/jobs, only /jobs is entered in this field. |                 |
 | Method                  | The HTTP method to use.                                                                                                                                                                                         |                 |
 | Data                    | The HTTP body payload to send to the URL.                                                                                                                                                                       |                 |
 | Form Data               | The Form Data to be sent as a multipart form upload.                                                                                                                                                            | <code>[]</code> |

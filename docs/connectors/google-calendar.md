@@ -1,18 +1,26 @@
 ---
 title: Google Calendar Connector
 sidebar_label: Google Calendar
-description: Manage calendars and events in Google Calendar
+description: Manage calendars and events in Google Calendar.
 ---
 
 ![Google Calendar](./assets/google-calendar.png#connector-icon)
 [Google Calendar](https://calendar.google.com/calendar/) is a time-management and scheduling calendar service developed by Google.
 This component allows you to create, read, update and delete events and calendars connected to your Google account.
 
+## API Documentation
+
+This component was built using the [Google Calendar API v3](https://developers.google.com/workspace/calendar/api/v3/reference).
+
 ## Connections
 
 ### OAuth 2.0 {#oauth2}
 
-OAuth 2.0 connection for Google Calendar
+Authenticate using OAuth 2.0.
+
+:::note[Build-Only Connection Available]
+If **Components** > **Google Calendar** > **Connections** lists a **Build Only** connection, it can be used for development, testing and proofs of concept without creating an OAuth app. It cannot be used in production or by customers, so complete the steps below before deploying.
+:::
 
 The Google Calendar component authenticates requests through the Google Cloud Platform (GCP) OAuth 2.0 service.
 A GCP OAuth 2.0 app is required for the integration to authenticate and perform Google Calendar tasks on behalf of users.
@@ -60,7 +68,7 @@ Google requires OAuth apps that request access to user data to pass a verificati
 
 Google OAuth apps pass through three stages before they are ready for production use.
 
-**Testing (unpublished):** The app is only accessible to users manually added as test users in the OAuth consent screen. Up to 100 test users are allowed — all other users receive an error. This is the expected state during initial development.
+**Testing (unpublished):** The app is only accessible to users manually added as test users in the OAuth consent screen. Up to 100 test users are allowed. All other users receive an error. This is the expected state during initial development.
 
 **Published, unverified:** After publishing the app, all Google users can authenticate. However, for sensitive scopes, users see a **"This app isn't verified"** warning. Users can proceed by clicking **Advanced** → **Go to [app name] (unsafe)**, but this warning reduces trust and may be blocked by organizations with strict Google Workspace policies.
 
@@ -79,18 +87,18 @@ The scopes used by this component are classified as **sensitive** by Google. Sub
 
 1. On the **OAuth consent screen**, click **Prepare for verification**
 2. Provide a privacy policy URL, authorized domain, and app logo
-3. Submit for review — Google typically responds within several weeks
+3. Submit for review. Google typically responds within several weeks
 
 Refer to [Google's OAuth consent screen documentation](https://support.google.com/cloud/answer/10311615) for the full verification requirements.
 
 This connection uses OAuth 2.0, a common authentication mechanism for integrations.
 Read about how OAuth 2.0 works [here](../oauth2.md).
 
-| Input         | Comments                                                                                                                                           | Default                                  |
-| ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------- |
-| Scopes        | Space-delimited list of OAuth 2.0 scopes. See [Google Calendar API scopes](https://developers.google.com/calendar/api/auth) for available options. | https://www.googleapis.com/auth/calendar |
-| Client ID     | Client ID from your Google Cloud Platform OAuth 2.0 credentials.                                                                                   |                                          |
-| Client Secret | Client Secret from your Google Cloud Platform OAuth 2.0 credentials.                                                                               |                                          |
+| Input         | Comments                                                                                                                                                                   | Default                                  |
+| ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------- |
+| Scopes        | Space-delimited list of OAuth 2.0 scopes. See [Google Calendar API scopes](https://developers.google.com/workspace/calendar/api/auth) for available options.               | https://www.googleapis.com/auth/calendar |
+| Client ID     | The Client ID from the Google Cloud Console OAuth 2.0 credentials. See [Create access credentials](https://developers.google.com/workspace/guides/create-credentials).     |                                          |
+| Client Secret | The Client Secret from the Google Cloud Console OAuth 2.0 credentials. See [Create access credentials](https://developers.google.com/workspace/guides/create-credentials). |                                          |
 
 ## Triggers
 
@@ -121,46 +129,55 @@ Retrieves existing and ongoing events in a specified Google Calendar. Load histo
 
 Create a new calendar
 
-| Input       | Comments                                                                                                                | Default |
-| ----------- | ----------------------------------------------------------------------------------------------------------------------- | ------- |
-| Summary     | The title or summary of the event.                                                                                      |         |
-| Description | A detailed description of the event.                                                                                    |         |
-| Time Zone   | The timezone of the event in IANA Time Zone Database format. See [IANA timezone list](https://www.iana.org/time-zones). |         |
-| Connection  | The Google Calendar connection to use.                                                                                  |         |
+| Input       | Comments                                                                                  | Default |
+| ----------- | ----------------------------------------------------------------------------------------- | ------- |
+| Summary     | The title of the calendar.                                                                |         |
+| Description | The description of the calendar.                                                          |         |
+| Time Zone   | The time zone of the calendar in IANA Time Zone Database format, such as America/Chicago. |         |
+| Connection  | The Google Calendar connection to use.                                                    |         |
 
 ### Create Event {#createevent}
 
 Create a new event in a given calendar
 
-| Input                   | Comments                                                                                                                                                                                    | Default                                                                                                                                                                               |
-| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Calendar ID             | The unique identifier of the calendar. Use 'primary' for the user's primary calendar.                                                                                                       |                                                                                                                                                                                       |
-| Summary                 | The title or summary of the event.                                                                                                                                                          |                                                                                                                                                                                       |
-| Description             | A detailed description of the event.                                                                                                                                                        |                                                                                                                                                                                       |
-| Time Zone               | The timezone of the event in IANA Time Zone Database format. See [IANA timezone list](https://www.iana.org/time-zones).                                                                     |                                                                                                                                                                                       |
-| Start Time              | The start time of the event in ISO 8601 format with timezone offset.                                                                                                                        |                                                                                                                                                                                       |
-| End Time                | The end time of the event in ISO 8601 format with timezone offset.                                                                                                                          |                                                                                                                                                                                       |
-| Event Location          | The physical or virtual location of the event.                                                                                                                                              |                                                                                                                                                                                       |
-| Attendees               | Array of attendee objects with email addresses and optional flags. See [Google Calendar Events API](https://developers.google.com/calendar/api/v3/reference/events/insert) for full schema. | <code>[<br /> {<br /> "email": "john.doe@example.com",<br /> "optional": false<br /> },<br /> {<br /> "email": "jane.smith@example.com",<br /> "optional": true<br /> }<br />]</code> |
-| Remind Method           | How to send the event reminder. Only used when 'Default Reminder' is false.                                                                                                                 |                                                                                                                                                                                       |
-| Default Reminder        | When true, the event uses the default reminder settings from the calendar.                                                                                                                  | false                                                                                                                                                                                 |
-| Remind Before (minutes) | Number of minutes before the event to send the reminder. Only used when 'Default Reminder' is false.                                                                                        |                                                                                                                                                                                       |
-| Add Conference Event    | When true, creates a Google Meet conference link for the event.                                                                                                                             | false                                                                                                                                                                                 |
-| Connection              | The Google Calendar connection to use.                                                                                                                                                      |                                                                                                                                                                                       |
-| Send Updates            | Whether to send notifications about the creation of the new event. Note that some emails might still be sent. The default is false.                                                         |                                                                                                                                                                                       |
+| Input                   | Comments                                                                                                                                                                                              | Default |
+| ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
+| Connection              | The Google Calendar connection to use.                                                                                                                                                                |         |
+| Calendar ID             | The unique identifier of the calendar. Use 'primary' for the user's primary calendar.                                                                                                                 |         |
+| Summary                 | The title or summary of the event.                                                                                                                                                                    |         |
+| Description             | A detailed description of the event.                                                                                                                                                                  |         |
+| Time Zone               | The timezone of the event in IANA Time Zone Database format. See [IANA timezone list](https://www.iana.org/time-zones).                                                                               |         |
+| Start Time              | The start time of the event in ISO 8601 format with timezone offset.                                                                                                                                  |         |
+| End Time                | The end time of the event in ISO 8601 format with timezone offset.                                                                                                                                    |         |
+| Event Location          | The physical or virtual location of the event.                                                                                                                                                        |         |
+| Attendees               | Array of attendee objects with email addresses and optional flags. See [Google Calendar Events API](https://developers.google.com/workspace/calendar/api/v3/reference/events/insert) for full schema. |         |
+| Default Reminder        | When true, the event uses the default reminder settings from the calendar.                                                                                                                            | false   |
+| Remind Method           | How to send the event reminder. Only used when 'Default Reminder' is false.                                                                                                                           |         |
+| Remind Before (minutes) | Number of minutes before the event to send the reminder. Only used when 'Default Reminder' is false.                                                                                                  |         |
+| Add Conference Event    | When true, creates a Google Meet conference link for the event.                                                                                                                                       | false   |
+| Send Updates            | Guests who should receive notifications about the creation of the event. Note that some emails might still be sent.                                                                                   |         |
 
 ### Delete Calendar {#deletecalendar}
 
-Delete an existing calendar by Id
+Remove a subscribed calendar from the user's calendar list. A calendar the user owns cannot be removed this way; use Delete Calendar Permanently.
 
 | Input       | Comments                                                                              | Default |
 | ----------- | ------------------------------------------------------------------------------------- | ------- |
 | Calendar ID | The unique identifier of the calendar. Use 'primary' for the user's primary calendar. |         |
 | Connection  | The Google Calendar connection to use.                                                |         |
 
+### Delete Calendar Permanently {#deletecalendarpermanently}
+
+Permanently delete a secondary calendar and its events.
+
+| Input       | Comments                                                                                                      | Default |
+| ----------- | ------------------------------------------------------------------------------------------------------------- | ------- |
+| Connection  | The Google Calendar connection to use.                                                                        |         |
+| Calendar ID | The secondary calendar to delete. The authenticated user must own it. The primary calendar cannot be deleted. |         |
+
 ### Delete Event {#deleteevent}
 
-Delete an event by an Id
+Delete an event by ID
 
 | Input        | Comments                                                                              | Default |
 | ------------ | ------------------------------------------------------------------------------------- | ------- |
@@ -192,12 +209,12 @@ Get the information and metadata of an event by Id
 
 List all calendars
 
-| Input       | Comments                                                                                     | Default |
-| ----------- | -------------------------------------------------------------------------------------------- | ------- |
-| Page Token  | Pagination token returned from a previous request to retrieve the next page of results.      |         |
-| Max Results | Maximum number of results to return (1-250).                                                 |         |
-| Connection  | The Google Calendar connection to use.                                                       |         |
-| Fetch All   | When true, fetches all pages of results, ignoring the 'Max Results' and 'Page Token' inputs. | false   |
+| Input       | Comments                                                                                                                   | Default |
+| ----------- | -------------------------------------------------------------------------------------------------------------------------- | ------- |
+| Connection  | The Google Calendar connection to use.                                                                                     |         |
+| Fetch All   | When true, automatically fetches all pages of results using pagination. Ignores the 'Max Results' and 'Page Token' inputs. | false   |
+| Page Token  | Pagination token returned from a previous request to retrieve the next page of results.                                    |         |
+| Max Results | Maximum number of results to return (1-250).                                                                               |         |
 
 ### List Events {#listevents}
 
@@ -207,7 +224,7 @@ List all events in a given calendar
 | ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
 | Connection              | The Google Calendar connection to use.                                                                                                                           |         |
 | Calendar ID             | The unique identifier of the calendar. Use 'primary' for the user's primary calendar.                                                                            |         |
-| Fetch All               | When true, fetches all pages of results, ignoring the 'Max Results' and 'Page Token' inputs.                                                                     | false   |
+| Fetch All               | When true, automatically fetches all pages of results using pagination. Ignores the 'Max Results' and 'Page Token' inputs.                                       | false   |
 | Max Results             | Maximum number of results to return (1-250).                                                                                                                     |         |
 | Page Token              | Pagination token returned from a previous request to retrieve the next page of results.                                                                          |         |
 | Sync Token              | Token for retrieving only resources modified since the last sync request.                                                                                        |         |
@@ -229,7 +246,7 @@ Send raw HTTP request to Google Calendar
 | Input                   | Comments                                                                                                                                                                                                                   | Default         |
 | ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------- |
 | Connection              | The Google Calendar connection to use.                                                                                                                                                                                     |                 |
-| URL                     | Input the path only (/colors), The base URL is already included (https://www.googleapis.com/calendar/v3). For example, to connect to https://www.googleapis.com/calendar/v3/colors, only /colors is entered in this field. |                 |
+| URL                     | Input the path only (/colors). The base URL is already included (https://www.googleapis.com/calendar/v3). For example, to connect to https://www.googleapis.com/calendar/v3/colors, only /colors is entered in this field. |                 |
 | Method                  | The HTTP method to use.                                                                                                                                                                                                    |                 |
 | Data                    | The HTTP body payload to send to the URL.                                                                                                                                                                                  |                 |
 | Form Data               | The Form Data to be sent as a multipart form upload.                                                                                                                                                                       | <code>[]</code> |
@@ -248,19 +265,19 @@ Send raw HTTP request to Google Calendar
 
 Update the information and metadata of an existing event
 
-| Input                   | Comments                                                                                                                                                                                    | Default                                                                                                                                                                               |
-| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Calendar ID             | The unique identifier of the calendar. Use 'primary' for the user's primary calendar.                                                                                                       |                                                                                                                                                                                       |
-| Event ID                | The unique identifier of the event.                                                                                                                                                         |                                                                                                                                                                                       |
-| Summary                 | The title or summary of the event.                                                                                                                                                          |                                                                                                                                                                                       |
-| Description             | A detailed description of the event.                                                                                                                                                        |                                                                                                                                                                                       |
-| Time Zone               | The timezone of the event in IANA Time Zone Database format. See [IANA timezone list](https://www.iana.org/time-zones).                                                                     |                                                                                                                                                                                       |
-| Start Time              | The start time of the event in ISO 8601 format with timezone offset.                                                                                                                        |                                                                                                                                                                                       |
-| End Time                | The end time of the event in ISO 8601 format with timezone offset.                                                                                                                          |                                                                                                                                                                                       |
-| Event Location          | The physical or virtual location of the event.                                                                                                                                              |                                                                                                                                                                                       |
-| Attendees               | Array of attendee objects with email addresses and optional flags. See [Google Calendar Events API](https://developers.google.com/calendar/api/v3/reference/events/insert) for full schema. | <code>[<br /> {<br /> "email": "john.doe@example.com",<br /> "optional": false<br /> },<br /> {<br /> "email": "jane.smith@example.com",<br /> "optional": true<br /> }<br />]</code> |
-| Default Reminder        | When true, the event uses the default reminder settings from the calendar.                                                                                                                  | false                                                                                                                                                                                 |
-| Remind Method           | How to send the event reminder. Only used when 'Default Reminder' is false.                                                                                                                 |                                                                                                                                                                                       |
-| Remind Before (minutes) | Number of minutes before the event to send the reminder. Only used when 'Default Reminder' is false.                                                                                        |                                                                                                                                                                                       |
-| Connection              | The Google Calendar connection to use.                                                                                                                                                      |                                                                                                                                                                                       |
-| Send Updates            | Guests who should receive notifications about the event update (for example, title changes, etc.).                                                                                          |                                                                                                                                                                                       |
+| Input                   | Comments                                                                                                                                                                                              | Default |
+| ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
+| Connection              | The Google Calendar connection to use.                                                                                                                                                                |         |
+| Calendar ID             | The unique identifier of the calendar. Use 'primary' for the user's primary calendar.                                                                                                                 |         |
+| Event ID                | The unique identifier of the event.                                                                                                                                                                   |         |
+| Time Zone               | The timezone of the event in IANA Time Zone Database format. See [IANA timezone list](https://www.iana.org/time-zones).                                                                               |         |
+| Start Time              | The start time of the event in ISO 8601 format with timezone offset.                                                                                                                                  |         |
+| End Time                | The end time of the event in ISO 8601 format with timezone offset.                                                                                                                                    |         |
+| Summary                 | The title or summary of the event.                                                                                                                                                                    |         |
+| Description             | A detailed description of the event.                                                                                                                                                                  |         |
+| Event Location          | The physical or virtual location of the event.                                                                                                                                                        |         |
+| Attendees               | Array of attendee objects with email addresses and optional flags. See [Google Calendar Events API](https://developers.google.com/workspace/calendar/api/v3/reference/events/insert) for full schema. |         |
+| Default Reminder        | When true, the event uses the default reminder settings from the calendar.                                                                                                                            | false   |
+| Remind Method           | How to send the event reminder. Only used when 'Default Reminder' is false.                                                                                                                           |         |
+| Remind Before (minutes) | Number of minutes before the event to send the reminder. Only used when 'Default Reminder' is false.                                                                                                  |         |
+| Send Updates            | Guests who should receive notifications about the event update (for example, title changes, etc.).                                                                                                    |         |

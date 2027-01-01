@@ -23,7 +23,7 @@ Loop over items. Applies each step in sequence, and returns a new collection of 
 
 ### Repeat X Times {#loopntimes}
 
-Loops over the the steps in the loop N times, or until a loop break occurs.
+Loops over the steps in the loop N times, or until a loop break occurs.
 
 | Input                | Comments                                              | Default |
 | -------------------- | ----------------------------------------------------- | ------- |

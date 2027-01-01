@@ -1,7 +1,7 @@
 ---
 title: Google Drive Connector
 sidebar_label: Google Drive
-description: Manage files, folders, and drives, and monitor activity in Google Drive
+description: Manage files, folders, and drives, and monitor activity in Google Drive.
 ---
 
 ![Google Drive](./assets/google-drive.png#connector-icon)
@@ -10,13 +10,20 @@ This component allows creating, copying, downloading, updating, listing, and del
 
 ## API Documentation
 
-This component was built using the [Google Drive API v3](https://developers.google.com/drive/api/v3/reference)
+This component was built using the following API References:
+
+- [Google Drive API v3](https://developers.google.com/workspace/drive/api/reference/rest/v3)
+- [Google Drive Activity API](https://developers.google.com/workspace/drive/activity/v2)
 
 ## Connections
 
 ### OAuth2 {#oauth2}
 
-OAuth2 Connection
+Authenticate using OAuth 2.0.
+
+:::note[Build-Only Connection Available]
+If **Components** > **Google Drive** > **Connections** lists a **Build Only** connection, it can be used for development, testing and proofs of concept without creating an OAuth app. It cannot be used in production or by customers, so complete the steps below before deploying.
+:::
 
 The Google Drive component authenticates requests through the Google Cloud Platform (GCP) OAuth 2.0 service.
 A GCP OAuth 2.0 app is required for the integration to authenticate and perform Google Drive tasks on behalf of users.
@@ -83,19 +90,19 @@ This component uses **restricted scopes** (`https://www.googleapis.com/auth/driv
 
 1. On the **OAuth consent screen**, click **Prepare for verification**
 2. Provide a privacy policy URL, authorized domain, and app logo
-3. Arrange a **security assessment** with a [Google-approved assessor](https://support.google.com/cloud/answer/10311615). This is required for restricted scopes.
+3. Arrange a **security assessment** with a [Google-approved assessor](https://support.google.com/cloud/answer/13465431). This is required for restricted scopes.
 4. Submit for review. Restricted scope reviews can take longer than sensitive scope reviews.
 
-Refer to [Google's OAuth consent screen documentation](https://support.google.com/cloud/answer/10311615) for the full verification requirements.
+Refer to [Google's app verification documentation](https://support.google.com/cloud/answer/13461325) for the full verification requirements.
 
 This connection uses OAuth 2.0, a common authentication mechanism for integrations.
 Read about how OAuth 2.0 works [here](../oauth2.md).
 
-| Input         | Comments                                                                                                   | Default                                                                                       |
-| ------------- | ---------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
-| Scopes        | Space delimited listing of scopes. https://developers.google.com/identity/protocols/oauth2/scopes#drive    | https://www.googleapis.com/auth/drive https://www.googleapis.com/auth/drive.activity.readonly |
-| Client ID     | The Client ID from the Google Cloud Console. Navigate to APIs & Services > Credentials to find this value. |                                                                                               |
-| Client Secret | The Client Secret from the Google Cloud Console. This value is shown when creating OAuth 2.0 credentials.  |                                                                                               |
+| Input         | Comments                                                                                                                                                                                                       | Default                                                                                       |
+| ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| Scopes        | Space delimited listing of scopes. See the [OAuth 2.0 scopes for Google APIs](https://developers.google.com/identity/protocols/oauth2/scopes#drive) for available scopes.                                      | https://www.googleapis.com/auth/drive https://www.googleapis.com/auth/drive.activity.readonly |
+| Client ID     | The Client ID from the Google Cloud Console. Navigate to APIs & Services > Credentials to find this value. See [Create access credentials](https://developers.google.com/workspace/guides/create-credentials). |                                                                                               |
+| Client Secret | The Client Secret from the Google Cloud Console. This value is shown when creating OAuth 2.0 credentials. See [Create access credentials](https://developers.google.com/workspace/guides/create-credentials).  |                                                                                               |
 
 ## Triggers
 
@@ -105,12 +112,12 @@ Retrieves existing and ongoing Google Drive activity. Load history once, check f
 
 | Input                  | Comments                                                                                                                                                                                                                                                                      | Default         |
 | ---------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------- |
+| Connection             | The Connection to use for Google Drive authorization.                                                                                                                                                                                                                         |                 |
+| Look-back Date         | The date the initial sync starts from, in YYYY-MM-DD format. Cannot be a future date. Leave empty to start from the first recurrence with no backfill. When set, the initial sync seeds each file modified on or after this date once, then hands off to incremental polling. |                 |
 | Trigger Events         | The event types the trigger will poll.                                                                                                                                                                                                                                        | <code>[]</code> |
 | File ID                | Return activities for this Drive item.                                                                                                                                                                                                                                        |                 |
-| Folder or Drive ID     | Return activities for this Drive or folder, plus all children and descendants. You may supply an array of drive or folder IDs.                                                                                                                                                |                 |
+| Folder or Drive ID     | Return activities for this Drive or folder, plus all children and descendants. Accepts a single ID or a list of drive or folder IDs.                                                                                                                                          |                 |
 | Consolidation Strategy | Details on how to consolidate related actions that make up the activity. If not set, then related actions aren't consolidated.                                                                                                                                                |                 |
-| Look-back Date         | The date the initial sync starts from, in YYYY-MM-DD format. Cannot be a future date. Leave empty to start from the first recurrence with no backfill. When set, the initial sync seeds each file modified on or after this date once, then hands off to incremental polling. |                 |
-| Connection             | The Connection to use for Google Drive authorization.                                                                                                                                                                                                                         |                 |
 
 ### New and Updated Files {#pollchangestrigger}
 
@@ -132,12 +139,16 @@ Receive and validate webhook requests from Google Drive for webhooks you configu
 
 Copy a file by file id
 
-| Input      | Comments                                                                                                              | Default |
-| ---------- | --------------------------------------------------------------------------------------------------------------------- | ------- |
-| Connection | The Connection to use for Google Drive authorization.                                                                 |         |
-| File ID    | A unique opaque ID for each file. File IDs are stable throughout the life of the file, even if the file name changes. |         |
-| File Name  | The name of the file.                                                                                                 |         |
-| Folder ID  | A unique opaque ID for each folder.                                                                                   |         |
+| Input                         | Comments                                                                                                                                                                                 | Default |
+| ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
+| Connection                    | The Connection to use for Google Drive authorization.                                                                                                                                    |         |
+| File List Folder ID           | Lists only the files in this folder in the File ID dropdown. Narrows the File ID dropdown only; not used when the step runs.                                                             |         |
+| File List Includes Subfolders | When true, the File ID dropdown also lists files in every folder below File List Folder ID. Narrows the File ID dropdown only; not used when the step runs.                              | false   |
+| File List Newest Files Only   | When true, the File ID dropdown loads only the most recently modified files, up to File List Page Size. Narrows the File ID dropdown only; not used when the step runs.                  | false   |
+| File List Page Size           | With File List Newest Files Only, how many of the newest files the File ID dropdown loads, from 1 to 1000 (default 100). Narrows the File ID dropdown only; not used when the step runs. |         |
+| File ID                       | A unique opaque ID for each file. File IDs are stable throughout the life of the file, even if the file name changes.                                                                    |         |
+| File Name                     | The name of the file.                                                                                                                                                                    |         |
+| Folder ID                     | A unique opaque ID for each folder.                                                                                                                                                      |         |
 
 ### Create File {#createfile}
 
@@ -163,13 +174,13 @@ Create a directory file
 
 ### Create Webhook for Drive {#createdrivewebhook}
 
-Create a webhook to receive notifications of changes with a Google Drive
+Create a webhook to receive notifications of changes to a Google Drive
 
 | Input           | Comments                                                                                                                                                   | Default |
 | --------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
 | Connection      | The Connection to use for Google Drive authorization.                                                                                                      |         |
-| Drive ID        | The ID of the shared drive to watch for changes. Leave empty, or enter 'my-drive', to watch the user's own changes instead.                                |         |
 | Endpoint        | The URL where webhook notifications will be sent.                                                                                                          |         |
+| Drive ID        | The ID of the shared drive to watch for changes. Leave empty, or enter 'my-drive', to watch the user's own changes instead.                                |         |
 | Expiration Time | The time at which the webhook will expire as a UNIX timestamp in milliseconds. Defaults to 1 hour from now, and can be set to a maximum of 1 day from now. |         |
 
 ### Create Webhook for File or Folder {#createfilewebhook}
@@ -187,11 +198,15 @@ Create a webhook to receive notifications of changes for a file or folder
 
 Delete a file by file id
 
-| Input      | Comments                                                                                                                                                                                                                                                                         | Default |
-| ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
-| Connection | The Connection to use for Google Drive authorization.                                                                                                                                                                                                                            |         |
-| File ID    | A unique opaque ID for each file. File IDs are stable throughout the life of the file, even if the file name changes.                                                                                                                                                            |         |
-| Fields     | Fields to return in the response. For list operations, wrap field names in files(), e.g., files(id,name,mimeType). If unspecified, returns all fields. See [Google's fields parameter documentation](https://developers.google.com/workspace/drive/api/guides/fields-parameter). | \*      |
+| Input                         | Comments                                                                                                                                                                                                                                                                         | Default |
+| ----------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
+| Connection                    | The Connection to use for Google Drive authorization.                                                                                                                                                                                                                            |         |
+| File List Folder ID           | Lists only the files in this folder in the File ID dropdown. Narrows the File ID dropdown only; not used when the step runs.                                                                                                                                                     |         |
+| File List Includes Subfolders | When true, the File ID dropdown also lists files in every folder below File List Folder ID. Narrows the File ID dropdown only; not used when the step runs.                                                                                                                      | false   |
+| File List Newest Files Only   | When true, the File ID dropdown loads only the most recently modified files, up to File List Page Size. Narrows the File ID dropdown only; not used when the step runs.                                                                                                          | false   |
+| File List Page Size           | With File List Newest Files Only, how many of the newest files the File ID dropdown loads, from 1 to 1000 (default 100). Narrows the File ID dropdown only; not used when the step runs.                                                                                         |         |
+| File ID                       | A unique opaque ID for each file. File IDs are stable throughout the life of the file, even if the file name changes.                                                                                                                                                            |         |
+| Fields                        | Fields to return in the response. For list operations, wrap field names in files(), e.g., files(id,name,mimeType). If unspecified, returns all fields. See [Google's fields parameter documentation](https://developers.google.com/workspace/drive/api/guides/fields-parameter). | \*      |
 
 ### Delete Webhook {#deletewebhook}
 
@@ -232,21 +247,29 @@ Get the information and metadata of the user that is currently logged in
 
 Gets a file's metadata and content by ID.
 
-| Input                 | Comments                                                                                                                                                                                                                                               | Default |
-| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------- |
-| Connection            | The Connection to use for Google Drive authorization.                                                                                                                                                                                                  |         |
-| File ID               | A unique opaque ID for each file. File IDs are stable throughout the life of the file, even if the file name changes.                                                                                                                                  |         |
-| Preferred Export Type | The MIME type to export the file as. Required for Google Workspace files (Docs, Sheets, Slides), which can only be downloaded by export, and must be one of the file's available export types (see List File's Export Types). Ignored for other files. |         |
+| Input                         | Comments                                                                                                                                                                                                                                               | Default |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------- |
+| Connection                    | The Connection to use for Google Drive authorization.                                                                                                                                                                                                  |         |
+| File List Folder ID           | Lists only the files in this folder in the File ID dropdown. Narrows the File ID dropdown only; not used when the step runs.                                                                                                                           |         |
+| File List Includes Subfolders | When true, the File ID dropdown also lists files in every folder below File List Folder ID. Narrows the File ID dropdown only; not used when the step runs.                                                                                            | false   |
+| File List Newest Files Only   | When true, the File ID dropdown loads only the most recently modified files, up to File List Page Size. Narrows the File ID dropdown only; not used when the step runs.                                                                                | false   |
+| File List Page Size           | With File List Newest Files Only, how many of the newest files the File ID dropdown loads, from 1 to 1000 (default 100). Narrows the File ID dropdown only; not used when the step runs.                                                               |         |
+| File ID                       | A unique opaque ID for each file. File IDs are stable throughout the life of the file, even if the file name changes.                                                                                                                                  |         |
+| Preferred Export Type         | The MIME type to export the file as. Required for Google Workspace files (Docs, Sheets, Slides), which can only be downloaded by export, and must be one of the file's available export types (see List File's Export Types). Ignored for other files. |         |
 
 ### Get File Metadata {#getfilemetadata}
 
 Gets a file's metadata by ID.
 
-| Input      | Comments                                                                                                              | Default |
-| ---------- | --------------------------------------------------------------------------------------------------------------------- | ------- |
-| Connection | The Connection to use for Google Drive authorization.                                                                 |         |
-| File ID    | A unique opaque ID for each file. File IDs are stable throughout the life of the file, even if the file name changes. |         |
-| Fields     | A comma separated list of fields to return in the response.                                                           |         |
+| Input                         | Comments                                                                                                                                                                                 | Default |
+| ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
+| Connection                    | The Connection to use for Google Drive authorization.                                                                                                                                    |         |
+| File List Folder ID           | Lists only the files in this folder in the File ID dropdown. Narrows the File ID dropdown only; not used when the step runs.                                                             |         |
+| File List Includes Subfolders | When true, the File ID dropdown also lists files in every folder below File List Folder ID. Narrows the File ID dropdown only; not used when the step runs.                              | false   |
+| File List Newest Files Only   | When true, the File ID dropdown loads only the most recently modified files, up to File List Page Size. Narrows the File ID dropdown only; not used when the step runs.                  | false   |
+| File List Page Size           | With File List Newest Files Only, how many of the newest files the File ID dropdown loads, from 1 to 1000 (default 100). Narrows the File ID dropdown only; not used when the step runs. |         |
+| File ID                       | A unique opaque ID for each file. File IDs are stable throughout the life of the file, even if the file name changes.                                                                    |         |
+| Fields                        | A comma separated list of fields to return in the response.                                                                                                                              |         |
 
 ### List Changes {#listchanges}
 
@@ -284,10 +307,14 @@ Lists all available files and directories
 
 List the available export types of a file by ID.
 
-| Input      | Comments                                                                                                              | Default |
-| ---------- | --------------------------------------------------------------------------------------------------------------------- | ------- |
-| Connection | The Connection to use for Google Drive authorization.                                                                 |         |
-| File ID    | A unique opaque ID for each file. File IDs are stable throughout the life of the file, even if the file name changes. |         |
+| Input                         | Comments                                                                                                                                                                                 | Default |
+| ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
+| Connection                    | The Connection to use for Google Drive authorization.                                                                                                                                    |         |
+| File List Folder ID           | Lists only the files in this folder in the File ID dropdown. Narrows the File ID dropdown only; not used when the step runs.                                                             |         |
+| File List Includes Subfolders | When true, the File ID dropdown also lists files in every folder below File List Folder ID. Narrows the File ID dropdown only; not used when the step runs.                              | false   |
+| File List Newest Files Only   | When true, the File ID dropdown loads only the most recently modified files, up to File List Page Size. Narrows the File ID dropdown only; not used when the step runs.                  | false   |
+| File List Page Size           | With File List Newest Files Only, how many of the newest files the File ID dropdown loads, from 1 to 1000 (default 100). Narrows the File ID dropdown only; not used when the step runs. |         |
+| File ID                       | A unique opaque ID for each file. File IDs are stable throughout the life of the file, even if the file name changes.                                                                    |         |
 
 ### List Folders {#listfolders}
 
@@ -308,11 +335,15 @@ Lists all available directories
 
 Move a file by file ID
 
-| Input      | Comments                                                                                                              | Default |
-| ---------- | --------------------------------------------------------------------------------------------------------------------- | ------- |
-| Connection | The Connection to use for Google Drive authorization.                                                                 |         |
-| File ID    | A unique opaque ID for each file. File IDs are stable throughout the life of the file, even if the file name changes. |         |
-| Folder ID  | A unique opaque ID for each folder.                                                                                   |         |
+| Input                         | Comments                                                                                                                                                                                 | Default |
+| ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
+| Connection                    | The Connection to use for Google Drive authorization.                                                                                                                                    |         |
+| File List Folder ID           | Lists only the files in this folder in the File ID dropdown. Narrows the File ID dropdown only; not used when the step runs.                                                             |         |
+| File List Includes Subfolders | When true, the File ID dropdown also lists files in every folder below File List Folder ID. Narrows the File ID dropdown only; not used when the step runs.                              | false   |
+| File List Newest Files Only   | When true, the File ID dropdown loads only the most recently modified files, up to File List Page Size. Narrows the File ID dropdown only; not used when the step runs.                  | false   |
+| File List Page Size           | With File List Newest Files Only, how many of the newest files the File ID dropdown loads, from 1 to 1000 (default 100). Narrows the File ID dropdown only; not used when the step runs. |         |
+| File ID                       | A unique opaque ID for each file. File IDs are stable throughout the life of the file, even if the file name changes.                                                                    |         |
+| Folder ID                     | A unique opaque ID for each folder.                                                                                                                                                      |         |
 
 ### Query Drive Activity {#querydriveactivity}
 
@@ -335,7 +366,7 @@ Send raw HTTP request to Google Drive
 | Input                   | Comments                                                                                                                                                                                                          | Default         |
 | ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------- |
 | Connection              | The Connection to use for Google Drive authorization.                                                                                                                                                             |                 |
-| URL                     | Input the path only (/files), The base URL is already included (https://www.googleapis.com/drive/v3). For example, to connect to https://www.googleapis.com/drive/v3/files, only /files is entered in this field. |                 |
+| URL                     | Input the path only (/files). The base URL is already included (https://www.googleapis.com/drive/v3). For example, to connect to https://www.googleapis.com/drive/v3/files, only /files is entered in this field. |                 |
 | Method                  | The HTTP method to use.                                                                                                                                                                                           |                 |
 | Data                    | The HTTP body payload to send to the URL.                                                                                                                                                                         |                 |
 | Form Data               | The Form Data to be sent as a multipart form upload.                                                                                                                                                              | <code>[]</code> |
@@ -358,16 +389,16 @@ Search for an existing file by Name
 | ----------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
 | Connection                    | The Connection to use for Google Drive authorization.                                                                                                                                                                                                                            |         |
 | Drive ID                      | The ID of a shared drive to search for the file in. If not provided, the search will be performed across all drives. Enter 'my-drive' to search only "My Drive".                                                                                                                 |         |
-| Filters                       | Optional query controls to sort and refine the results.                                                                                                                                                                                                                          |         |
-| Search                        | Search terms to filter results.                                                                                                                                                                                                                                                  |         |
-| Files Containing Search Query | When true, searches for files that contain the provided search query in their name.                                                                                                                                                                                              | false   |
-| Query                         | A query string to filter results. See [Google's documentation](https://developers.google.com/workspace/drive/api/guides/search-files) for query syntax.                                                                                                                          |         |
-| Parent Folder ID              | A unique opaque ID for each folder.                                                                                                                                                                                                                                              |         |
-| Fields                        | Fields to return in the response. For list operations, wrap field names in files(), e.g., files(id,name,mimeType). If unspecified, returns all fields. See [Google's fields parameter documentation](https://developers.google.com/workspace/drive/api/guides/fields-parameter). | \*      |
 | Fetch All                     | When true, automatically fetches all pages of results using pagination.                                                                                                                                                                                                          | false   |
 | Pagination                    | Page-size and page-token controls for paging through results.                                                                                                                                                                                                                    |         |
 | Page Size                     | The maximum number of results to return. Must be between 1 and 1000.                                                                                                                                                                                                             | 20      |
 | Page Token                    | Specify the pagination token that's returned by a previous request to retrieve the next page of results                                                                                                                                                                          |         |
+| Parent Folder ID              | A unique opaque ID for each folder.                                                                                                                                                                                                                                              |         |
+| Filters                       | Optional query controls to sort and refine the results.                                                                                                                                                                                                                          |         |
+| Search                        | Search terms to filter results.                                                                                                                                                                                                                                                  |         |
+| Files Containing Search Query | When true, searches for files that contain the provided search query in their name.                                                                                                                                                                                              | false   |
+| Query                         | A query string to filter results. See [Google's documentation](https://developers.google.com/workspace/drive/api/guides/search-files) for query syntax.                                                                                                                          |         |
+| Fields                        | Fields to return in the response. For list operations, wrap field names in files(), e.g., files(id,name,mimeType). If unspecified, returns all fields. See [Google's fields parameter documentation](https://developers.google.com/workspace/drive/api/guides/fields-parameter). | \*      |
 
 ### Search Folders {#searchfolders}
 
@@ -377,22 +408,26 @@ Search for an existing directory by Name
 | ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
 | Connection       | The Connection to use for Google Drive authorization.                                                                                                                                                                                                                            |         |
 | Drive ID         | The ID of a shared drive to search for the file in. If not provided, the search will be performed across all drives. Enter 'my-drive' to search only "My Drive".                                                                                                                 |         |
-| Search           | Search terms to filter results.                                                                                                                                                                                                                                                  |         |
-| Parent Folder ID | A unique opaque ID for each folder.                                                                                                                                                                                                                                              |         |
-| Fields           | Fields to return in the response. For list operations, wrap field names in files(), e.g., files(id,name,mimeType). If unspecified, returns all fields. See [Google's fields parameter documentation](https://developers.google.com/workspace/drive/api/guides/fields-parameter). | \*      |
 | Fetch All        | When true, automatically fetches all pages of results using pagination.                                                                                                                                                                                                          | false   |
 | Pagination       | Page-size and page-token controls for paging through results.                                                                                                                                                                                                                    |         |
 | Page Size        | The maximum number of results to return. Must be between 1 and 1000.                                                                                                                                                                                                             | 20      |
 | Page Token       | Specify the pagination token that's returned by a previous request to retrieve the next page of results                                                                                                                                                                          |         |
+| Parent Folder ID | A unique opaque ID for each folder.                                                                                                                                                                                                                                              |         |
+| Search           | Search terms to filter results.                                                                                                                                                                                                                                                  |         |
+| Fields           | Fields to return in the response. For list operations, wrap field names in files(), e.g., files(id,name,mimeType). If unspecified, returns all fields. See [Google's fields parameter documentation](https://developers.google.com/workspace/drive/api/guides/fields-parameter). | \*      |
 
 ### Update File {#updatefile}
 
 Updates a file's name, content, or both by ID.
 
-| Input        | Comments                                                                                                                                                                                                                                                                         | Default |
-| ------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
-| Connection   | The Connection to use for Google Drive authorization.                                                                                                                                                                                                                            |         |
-| File ID      | A unique opaque ID for each file. File IDs are stable throughout the life of the file, even if the file name changes.                                                                                                                                                            |         |
-| File Content | The new binary or text body of the file. Leave empty to keep the current content and update only the file's metadata.                                                                                                                                                            |         |
-| File Name    | The new name of the file, including its extension. Leave empty to keep the current name.                                                                                                                                                                                         |         |
-| Fields       | Fields to return in the response. For list operations, wrap field names in files(), e.g., files(id,name,mimeType). If unspecified, returns all fields. See [Google's fields parameter documentation](https://developers.google.com/workspace/drive/api/guides/fields-parameter). | \*      |
+| Input                         | Comments                                                                                                                                                                                                                                                                         | Default |
+| ----------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
+| Connection                    | The Connection to use for Google Drive authorization.                                                                                                                                                                                                                            |         |
+| File List Folder ID           | Lists only the files in this folder in the File ID dropdown. Narrows the File ID dropdown only; not used when the step runs.                                                                                                                                                     |         |
+| File List Includes Subfolders | When true, the File ID dropdown also lists files in every folder below File List Folder ID. Narrows the File ID dropdown only; not used when the step runs.                                                                                                                      | false   |
+| File List Newest Files Only   | When true, the File ID dropdown loads only the most recently modified files, up to File List Page Size. Narrows the File ID dropdown only; not used when the step runs.                                                                                                          | false   |
+| File List Page Size           | With File List Newest Files Only, how many of the newest files the File ID dropdown loads, from 1 to 1000 (default 100). Narrows the File ID dropdown only; not used when the step runs.                                                                                         |         |
+| File ID                       | A unique opaque ID for each file. File IDs are stable throughout the life of the file, even if the file name changes.                                                                                                                                                            |         |
+| File Content                  | The new binary or text body of the file. Leave empty to keep the current content and update only the file's metadata.                                                                                                                                                            |         |
+| File Name                     | The new name of the file, including its extension. Leave empty to keep the current name.                                                                                                                                                                                         |         |
+| Fields                        | Fields to return in the response. For list operations, wrap field names in files(), e.g., files(id,name,mimeType). If unspecified, returns all fields. See [Google's fields parameter documentation](https://developers.google.com/workspace/drive/api/guides/fields-parameter). | \*      |

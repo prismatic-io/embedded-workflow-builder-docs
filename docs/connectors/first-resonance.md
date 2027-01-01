@@ -1,11 +1,11 @@
 ---
 title: First Resonance ION Connector
 sidebar_label: First Resonance ION
-description: Manage purchase orders and manufacturing data in First Resonance ION.
+description: Manage purchase orders and manufacturing data in First Resonance ION, and receive ION events with a webhook trigger.
 ---
 
 ![First Resonance ION](./assets/first-resonance.png#connector-icon)
-[First Resonance ION](https://www.firstresonance.io) is a factory operating system (also known as a manufacturing execution system or MES) designed for discrete manufacturers in aerospace, robotics, and other hardware industries. This component allows you to manage purchase orders and manufacturing data within the ION platform.
+[First Resonance ION](https://www.firstresonance.io) is a factory operating system (also known as a manufacturing execution system or MES) designed for discrete manufacturers in aerospace, robotics, and other hardware industries. This component enables management of purchase orders and manufacturing data within the ION platform.
 
 ## API Documentation
 
@@ -68,26 +68,26 @@ Read about how OAuth 2.0 works [here](../oauth2.md).
 
 ### Trigger {#firstresonancetrigger}
 
-Receive a webhook from ION
+Receive webhook notifications from ION when events occur.
 
 ## Actions
 
-### Import Purchase Order from Quickbooks {#importpurchaseorderfromquickbooks}
+### Import Purchase Order from QuickBooks {#importpurchaseorderfromquickbooks}
 
-Creates a Purchase Order from Quickbooks.
+Creates a Purchase Order from QuickBooks.
 
-| Input             | Comments                                                                                                                        | Default |
-| ----------------- | ------------------------------------------------------------------------------------------------------------------------------- | ------- |
-| Connection        | The First Resonance ION connection to use.                                                                                      |         |
-| GraphQL Variables | Optional variables to pass to the GraphQL query. Variables allow you to parameterize your queries for reusability and security. |         |
-| Query             | The GraphQL mutation to create a purchase order in ION. This uses the createPurchaseOrder mutation from the ION API.            |         |
+| Input             | Comments                                                                                                                                | Default |
+| ----------------- | --------------------------------------------------------------------------------------------------------------------------------------- | ------- |
+| Connection        | The First Resonance ION connection to use.                                                                                              |         |
+| GraphQL Variables | Variables to pass to the GraphQL query, referenced in the query as $name. Passing values as variables keeps them out of the query text. |         |
+| Query             | The GraphQL mutation to create a purchase order in ION. This uses the createPurchaseOrder mutation from the ION API.                    |         |
 
 ### Run GraphQL Query {#rawrequest}
 
 Performs a generic GraphQL query against the API.
 
-| Input             | Comments                                                                                                                                                        | Default |
-| ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
-| Connection        | The First Resonance ION connection to use.                                                                                                                      |         |
-| GraphQL Query     | The GraphQL query to execute against the ION API. Use the [ION GraphQL Explorer](https://manual.firstresonance.io/api/about-graphql) to build and test queries. |         |
-| GraphQL Variables | Optional variables to pass to the GraphQL query. Variables allow you to parameterize your queries for reusability and security.                                 |         |
+| Input             | Comments                                                                                                                                                                               | Default |
+| ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
+| Connection        | The First Resonance ION connection to use.                                                                                                                                             |         |
+| GraphQL Query     | The GraphQL query to execute against the ION API. Use the [ION GraphQL API documentation](https://manual.firstresonance.io/api/about-graphql) for the available queries and mutations. |         |
+| GraphQL Variables | Variables to pass to the GraphQL query, referenced in the query as $name. Passing values as variables keeps them out of the query text.                                                |         |

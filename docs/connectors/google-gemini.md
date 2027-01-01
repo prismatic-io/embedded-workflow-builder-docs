@@ -7,11 +7,13 @@ description: Interact with Google Gemini AI models to generate text, images, vid
 ![Google Gemini](./assets/google-gemini.png#connector-icon)
 [Google Gemini](https://gemini.google.com/) is a family of advanced multimodal AI models developed by Google DeepMind.
 
-This component allows you to generate text, images, and videos, manage uploaded files, and list available models using the Google Generative AI API.
+This component allows generating text, images, and videos, managing uploaded files, and listing available models using the Google Generative AI API.
+
+**Generate Video** needs the Service Account connection, which reaches the models through Vertex AI. Google has shut down the Veo models on the Gemini Developer API, which the API Key connection uses.
 
 ## API Documentation
 
-This component was built using the [Google Generative AI API Reference](https://ai.google.dev/api/rest).
+This component was built using the [Google Generative AI API Reference](https://aistudio.google.com/api-reference).
 
 ## Connections
 
@@ -66,12 +68,8 @@ To authenticate with Google Gemini via Vertex AI, a Google Cloud service account
    - Select the Service Account, navigate to the **Keys** tab, and click **Add Key** to create a new key
    - Download the JSON file containing the key information
 
-   :::warning
-   The downloaded key file contains sensitive credentials. Store it securely and do not expose it in version control.
-   :::
-
 5. Note the **Project ID** from the top section of the console (click the project selector to display all projects and their IDs)
-6. Identify the target [region](https://docs.cloud.google.com/vertex-ai/docs/general/locations) by navigating to the **Vertex AI Dashboard** in the console
+6. Identify the target [region](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/locations) by navigating to the **Vertex AI Dashboard** in the console
 7. Enable the **Vertex AI API** by navigating to **APIs & Services > Library**, searching for "Vertex AI API", and clicking **Enable**
 
 #### Configure the Connection
@@ -79,14 +77,14 @@ To authenticate with Google Gemini via Vertex AI, a Google Cloud service account
 - Enter the **Client Email** using the Service Account email address
 - Enter the **Private Key** from the downloaded JSON key file
 - Enter the **Project ID** of the Google Cloud project
-- Enter the **Region** for API requests (e.g., `us-central1`). Refer to the [available regions](https://docs.cloud.google.com/vertex-ai/docs/general/locations) for supported values
+- Enter the **Region** for API requests (e.g., `us-central1`). Refer to the [available regions](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/locations) for supported values
 
-| Input        | Comments                                                                                                                                 | Default |
-| ------------ | ---------------------------------------------------------------------------------------------------------------------------------------- | ------- |
-| Project ID   | The Google Cloud project ID associated with the Vertex AI API.                                                                           |         |
-| Region       | The region to use for API requests. See [available regions](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/learn/locations). |         |
-| Client Email | The service account email address used to authenticate with Google Cloud.                                                                |         |
-| Private Key  | The private key from the service account credentials used for authentication.                                                            |         |
+| Input        | Comments                                                                                                                                                                                                                               | Default |
+| ------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
+| Project ID   | The Google Cloud project ID associated with the Vertex AI API. Find it in the project selector of the Google Cloud Console. See [Create projects](https://docs.cloud.google.com/resource-manager/docs/creating-managing-projects).     |         |
+| Region       | The region to use for API requests. See [available regions](https://docs.cloud.google.com/gemini/platform/resources/locations).                                                                                                        |         |
+| Client Email | The service account email address used to authenticate with Google Cloud. It is the client_email value in the service account key file. See [Create service accounts](https://docs.cloud.google.com/iam/docs/service-accounts-create). |         |
+| Private Key  | The private key from the service account credentials used for authentication.                                                                                                                                                          |         |
 
 ## Actions
 
@@ -103,16 +101,16 @@ Deletes a file from Google Gemini.
 
 Generates an image using the Google Generative AI (Gemini) model.
 
-| Input            | Comments                                                                                  | Default         |
-| ---------------- | ----------------------------------------------------------------------------------------- | --------------- |
-| Model Name       | The name of the model to get information about (e.g., 'gemini-pro', 'gemini-pro-vision'). |                 |
-| Prompt           | Text prompt that typically describes the images to output.                                |                 |
-| Image Settings   | Output configuration for image generation including count, language, and aspect ratio.    |                 |
-| Number of Images | The total count of images the model should produce per request.                           |                 |
-| Language         | The locale used to interpret the prompt and generate content.                             |                 |
-| Aspect Ratio     | The width-to-height proportion for the generated media output (e.g., 16:9, 1:1).          |                 |
-| Extra Parameters | Additional parameters to include in the request as key-value pairs.                       | <code>[]</code> |
-| Connection       | The Google Gemini connection to use.                                                      |                 |
+| Input                 | Comments                                                                                          | Default         |
+| --------------------- | ------------------------------------------------------------------------------------------------- | --------------- |
+| Model Name            | The name of the model to generate the image with.                                                 |                 |
+| Prompt                | Text prompt that typically describes the images to output.                                        |                 |
+| Image Settings        | Output configuration for image generation including count and aspect ratio.                       |                 |
+| Number of Images      | The number of images to generate, up to 4. Each image is a separate request to the model.         |                 |
+| Language (Deprecated) | Deprecated: this value is no longer sent. Current image models take the language from the prompt. |                 |
+| Aspect Ratio          | The width-to-height proportion for the generated media output (e.g., 16:9, 1:1).                  |                 |
+| Extra Parameters      | Additional parameters to include in the request as key-value pairs.                               | <code>[]</code> |
+| Connection            | The Google Gemini connection to use.                                                              |                 |
 
 ### Generate Text {#generatetext}
 
@@ -121,7 +119,7 @@ Sends a prompt to the model and returns a generated text response.
 | Input             | Comments                                                                                                                                               | Default         |
 | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------- |
 | Prompt            | The text prompt to generate a response for.                                                                                                            |                 |
-| Model Name        | The name of the model to get information about (e.g., 'gemini-pro', 'gemini-pro-vision').                                                              |                 |
+| Model Name        | The name of the model to use (e.g., 'gemini-pro', 'gemini-pro-vision').                                                                                |                 |
 | Generation Config | Sampling parameters and safety settings for controlling model output.                                                                                  |                 |
 | Temperature       | Controls randomness in the output. Higher values (e.g., 0.8) make output more random, lower values (e.g., 0.2) make it more focused and deterministic. |                 |
 | Max Output Tokens | Maximum number of tokens to generate in the response.                                                                                                  |                 |
@@ -137,7 +135,7 @@ Generates a video using the Google Generative AI (Gemini) model.
 
 | Input             | Comments                                                                                         | Default         |
 | ----------------- | ------------------------------------------------------------------------------------------------ | --------------- |
-| Model Name        | The name of the model to get information about (e.g., 'gemini-pro', 'gemini-pro-vision').        |                 |
+| Model Name        | The name of the model to use (e.g., 'gemini-pro', 'gemini-pro-vision').                          |                 |
 | Prompt            | Text prompt that typically describes the video to output.                                        |                 |
 | Video Settings    | Output configuration for video generation including frame rate, count, resolution, and duration. |                 |
 | FPS               | The frames per second for the generated video output.                                            |                 |
@@ -200,7 +198,7 @@ Sends a message to the chat. Supports providing historical messages to continue 
 | Input             | Comments                                                                                                                                               | Default         |
 | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------- |
 | Prompt            | The text prompt to send as a message to the model.                                                                                                     |                 |
-| Model Name        | The name of the model to get information about (e.g., 'gemini-pro', 'gemini-pro-vision').                                                              |                 |
+| Model Name        | The name of the model to use (e.g., 'gemini-pro', 'gemini-pro-vision').                                                                                |                 |
 | Generation Config | Sampling parameters, safety settings, and conversation history for controlling model output.                                                           |                 |
 | Temperature       | Controls randomness in the output. Higher values (e.g., 0.8) make output more random, lower values (e.g., 0.2) make it more focused and deterministic. |                 |
 | Max Output Tokens | Maximum number of tokens to generate in the response.                                                                                                  |                 |
@@ -215,9 +213,9 @@ Sends a message to the chat. Supports providing historical messages to continue 
 
 Uploads a file asynchronously to the Gemini API.
 
-| Input        | Comments                                                                       | Default |
-| ------------ | ------------------------------------------------------------------------------ | ------- |
-| File         | The file content to upload. This can be a file reference from a previous step. |         |
-| File Name    | The unique resource name assigned by the API to identify the file.             |         |
-| Display Name | A human-readable label for the file shown in the Google AI interface.          |         |
-| Connection   | The Google Gemini connection to use.                                           |         |
+| Input        | Comments                                                                                                | Default |
+| ------------ | ------------------------------------------------------------------------------------------------------- | ------- |
+| File         | The file content to upload. This can be a file reference from a previous step.                          |         |
+| File Name    | The resource name to give the uploaded file, in the format `files/<name>` (e.g., `files/sample-image`). |         |
+| Display Name | A human-readable label for the file shown in the Google AI interface.                                   |         |
+| Connection   | The Google Gemini connection to use.                                                                    |         |

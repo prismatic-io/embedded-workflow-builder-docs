@@ -18,6 +18,10 @@ This component was built using the [Microsoft Graph Rest API v1.0](https://learn
 
 Authenticate requests to Microsoft OneDrive using OAuth 2.0.
 
+:::note[Build-Only Connection Available]
+If **Components** > **Microsoft OneDrive** > **Connections** lists a **Build Only** connection, it can be used for development, testing and proofs of concept without creating an OAuth app. It cannot be used in production or by customers, so complete the steps below before deploying.
+:::
+
 <Vimeo video="907604023" />
 
 This connection authenticates to Microsoft OneDrive with OAuth 2.0 through an Azure app registration.
@@ -130,7 +134,7 @@ Creates a subscription to receive notifications about changes to a resource.
 | Client State         | An optional validation token that is passed back in each notification for verification purposes.                                                                                                                |         |
 | Allow Duplicates     | When true, allows multiple subscriptions for the same endpoint.                                                                                                                                                 | false   |
 
-### Delete All Instanced Subscriptions {#deletesubscriptions}
+### Delete All Instance Subscriptions {#deletesubscriptions}
 
 Deletes all existing subscriptions for this instance.
 
@@ -366,7 +370,7 @@ Sends a raw HTTP request to Microsoft OneDrive.
 | Input                   | Comments                                                                                                                                                                                                             | Default         |
 | ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------- |
 | Connection              | The Microsoft OneDrive connection to use.                                                                                                                                                                            |                 |
-| URL                     | Input the path only (/me/drive), The base URL is already included (https://graph.microsoft.com/v1.0). For example, to connect to https://graph.microsoft.com/v1.0/me/drive, only /me/drive is entered in this field. |                 |
+| URL                     | Input the path only (/me/drive). The base URL is already included (https://graph.microsoft.com/v1.0). For example, to connect to https://graph.microsoft.com/v1.0/me/drive, only /me/drive is entered in this field. |                 |
 | Method                  | The HTTP method to use.                                                                                                                                                                                              |                 |
 | Data                    | The HTTP body payload to send to the URL.                                                                                                                                                                            |                 |
 | Form Data               | The Form Data to be sent as a multipart form upload.                                                                                                                                                                 | <code>[]</code> |
@@ -400,6 +404,19 @@ Searches the current drive for a string of text.
 | ---------- | ------------------------------------------------ | ------- |
 | Connection | The Microsoft OneDrive connection to use.        |         |
 | Search     | The text to search for within the current drive. |         |
+
+### Search Files (Microsoft Search) {#searchfilesmicrosoftsearch}
+
+Searches files with the Microsoft Search API, matching file names and content across every drive the user can access, including names that Search Drive misses (such as O'Brien). Personal Microsoft accounts are not supported by Microsoft Search; use Search Drive for those. The returned total is an estimate and can change between requests.
+
+| Input      | Comments                                                                                                                                                                                                                                                                               | Default |
+| ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
+| Connection | The Microsoft OneDrive connection to use.                                                                                                                                                                                                                                              |         |
+| Query      | The Keyword Query Language (KQL) search query. It matches file names and file content, across every drive the signed-in user can access.                                                                                                                                               |         |
+| Fetch All  | When true, automatically fetches all pages of results using pagination. Pages are requested with From and Size until Microsoft Search reports no more results, and all hits are returned together. Size is the page size (the maximum when blank) and From is the first hit to return. | false   |
+| Pagination | Page-size and offset controls for paging through results.                                                                                                                                                                                                                              |         |
+| Size       | The number of hits to return per request, up to 500. Microsoft Search returns 25 when blank.                                                                                                                                                                                           |         |
+| From       | The zero-based offset of the first hit to return. Microsoft Search starts at 0 when blank.                                                                                                                                                                                             |         |
 
 ### Search Users {#searchuser}
 

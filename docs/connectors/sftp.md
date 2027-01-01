@@ -1,7 +1,7 @@
 ---
 title: SFTP Connector
 sidebar_label: SFTP
-description: Read, write, move and delete files on an SFTP server
+description: Read, write, move and delete files on an SFTP server, and detect new or modified files with a polling trigger.
 ---
 
 ![SFTP](./assets/sftp.png#connector-icon)
@@ -12,7 +12,7 @@ The SFTP component allows uploading, downloading, moving, and deleting files on 
 
 ### Basic Authentication {#basic}
 
-Authenticate using username and password
+Authenticate using username and password.
 
 The **Basic Authentication** connection is used to connect to SFTP servers that support username / password login.
 
@@ -35,13 +35,28 @@ The **Basic Authentication** connection is used to connect to SFTP servers that 
 - **Enable Unsecure Ciphers**: Enable CBC ciphers for legacy servers
 - **Custom Server Host Key Algorithms**: Comma-separated list of custom host key algorithms (overrides defaults)
 - **Custom Ciphers**: Comma-separated list of custom ciphers (overrides defaults)
+- **Custom KEX Algorithms**: Comma-separated list of custom key exchange algorithms (overrides defaults)
+
+### On-Prem Connections
+
+The on-prem agent runs inside the network and makes only outbound connections on ports 22 and 443. No inbound ports are required.
+
+Install the agent with **APP_HOST** set to the SFTP server's hostname or IP address and **APP_PORT** set to its port (usually `22`). `localhost` and `127.0.0.1` refer to the agent's own container, so for a service on the same machine use `host.docker.internal`.
+
+When building the integration:
+
+1. Select **Allow On-Prem Connections** on the connection step.
+
+When deploying:
+
+1. Turn on **Use On-Prem Connection** and select the agent's connection. The agent supplies **Host** and **Port**, so those fields are hidden.
 
 Consult the SFTP server administrator to determine which login method the server supports.
 
 | Input                                      | Comments                                                                                                                                                  | Default |
 | ------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
-| Password                                   | The password for SFTP authentication.                                                                                                                     |         |
 | Username                                   | The username for SFTP authentication.                                                                                                                     |         |
+| Password                                   | The password for SFTP authentication.                                                                                                                     |         |
 | Host                                       | The address of the SFTP server. This should be either an IP address or hostname.                                                                          |         |
 | Port                                       | The port of the SFTP server.                                                                                                                              | 22      |
 | Timeout                                    | How long the client will await a request.                                                                                                                 | 3000    |
@@ -53,7 +68,7 @@ Consult the SFTP server administrator to determine which login method the server
 
 ### Private Key {#privatekey}
 
-Authenticate using SSH private key
+Authenticate using SSH private key.
 
 The **Private Key** connection allows access to an SFTP server via SSH [public/private key authentication](https://www.ssh.com/academy/ssh/public-key-authentication).
 
@@ -85,15 +100,30 @@ The **Private Key** connection allows access to an SFTP server via SSH [public/p
 - **Enable Unsecure Ciphers**: Enable CBC ciphers for legacy servers
 - **Custom Server Host Key Algorithms**: Comma-separated list of custom host key algorithms (overrides defaults)
 - **Custom Ciphers**: Comma-separated list of custom ciphers (overrides defaults)
+- **Custom KEX Algorithms**: Comma-separated list of custom key exchange algorithms (overrides defaults)
+
+### On-Prem Connections
+
+The on-prem agent runs inside the network and makes only outbound connections on ports 22 and 443. No inbound ports are required.
+
+Install the agent with **APP_HOST** set to the SFTP server's hostname or IP address and **APP_PORT** set to its port (usually `22`). `localhost` and `127.0.0.1` refer to the agent's own container, so for a service on the same machine use `host.docker.internal`.
+
+When building the integration:
+
+1. Select **Allow On-Prem Connections** on the connection step.
+
+When deploying:
+
+1. Turn on **Use On-Prem Connection** and select the agent's connection. The agent supplies **Host** and **Port**, so those fields are hidden.
 
 Authentication is performed using the username and corresponding private key.
 
 | Input                                      | Comments                                                                                                                                                  | Default |
 | ------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
+| Username                                   | The username for SFTP authentication.                                                                                                                     |         |
 | Private Key                                | The SSH private key for authentication.                                                                                                                   |         |
 | Key Passphrase                             | The passphrase for the private key. Leave blank if none.                                                                                                  |         |
 | Password                                   | Though uncommon, some SFTP servers that use private keys may also require a password. Leave blank if none.                                                |         |
-| Username                                   | The username for SFTP authentication.                                                                                                                     |         |
 | Host                                       | The address of the SFTP server. This should be either an IP address or hostname.                                                                          |         |
 | Port                                       | The port of the SFTP server.                                                                                                                              | 22      |
 | Timeout                                    | How long the client will await a request.                                                                                                                 | 3000    |
@@ -120,7 +150,7 @@ Checks for new and modified files in a directory on an SFTP server on a configur
 
 ### Append File {#appendfile}
 
-Append data to an existing file on a SFTP server.
+Appends data to an existing file on an SFTP server.
 
 | Input      | Comments                                                 | Default |
 | ---------- | -------------------------------------------------------- | ------- |
@@ -130,7 +160,7 @@ Append data to an existing file on a SFTP server.
 
 ### Create Directory {#createdirectory}
 
-Create a new directory. When Include Subfolders is enabled, recursively creates any missing directories in the path.
+Creates a new directory. When Include Subfolders is enabled, recursively creates any missing directories in the path.
 
 | Input              | Comments                                                            | Default |
 | ------------------ | ------------------------------------------------------------------- | ------- |
@@ -140,26 +170,27 @@ Create a new directory. When Include Subfolders is enabled, recursively creates 
 
 ### Delete File {#deletefile}
 
-Delete a file from a SFTP server
+Deletes a file from an SFTP server.
 
-| Input      | Comments                    | Default |
-| ---------- | --------------------------- | ------- |
-| Connection | The SFTP connection to use. |         |
-| Path       | Path of file to delete      |         |
+| Input      | Comments                                                | Default |
+| ---------- | ------------------------------------------------------- | ------- |
+| Connection | The SFTP connection to use.                             |         |
+| Path       | The full path to the file on the SFTP server to delete. |         |
 
 ### Fast Get {#fastget}
 
-Read a file from SFTP
+Reads a file from an SFTP server using parallel reads for faster transfers.
 
-| Input         | Comments                                                                                                                                                                                                                     | Default |
-| ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
-| Connection    | The SFTP connection to use.                                                                                                                                                                                                  |         |
-| Path          | Path of file on SFTP server to read data from                                                                                                                                                                                |         |
-| Return Buffer | When true, treats the file as a binary file with content type 'application/octet-stream', even if it is a text file. This is helpful if you are processing non-UTF-8 text files, as the runner assumes text files are UTF-8. | false   |
+| Input                      | Comments                                                                                                                                                                                                                                       | Default |
+| -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
+| Connection                 | The SFTP connection to use.                                                                                                                                                                                                                    |         |
+| Path                       | The full path to the file on the SFTP server.                                                                                                                                                                                                  |         |
+| Return Buffer (Deprecated) | Deprecated: use Detect Content Type instead. When true, returns 'application/octet-stream' even if Detect Content Type is true. Has no effect otherwise, since Fast Get returns 'application/octet-stream' unless Detect Content Type is true. | false   |
+| Detect Content Type        | When true, returns the file's MIME type based on its extension (for example, 'text/csv') instead of 'application/octet-stream'. The runner decodes text types as UTF-8, so leave this off for non-UTF-8 text files.                            | false   |
 
 ### List Directory {#listdirectory}
 
-List files and directories in a directory on an SFTP server. Optionally list files in subdirectories.
+Lists files and directories in a directory on an SFTP server. Optionally lists files in subdirectories.
 
 | Input                  | Comments                                                                                                                 | Default |
 | ---------------------- | ------------------------------------------------------------------------------------------------------------------------ | ------- |
@@ -171,36 +202,36 @@ List files and directories in a directory on an SFTP server. Optionally list fil
 
 ### Move File {#movefile}
 
-Move a file on an SFTP server
+Moves a file on an SFTP server.
 
-| Input            | Comments                    | Default |
-| ---------------- | --------------------------- | ------- |
-| Connection       | The SFTP connection to use. |         |
-| Source Path      | Path of file to move        |         |
-| Destination Path | Path of file to move        |         |
+| Input            | Comments                                                      | Default |
+| ---------------- | ------------------------------------------------------------- | ------- |
+| Connection       | The SFTP connection to use.                                   |         |
+| Source Path      | The current path of the file on the SFTP server.              |         |
+| Destination Path | The new path where the file will be moved on the SFTP server. |         |
 
 ### Read File {#readfile}
 
-Read a file from SFTP
+Reads a file from an SFTP server.
 
 | Input         | Comments                                                                                                                                                                                                                     | Default |
 | ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
 | Connection    | The SFTP connection to use.                                                                                                                                                                                                  |         |
-| Path          | Path of file on SFTP server to read data from                                                                                                                                                                                |         |
+| Path          | The full path to the file on the SFTP server.                                                                                                                                                                                |         |
 | Return Buffer | When true, treats the file as a binary file with content type 'application/octet-stream', even if it is a text file. This is helpful if you are processing non-UTF-8 text files, as the runner assumes text files are UTF-8. | false   |
 
 ### Stat File {#statfile}
 
-Pull statistics about a file
+Retrieves statistics about a file on an SFTP server.
 
 | Input      | Comments                                      | Default |
 | ---------- | --------------------------------------------- | ------- |
 | Connection | The SFTP connection to use.                   |         |
-| Path       | Path of file on SFTP server to read data from |         |
+| Path       | The full path to the file on the SFTP server. |         |
 
 ### Write File {#writefile}
 
-Write a file to SFTP
+Writes a file to an SFTP server.
 
 | Input      | Comments                                 | Default |
 | ---------- | ---------------------------------------- | ------- |

@@ -5,7 +5,7 @@ description: Manage calls, users, and workspaces in the Gong revenue intelligenc
 ---
 
 ![Gong](./assets/gong.png#connector-icon)
-[Gong](https://www.gong.io/) is a revenue intelligence platform that captures customer interactions and delivers insights at scale, empowering sales teams to make data driven decisions and improve their performance.
+[Gong](https://www.gong.io/) is a revenue intelligence platform that captures customer interactions and delivers insights at scale, empowering sales teams to make data-driven decisions and improve their performance.
 
 This component allows you to interact with the Gong REST API to manage calls, users, workspaces, and engagement data.
 
@@ -35,7 +35,7 @@ To generate a Gong API key manually:
 
 Authenticate using oauth flow.
 
-To Create an [OAuth app](https://help.gong.io/docs/create-an-app-for-gong) for Gong:
+To create an [OAuth app](https://help.gong.io/docs/create-an-app-for-gong) for Gong:
 
 1. In your company's **Settings** page, click **API** and click the **Integrations** tab.
 2. Click **Create Integration**.
@@ -81,7 +81,7 @@ Trigger for handling process automations from Gong
 
 ### Add Call Media {#addmedia}
 
-Adds a call media, recorded by a telephony system (PBX) or other media recording facility.
+Adds call media, recorded by a telephony system (PBX) or other media recording facility.
 
 | Input      | Comments                                                                   | Default |
 | ---------- | -------------------------------------------------------------------------- | ------- |
@@ -133,16 +133,16 @@ Creates a new Gong Meeting
 
 ### Custom Action Event {#customactionevent}
 
-Push engagement events into Gong and display them as events in Gong's activity timeline, when a content is engaged by an external participant (for example, a contract was 'signed' by the prospect)
+Push engagement events into Gong and display them as events in Gong's activity timeline, when content is engaged by an external participant (for example, a contract was 'signed' by the prospect)
 
 | Input                    | Comments                                                                                                                                                | Default |
 | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
 | Connection               |                                                                                                                                                         |         |
 | Reporting System         | The unique identifier of the reporting system. It is the same value in all events originating from the same system.                                     |         |
-| Event Timestamp          | The date and time when the event happened in the ISO-8601 format (e.g., '2021-08-01T02:30:00+05:00' or '2021-08-01T08:00:00Z', where Z stands for UTC); |         |
+| Event Timestamp          | The date and time when the event happened in the ISO-8601 format (e.g., '2021-08-01T02:30:00+05:00' or '2021-08-01T08:00:00Z', where Z stands for UTC). |         |
 | Event Id                 | The original id of the event as designated in the reporting system.                                                                                     |         |
 | Content Id               | The id of the content that was viewed in the reporting system.                                                                                          |         |
-| Content Url              | The url of the content that was viewed in the reporting system. This is the url that is was accessed by the viewer.                                     |         |
+| Content Url              | The URL of the content that was viewed in the reporting system. This is the URL that was accessed by the viewer.                                        |         |
 | Content Title            | Human readable title of the content.                                                                                                                    |         |
 | Action Name              | The name of the action like 'Document Viewed' or 'Presentation Opened'.                                                                                 |         |
 | Event Info Url           | The link to a page that presents additional information about this event.                                                                               |         |
@@ -169,10 +169,10 @@ Push engagement events into Gong and display them as events in Gong’s activity
 | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
 | Connection               |                                                                                                                                                         |         |
 | Reporting System         | The unique identifier of the reporting system. It is the same value in all events originating from the same system.                                     |         |
-| Event Timestamp          | The date and time when the event happened in the ISO-8601 format (e.g., '2021-08-01T02:30:00+05:00' or '2021-08-01T08:00:00Z', where Z stands for UTC); |         |
+| Event Timestamp          | The date and time when the event happened in the ISO-8601 format (e.g., '2021-08-01T02:30:00+05:00' or '2021-08-01T08:00:00Z', where Z stands for UTC). |         |
 | Event Id                 | The original id of the event as designated in the reporting system.                                                                                     |         |
 | Content Id               | The id of the content that was shared in the reporting system.                                                                                          |         |
-| Content Url              | The url of the content that was shared in the reporting system. This is the url that is was accessed by the viewer.                                     |         |
+| Content Url              | The URL of the content that was shared in the reporting system. This is the URL that was accessed by the viewer.                                        |         |
 | Content Title            | Human readable title of the content.                                                                                                                    |         |
 | Share Id                 |                                                                                                                                                         |         |
 | Share Info Url           | The link to a page that presents additional information about this event.                                                                               |         |
@@ -193,16 +193,16 @@ Push engagement events into Gong and display them as events in Gong’s activity
 
 ### Custom Viewed Event {#customviewedevent}
 
-Push engagement events into Gong and display them as events in Gong's activity timeline, when a Gong user shares content with external participants (for example, a contract was “shared” by the account executive with his prospects)
+Push engagement events into Gong and display them as events in Gong's activity timeline, when content is viewed by an external participant (for example, a contract was “viewed” by a prospect)
 
 | Input                    | Comments                                                                                                                                                | Default |
 | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
 | Connection               |                                                                                                                                                         |         |
 | Reporting System         | The unique identifier of the reporting system. It is the same value in all events originating from the same system.                                     |         |
-| Event Timestamp          | The date and time when the event happened in the ISO-8601 format (e.g., '2021-08-01T02:30:00+05:00' or '2021-08-01T08:00:00Z', where Z stands for UTC); |         |
+| Event Timestamp          | The date and time when the event happened in the ISO-8601 format (e.g., '2021-08-01T02:30:00+05:00' or '2021-08-01T08:00:00Z', where Z stands for UTC). |         |
 | Event Id                 | The original id of the event as designated in the reporting system.                                                                                     |         |
-| Content Id               | The id of the content that was shared in the reporting system.                                                                                          |         |
-| Content Url              | The url of the content that was shared in the reporting system. This is the url that is was accessed by the viewer.                                     |         |
+| Content Id               | The id of the content that was viewed in the reporting system.                                                                                          |         |
+| Content Url              | The URL of the content that was viewed in the reporting system. This is the URL that was accessed by the viewer.                                        |         |
 | Content Title            | Human readable title of the content.                                                                                                                    |         |
 | View Action Title        | The name of the action like 'Document Viewed' or 'Presentation Opened'.                                                                                 |         |
 | Share Id                 |                                                                                                                                                         |         |
@@ -269,19 +269,19 @@ Returns transcripts for calls that took place during the specified date period.
 | From Date Time | Date and time (in ISO-8601 format: '2018-02-18T02:30:00-07:00' or '2018-02-18T08:00:00Z', where Z stands for UTC) from which to list recorded calls. Returns calls that started on or after the specified date and time. If not provided, list starts with earliest call. For web-conference calls recorded by Gong, the date denotes its scheduled time, otherwise, it denotes its actual start time.       |                         |
 | To Date Time   | Date and time (in ISO-8601 format: '2018-02-18T02:30:00-07:00' or '2018-02-18T08:00:00Z', where Z stands for UTC) until which to list recorded calls. Returns calls that started up to but excluding specified date and time. If not provided, list ends with most recent call. For web-conference calls recorded by Gong, the date denotes its scheduled time, otherwise, it denotes its actual start time. |                         |
 | Workspace Id   | Optional Workspace identifier, if supplied the API will return only the calls belonging to this workspace.                                                                                                                                                                                                                                                                                                   |                         |
-| Call Ids       | List of calls Ids to be filtered. If not supplied, returns all calls between fromDateTime and toDateTime.                                                                                                                                                                                                                                                                                                    | <code>["000xxx"]</code> |
+| Call Ids       | List of call IDs to be filtered. If not supplied, returns all calls between fromDateTime and toDateTime.                                                                                                                                                                                                                                                                                                     | <code>["000xxx"]</code> |
 
 ### Get Logs Data by Type and Time Range {#getlogsdatabytypeandtimerange}
 
 List log entries that took place during a specified time range.
 
-| Input          | Comments                                                                                                                                                                                                                                                                                                                                                                                               | Default |
-| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------- |
-| Connection     |                                                                                                                                                                                                                                                                                                                                                                                                        |         |
-| Cursor         | When paging is needed, provide the value supplied by the previous API call to bring the following page of records.                                                                                                                                                                                                                                                                                     |         |
-| Log Type       | Type of logs requested.                                                                                                                                                                                                                                                                                                                                                                                |         |
-| From Date Time | Date and time (in ISO-8601 format: '2018-02-18T02:30:00-07:00' or '2018-02-18T08:00:00Z', where Z stands for UTC) from which to list recorded calls. Returns calls that started on or after the specified date and time. If not provided, list starts with earliest call. For web-conference calls recorded by Gong, the date denotes its scheduled time, otherwise, it denotes its actual start time. |         |
-| To Date Time   | The time until which to retrieve log records, in the ISO-8601 format (e.g., '2018-02-18T02:30:00-07:00' or '2018-02-18T08:00:00Z', where Z stands for UTC); if not specified, the logs end with the latest recorded log.                                                                                                                                                                               |         |
+| Input          | Comments                                                                                                                                                                                                                 | Default |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------- |
+| Connection     |                                                                                                                                                                                                                          |         |
+| Cursor         | When paging is needed, provide the value supplied by the previous API call to bring the following page of records.                                                                                                       |         |
+| Log Type       | Type of logs requested.                                                                                                                                                                                                  |         |
+| From Date Time | The time from which to retrieve log records, in the ISO-8601 format (e.g., '2018-02-18T02:30:00-07:00' or '2018-02-18T08:00:00Z', where Z stands for UTC).                                                               |         |
+| To Date Time   | The time until which to retrieve log records, in the ISO-8601 format (e.g., '2018-02-18T02:30:00-07:00' or '2018-02-18T08:00:00Z', where Z stands for UTC); if not specified, the logs end with the latest recorded log. |         |
 
 ### Get User {#getuser}
 

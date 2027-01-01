@@ -171,7 +171,7 @@ Send an adaptive card message
 
 ### Send Message {#sendmessage}
 
-Create a message to a Conversation
+Send a message to a conversation
 
 | Input           | Comments                                                                                                                                                                                       | Default  |
 | --------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- |

@@ -44,7 +44,7 @@ Steps to generate app credentials for [OAuth 2.0](https://developers.gorgias.com
 1. **Login to Gorgias**: Start by logging into the Gorgias [developer portal](https://partners.gorgias.com/login).
 2. **Create a New App**: Click the **Create New App** button.
 3. **Fill out the app submission form**:
-   - **App Name**: Shown whenever you app is mentioned.
+   - **App Name**: Shown whenever your app is mentioned.
    - **App Tagline**: Shown underneath the app name in your integration details.
    - **App Icon**: Shown as your app logo.
    - **Set App URL**: The **App URL** is required to set up the OAuth flow.
@@ -142,7 +142,7 @@ Create a message for a ticket.
 | Body HTML          | The full HTML version of the body of the message, if any.                                                                                                                  |         |
 | Body Text          | The full text version of the body of the message, if any.                                                                                                                  |         |
 | External ID        | ID of the message in a foreign system (Aircall, Zendesk, etc...). This field is not used by Gorgias, feel free to set it as you wish.                                      |         |
-| Message ID         | ID of the message on the service that send the message.It can be the ID of an email, a Messenger message, a Facebook comment, etc...                                       |         |
+| Message ID         | ID of the message on the service that sent the message. It can be the ID of an email, a Messenger message, a Facebook comment, etc...                                      |         |
 | Subject            | The subject of the message.                                                                                                                                                |         |
 | Message Timestamps | Datetime fields for tracking message lifecycle events such as creation, send, and failure times.                                                                           |         |
 | Created Date       | When the message was created.                                                                                                                                              |         |
@@ -326,7 +326,7 @@ Send raw HTTP request to Gorgias API.
 | Input                   | Comments                                                                                                                                                                                                                    | Default         |
 | ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------- |
 | Connection              | Select the Gorgias connection type for this request: OAuth2 or API Key.                                                                                                                                                     |                 |
-| URL                     | Input the path only (/tickets), The base URL is already included (https://<YOUR_DOMAIN>.gorgias.com/api). For example, to connect to https://<YOUR_DOMAIN>.gorgias.com/api/tickets, only /tickets is entered in this field. |                 |
+| URL                     | Input the path only (/tickets). The base URL is already included (https://<YOUR_DOMAIN>.gorgias.com/api). For example, to connect to https://<YOUR_DOMAIN>.gorgias.com/api/tickets, only /tickets is entered in this field. |                 |
 | Method                  | The HTTP method to use.                                                                                                                                                                                                     |                 |
 | Data                    | The HTTP body payload to send to the URL.                                                                                                                                                                                   |                 |
 | Form Data               | The Form Data to be sent as a multipart form upload.                                                                                                                                                                        | <code>[]</code> |

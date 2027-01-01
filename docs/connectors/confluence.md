@@ -1,11 +1,11 @@
 ---
 title: Confluence Connector
 sidebar_label: Confluence
-description: Manage Confluence spaces, pages, attachments, and content properties, and react to new and updated pages and spaces.
+description: Manage Confluence spaces, pages, attachments, and content properties, and react to new and updated pages and new spaces.
 ---
 
 ![Confluence](./assets/confluence.png#connector-icon)
-[Confluence](https://www.atlassian.com/es/software/confluence) is an open and shared workspace platform provided by Atlassian. Use the Confluence component to manage spaces, pages, and content properties.
+[Confluence](https://www.atlassian.com/software/confluence) is an open and shared workspace platform provided by Atlassian. Use the Confluence component to manage spaces, pages, and content properties.
 
 ## API Documentation
 
@@ -15,7 +15,7 @@ This component was built using the [Confluence Cloud REST API v2](https://develo
 
 ### Basic Authentication {#basic}
 
-Basic Authentication connection for Confluence
+Authenticate using an email address and API token
 
 Basic Authentication can be used to connect to both Confluence Cloud and self-hosted Confluence instances.
 
@@ -65,7 +65,7 @@ For self-hosted Confluence instances, API tokens may not be available. Use the a
 
 ### OAuth 2.0 {#oauth2}
 
-OAuth 2.0 connection for Confluence
+Authenticate using OAuth 2.0
 
 To connect to Confluence using OAuth 2.0, create an OAuth 2.0 integration in the Atlassian Developer Console and configure the appropriate scopes.
 
@@ -96,6 +96,7 @@ Add a Confluence action to the integration to automatically create a connection 
 Configure the OAuth 2.0 connection:
 
 - Enter the **Client ID** and **Client Secret** obtained from the Atlassian Developer Console
+- Leave **Authorize URL** and **Token URL** at their default Atlassian values
 - For **Scopes**, enter the space-separated list of scopes. The default scopes (Granular) provide access to most Confluence actions:
   ```
   offline_access delete:attachment:confluence read:attachment:confluence write:attachment:confluence read:custom-content:confluence write:custom-content:confluence delete:custom-content:confluence read:page:confluence write:page:confluence delete:page:confluence read:space:confluence
@@ -134,7 +135,7 @@ Retrieves existing and ongoing pages from Confluence. Load history once, check f
 
 ### New Spaces {#newspacespollingtrigger}
 
-Retrieves existing and ongoing spaces from Confluence. Load history once, check for changes on a schedule, or both.
+Retrieves existing and newly created spaces from Confluence. Load history once, check for new spaces on a schedule, or both.
 
 | Input          | Comments                                                                                                                                                                                                                                     | Default |
 | -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
@@ -259,7 +260,7 @@ Returns the attachments of a specific page.
 | Connection       | The Confluence connection to use.                                                                                                                                                  |                 |
 | Page ID          | The unique identifier of the page.                                                                                                                                                 |                 |
 | Pagination       | Cursor and page-size controls for paging through results.                                                                                                                          |                 |
-| Limit            | Maximum number of pages per result to return. If more results exist, use the Link header to retrieve a relative URL that will return the next set of results.                      | 25              |
+| Limit            | The maximum number of results to return per page.                                                                                                                                  | 25              |
 | Cursor           | Used for pagination, this opaque cursor will be returned in the next URL in the Link response header. Use the relative URL in the Link header to retrieve the next set of results. |                 |
 | Query Parameters | Query parameters to pass in to the request. For example, key `include-versions`, value `true`.                                                                                     | <code>[]</code> |
 
@@ -332,7 +333,7 @@ Returns all attachments.
 | Connection       | The Confluence connection to use.                                                                                                                                                  |                 |
 | Fetch All        | When true, automatically fetches all pages of results. When false, returns a single page.                                                                                          | false           |
 | Pagination       | Cursor and page-size controls for paging through results.                                                                                                                          |                 |
-| Limit            | Maximum number of pages per result to return. If more results exist, use the Link header to retrieve a relative URL that will return the next set of results.                      | 25              |
+| Limit            | The maximum number of results to return per page.                                                                                                                                  | 25              |
 | Cursor           | Used for pagination, this opaque cursor will be returned in the next URL in the Link response header. Use the relative URL in the Link header to retrieve the next set of results. |                 |
 | Query Parameters | Query parameters to pass in to the request. For example, key `include-versions`, value `true`.                                                                                     | <code>[]</code> |
 
@@ -346,7 +347,7 @@ Retrieves all Content Properties tied to a specified attachment.
 | Attachment ID    | The unique identifier of the attachment.                                                                                                                                           |                 |
 | Fetch All        | When true, automatically fetches all pages of results. When false, returns a single page.                                                                                          | false           |
 | Pagination       | Cursor and page-size controls for paging through results.                                                                                                                          |                 |
-| Limit            | Maximum number of pages per result to return. If more results exist, use the Link header to retrieve a relative URL that will return the next set of results.                      | 25              |
+| Limit            | The maximum number of results to return per page.                                                                                                                                  | 25              |
 | Cursor           | Used for pagination, this opaque cursor will be returned in the next URL in the Link response header. Use the relative URL in the Link header to retrieve the next set of results. |                 |
 | Sort             | Used to sort the result by a particular field.                                                                                                                                     |                 |
 | Query Parameters | Query parameters to pass in to the request. For example, key `include-versions`, value `true`.                                                                                     | <code>[]</code> |
@@ -361,7 +362,7 @@ Retrieves Content Properties tied to a specified Custom Content.
 | Custom Content ID | The unique identifier of the custom content.                                                                                                                                       |                 |
 | Fetch All         | When true, automatically fetches all pages of results. When false, returns a single page.                                                                                          | false           |
 | Pagination        | Cursor and page-size controls for paging through results.                                                                                                                          |                 |
-| Limit             | Maximum number of pages per result to return. If more results exist, use the Link header to retrieve a relative URL that will return the next set of results.                      | 25              |
+| Limit             | The maximum number of results to return per page.                                                                                                                                  | 25              |
 | Cursor            | Used for pagination, this opaque cursor will be returned in the next URL in the Link response header. Use the relative URL in the Link header to retrieve the next set of results. |                 |
 | Sort              | Used to sort the result by a particular field.                                                                                                                                     |                 |
 | Query Parameters  | Query parameters to pass in to the request. For example, key `include-versions`, value `true`.                                                                                     | <code>[]</code> |
@@ -376,7 +377,7 @@ Retrieves Content Properties tied to a specified page.
 | Page ID          | The unique identifier of the page.                                                                                                                                                 |                 |
 | Fetch All        | When true, automatically fetches all pages of results. When false, returns a single page.                                                                                          | false           |
 | Pagination       | Cursor and page-size controls for paging through results.                                                                                                                          |                 |
-| Limit            | Maximum number of pages per result to return. If more results exist, use the Link header to retrieve a relative URL that will return the next set of results.                      | 25              |
+| Limit            | The maximum number of results to return per page.                                                                                                                                  | 25              |
 | Cursor           | Used for pagination, this opaque cursor will be returned in the next URL in the Link response header. Use the relative URL in the Link header to retrieve the next set of results. |                 |
 | Sort             | Used to sort the result by a particular field.                                                                                                                                     |                 |
 | Query Parameters | Query parameters to pass in to the request. For example, key `include-versions`, value `true`.                                                                                     | <code>[]</code> |
@@ -390,7 +391,7 @@ Returns all pages.
 | Connection  | The Confluence connection to use.                                                                                                                                                  |         |
 | Fetch All   | When true, automatically fetches all pages of results. When false, returns a single page.                                                                                          | false   |
 | Pagination  | Cursor and page-size controls for paging through results.                                                                                                                          |         |
-| Limit       | Maximum number of pages per result to return. If more results exist, use the Link header to retrieve a relative URL that will return the next set of results.                      | 25      |
+| Limit       | The maximum number of results to return per page.                                                                                                                                  | 25      |
 | Cursor      | Used for pagination, this opaque cursor will be returned in the next URL in the Link response header. Use the relative URL in the Link header to retrieve the next set of results. |         |
 | Page IDs    | Filter the results based on page IDs. Multiple page IDs can be specified as a comma-separated list.                                                                                |         |
 | Space IDs   | Filter the results based on space IDs. Multiple space IDs can be specified as a comma-separated list.                                                                              |         |
@@ -414,7 +415,7 @@ Returns all pages in a space.
 | Title       | Filter the results to pages based on their title.                                                                                                                                  |         |
 | Body Format | The content format types to be returned in the body field of the response.                                                                                                         |         |
 | Pagination  | Cursor and page-size controls for paging through results.                                                                                                                          |         |
-| Limit       | Maximum number of pages per result to return. If more results exist, use the Link header to retrieve a relative URL that will return the next set of results.                      | 25      |
+| Limit       | The maximum number of results to return per page.                                                                                                                                  | 25      |
 | Cursor      | Used for pagination, this opaque cursor will be returned in the next URL in the Link response header. Use the relative URL in the Link header to retrieve the next set of results. |         |
 
 ### List Spaces {#listspaces}
@@ -426,7 +427,7 @@ Returns all spaces.
 | Connection       | The Confluence connection to use.                                                                                                                                                  |                 |
 | Fetch All        | When true, automatically fetches all pages of results. When false, returns a single page.                                                                                          | false           |
 | Pagination       | Cursor and page-size controls for paging through results.                                                                                                                          |                 |
-| Limit            | Maximum number of pages per result to return. If more results exist, use the Link header to retrieve a relative URL that will return the next set of results.                      | 25              |
+| Limit            | The maximum number of results to return per page.                                                                                                                                  | 25              |
 | Cursor           | Used for pagination, this opaque cursor will be returned in the next URL in the Link response header. Use the relative URL in the Link header to retrieve the next set of results. |                 |
 | Query Parameters | Query parameters to pass in to the request. For example, key `include-versions`, value `true`.                                                                                     | <code>[]</code> |
 
@@ -434,38 +435,38 @@ Returns all spaces.
 
 Send raw GraphQL request to Confluence.
 
-| Input             | Comments                                       | Default                                                                                                                                                                                                 |
-| ----------------- | ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Connection        | The Confluence connection to use.              |                                                                                                                                                                                                         |
-| Query or Mutation |                                                | query ($customerName: String!) {<br />    customers(name: $customerName) {<br /> nodes {<br /> id<br /> labels<br /> users {<br /> nodes {<br /> id<br /> email<br /> }<br /> }<br /> }<br /> }<br /> } |
-| Variables         | Variables to pass in to the query or mutation. | <code>[]</code>                                                                                                                                                                                         |
-| Headers           | Custom headers to send along with the request. | <code>[]</code>                                                                                                                                                                                         |
+| Input             | Comments                                                                 | Default                                                                                                                                                                                                 |
+| ----------------- | ------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Connection        | The Confluence connection to use.                                        |                                                                                                                                                                                                         |
+| Query or Mutation | The GraphQL query or mutation to run against the Confluence GraphQL API. | query ($customerName: String!) {<br />    customers(name: $customerName) {<br /> nodes {<br /> id<br /> labels<br /> users {<br /> nodes {<br /> id<br /> email<br /> }<br /> }<br /> }<br /> }<br /> } |
+| Variables         | Variables to pass in to the query or mutation.                           | <code>[]</code>                                                                                                                                                                                         |
+| Headers           | Custom headers to send along with the request.                           | <code>[]</code>                                                                                                                                                                                         |
 
 ### Raw Request {#rawrequest}
 
 Send raw HTTP request to Confluence.
 
-| Input                   | Comments                                                                                                                                                                                                                                                            | Default         |
-| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------- |
-| Connection              | The Confluence connection to use.                                                                                                                                                                                                                                   |                 |
-| URL                     | Input the path only (/wiki/api/v2/attachments/attachments), The base URL is already included (https://{your-domain}). For example, to connect to https://{your-domain}/wiki/api/v2/attachments, only /wiki/api/v2/attachments/attachments is entered in this field. |                 |
-| Method                  | The HTTP method to use.                                                                                                                                                                                                                                             |                 |
-| Data                    | The HTTP body payload to send to the URL.                                                                                                                                                                                                                           |                 |
-| Form Data               | The Form Data to be sent as a multipart form upload.                                                                                                                                                                                                                | <code>[]</code> |
-| File Data               | File Data to be sent as a multipart form upload.                                                                                                                                                                                                                    | <code>[]</code> |
-| File Data File Names    | File names to apply to the file data inputs. Keys must match the file data keys above.                                                                                                                                                                              | <code>[]</code> |
-| Query Parameter         | A list of query parameters to send with the request. This is the portion at the end of the URL similar to ?key1=value1&key2=value2.                                                                                                                                 | <code>[]</code> |
-| Header                  | A list of headers to send with the request.                                                                                                                                                                                                                         | <code>[]</code> |
-| Response Type           | The type of data you expect in the response. You can request json, text, or binary data.                                                                                                                                                                            | json            |
-| Timeout                 | The maximum time that a client will await a response to its request                                                                                                                                                                                                 |                 |
-| Retry Delay (ms)        | The delay in milliseconds between retries. This is used when 'Use Exponential Backoff' is disabled.                                                                                                                                                                 | 0               |
-| Retry On All Errors     | If true, retries on all erroneous responses regardless of type. This is helpful when retrying after HTTP 429 or other 3xx or 4xx errors. Otherwise, only retries on HTTP 5xx and network errors.                                                                    | false           |
-| Max Retry Count         | The maximum number of retries to attempt. Specify 0 for no retries.                                                                                                                                                                                                 | 0               |
-| Use Exponential Backoff | Specifies whether to use a pre-defined exponential backoff strategy for retries. When enabled, 'Retry Delay (ms)' is ignored.                                                                                                                                       | false           |
+| Input                   | Comments                                                                                                                                                                                         | Default         |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------- |
+| Connection              | The Confluence connection to use.                                                                                                                                                                |                 |
+| URL                     | The path only; the base URL (https://{your-domain}) is already included. For example, to call https://{your-domain}/wiki/api/v2/attachments, enter /wiki/api/v2/attachments.                     |                 |
+| Method                  | The HTTP method to use.                                                                                                                                                                          |                 |
+| Data                    | The HTTP body payload to send to the URL.                                                                                                                                                        |                 |
+| Form Data               | The Form Data to be sent as a multipart form upload.                                                                                                                                             | <code>[]</code> |
+| File Data               | File Data to be sent as a multipart form upload.                                                                                                                                                 | <code>[]</code> |
+| File Data File Names    | File names to apply to the file data inputs. Keys must match the file data keys above.                                                                                                           | <code>[]</code> |
+| Query Parameter         | A list of query parameters to send with the request. This is the portion at the end of the URL similar to ?key1=value1&key2=value2.                                                              | <code>[]</code> |
+| Header                  | A list of headers to send with the request.                                                                                                                                                      | <code>[]</code> |
+| Response Type           | The type of data you expect in the response. You can request json, text, or binary data.                                                                                                         | json            |
+| Timeout                 | The maximum time that a client will await a response to its request                                                                                                                              |                 |
+| Retry Delay (ms)        | The delay in milliseconds between retries. This is used when 'Use Exponential Backoff' is disabled.                                                                                              | 0               |
+| Retry On All Errors     | If true, retries on all erroneous responses regardless of type. This is helpful when retrying after HTTP 429 or other 3xx or 4xx errors. Otherwise, only retries on HTTP 5xx and network errors. | false           |
+| Max Retry Count         | The maximum number of retries to attempt. Specify 0 for no retries.                                                                                                                              | 0               |
+| Use Exponential Backoff | Specifies whether to use a pre-defined exponential backoff strategy for retries. When enabled, 'Retry Delay (ms)' is ignored.                                                                    | false           |
 
 ### Update Content Property for Attachment {#updatecontentpropertyforattachment}
 
-Update a content property for attachment by its id.
+Update a content property for an attachment by its ID.
 
 | Input         | Comments                                       | Default                                                                                                                                              |
 | ------------- | ---------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |

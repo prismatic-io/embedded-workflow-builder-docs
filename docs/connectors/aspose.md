@@ -140,7 +140,7 @@ Converts a PDF to HTML format.
 | Upload to Storage                                  | When true, saves the post-conversion file to Aspose storage. When false, the resulting file is returned in the response body.                                                               | false        |
 | Storage Name                                       | Aspose storage name where the folder gets read or created.                                                                                                                                  |              |
 | File Content                                       | File to convert, if missing, action will assume that the file is located in an Aspose storage.                                                                                              |              |
-| Document Name                                      | The name of the document inside Aspose. (Note: this input is required when the file to convert in located in an Aspose storage.)                                                            |              |
+| Document Name                                      | The name of the document inside Aspose. (Note: this input is required when the file to convert is located in an Aspose storage.)                                                            |              |
 | Format                                             | Result document type.                                                                                                                                                                       | Html5        |
 | Out Path                                           | Full resulting filename. Note: This field is required when the post-conversion file needs to be saved in an Aspose storage.                                                                 |              |
 | Folder Name                                        | The document folder                                                                                                                                                                         |              |
@@ -175,14 +175,14 @@ Converts a PDF to HTML format.
 
 Copies a file.
 
-| Input                    | Comments                                                                   | Default |
-| ------------------------ | -------------------------------------------------------------------------- | ------- |
-| Connection               | The Aspose connection to use.                                              |         |
-| Source Folder Path       | Source file's path. e.g: '/Folder1/fole.ext or '/Bucket/Folder1/file.ext'  |         |
-| Destination Folder Path  | Destination file path.                                                     |         |
-| Source Storage Name      | Source storage name.                                                       |         |
-| Destination Storage Name | Destination storage name.                                                  |         |
-| File Version ID          | File version ID to download. If not specified, the latest version is used. |         |
+| Input                    | Comments                                                                    | Default |
+| ------------------------ | --------------------------------------------------------------------------- | ------- |
+| Connection               | The Aspose connection to use.                                               |         |
+| Source Folder Path       | Source file's path. e.g., '/Folder1/file.ext' or '/Bucket/Folder1/file.ext' |         |
+| Destination Folder Path  | Destination file path.                                                      |         |
+| Source Storage Name      | Source storage name.                                                        |         |
+| Destination Storage Name | Destination storage name.                                                   |         |
+| File Version ID          | File version ID to download. If not specified, the latest version is used.  |         |
 
 ### Copy Folder {#copyfolder}
 
@@ -293,14 +293,14 @@ Downloads a document from the web using URL and saves it to cloud storage in the
 
 Moves a file.
 
-| Input                    | Comments                                                                   | Default |
-| ------------------------ | -------------------------------------------------------------------------- | ------- |
-| Connection               | The Aspose connection to use.                                              |         |
-| Source Folder Path       | Source file's path. e.g: '/Folder1/fole.ext or '/Bucket/Folder1/file.ext'  |         |
-| Destination Folder Path  | Destination file path.                                                     |         |
-| Source Storage Name      | Source storage name.                                                       |         |
-| Destination Storage Name | Destination storage name.                                                  |         |
-| File Version ID          | File version ID to download. If not specified, the latest version is used. |         |
+| Input                    | Comments                                                                    | Default |
+| ------------------------ | --------------------------------------------------------------------------- | ------- |
+| Connection               | The Aspose connection to use.                                               |         |
+| Source Folder Path       | Source file's path. e.g., '/Folder1/file.ext' or '/Bucket/Folder1/file.ext' |         |
+| Destination Folder Path  | Destination file path.                                                      |         |
+| Source Storage Name      | Source storage name.                                                        |         |
+| Destination Storage Name | Destination storage name.                                                   |         |
+| File Version ID          | File version ID to download. If not specified, the latest version is used.  |         |
 
 ### Move Folder {#movefolder}
 
@@ -359,7 +359,7 @@ Splits a document into parts and saves them in the specified format.
 | To Page               | The end page where to end the splitting process.                                                                                                 |         |
 | Zip Output            | When true, compresses the output into a ZIP file.                                                                                                | false   |
 | Format                | The format to split.                                                                                                                             |         |
-| Destination File Name | Result path of the document after the operation. If this parameter is ommited then result of the operation will be saved as the source document. |         |
+| Destination File Name | Result path of the document after the operation. If this parameter is omitted then result of the operation will be saved as the source document. |         |
 | Folder                | Original document folder                                                                                                                         |         |
 
 ### Upload File {#uploadfile}

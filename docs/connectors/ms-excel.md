@@ -6,13 +6,21 @@ description: Manage workbooks, worksheets, tables, rows, columns, and cell range
 
 ![Microsoft Excel](./assets/ms-excel.png#connector-icon)
 [Microsoft Excel](https://www.microsoft.com/en-us/microsoft-365/excel) is a spreadsheet application developed by Microsoft. It features calculation, graphing tools, pivot tables, and a macro programming language called Visual Basic for Applications.
-This component allows you to read and build .xlsx files. (spreadsheets)
+This component enables reading and building .xlsx files (spreadsheets), as well as managing workbooks, worksheets, tables, rows, columns, and cell ranges in Excel files on OneDrive and SharePoint via Microsoft Graph.
+
+## API Documentation
+
+This component was built using the [Microsoft Graph REST API](https://learn.microsoft.com/en-us/graph/api/resources/excel).
 
 ## Connections
 
 ### OAuth 2.0 {#ms-excel-oauth}
 
 Authenticate using OAuth 2.0
+
+:::note[Build-Only Connection Available]
+If **Components** > **Microsoft Excel** > **Connections** lists a **Build Only** connection, it can be used for development, testing and proofs of concept without creating an OAuth app. It cannot be used in production or by customers, so complete the steps below before deploying.
+:::
 
 <Vimeo video="907604023" />
 
@@ -39,16 +47,17 @@ To connect Microsoft Excel, create and configure an App Registration in the [Mic
 9. Navigate to **API Permissions** and click **Add a permission**
 10. Select **Microsoft Graph** > **Delegated permissions** and select all permissions required for the integration
 
-:::note[Refresh Token Support]
+:::note[Re-Authentication Required Without offline_access Scope]
 Include the `offline_access` scope in the app registration. It is essential for maintaining the OAuth connection and receiving refresh tokens. Without it, re-authentication is required every hour.
 :::
 
 #### Configure the Connection
 
-Create a connection of type **Microsoft Excel OAuth 2.0**:
+Create a connection of type **OAuth 2.0**:
 
 - **Client ID**: The **Application (client) ID** from the app registration **Overview** page
 - **Client Secret**: The secret **Value** created above
+- **Source**: Select the source from which workbooks will be listed (OneDrive or SharePoint)
 - **Scopes**: Space-separated list of OAuth 2.0 permission scopes. The default value covers common file and site operations:
   ```
   Files.ReadWrite.All Sites.Read.All Sites.ReadWrite.All offline_access
@@ -85,21 +94,19 @@ Apps requesting **application permissions** (permissions that act without a sign
 
 A tenant administrator can grant consent using either method:
 
-**Method 1 — Admin Consent URL:**
+**Method 1: Admin Consent URL:**
 
 Navigate to the following URL, replacing `{tenant}` with the Directory tenant ID and `{client_id}` with the Application client ID:
 
-    https://login.microsoftonline.com/{tenant}/adminconsent?client_id={client_id}
+`https://login.microsoftonline.com/{tenant}/adminconsent?client_id={client_id}`
 
-**Method 2 — Microsoft Entra Admin Center:**
+**Method 2: Microsoft Entra Admin Center:**
 
 1. Navigate to [Microsoft Entra Admin Center](https://entra.microsoft.com/) → **Enterprise applications**
 2. Select the app registration
 3. Under **Permissions**, click **Grant admin consent for [organization name]**
 
-:::note[Delegated vs. Application Permissions]
-Delegated permissions (user-level) typically do not require admin consent unless they are classified as high privilege. Application permissions always require admin consent. Review the [Microsoft Graph permissions reference](https://learn.microsoft.com/en-us/graph/permissions-reference) to identify which permissions require consent.
-:::
+Delegated permissions typically do not require admin consent unless they are classified as high privilege. Application permissions always require admin consent. Refer to the [Microsoft Graph permissions reference](https://learn.microsoft.com/en-us/graph/permissions-reference) to identify which permissions require consent.
 
 <Vimeo video="907604023" />
 
@@ -138,15 +145,15 @@ Creates a buffer containing multiple spreadsheets made from a 3D JavaScript arra
 
 ### Clear Cell Range {#clearcellrange}
 
-Clear range values such as format, fill, and border.
+Clears range values such as format, fill, and border.
 
 | Input            | Comments                                                                                  | Default |
 | ---------------- | ----------------------------------------------------------------------------------------- | ------- |
 | Connection       | The Microsoft Excel connection to use. OneDrive and SharePoint connections are supported. |         |
-| Drive or Site ID | The ID of the OneDrive or SharePoint site to list workbooks from.                         |         |
-| Workbook ID      | The ID of the workbook that contains the worksheet to clear cells from.                   |         |
-| Worksheet ID     | The ID or name of the worksheet to clear cells from.                                      |         |
-| Address          | The address of the range to update.                                                       |         |
+| Drive or Site ID | The ID of the OneDrive drive or SharePoint site that contains the workbook.               |         |
+| Workbook ID      | The ID of the workbook that contains the cells to clear.                                  |         |
+| Worksheet ID     | The ID or name of the worksheet that contains the cells to clear.                         |         |
+| Address          | The address of the range to clear.                                                        |         |
 | Apply To         | Determines the type of clear action.                                                      |         |
 
 ### Create Column {#createcolumn}
@@ -156,12 +163,12 @@ Creates a column object inside a worksheet table.
 | Input            | Comments                                                                                                                                                                                                                                                                      | Default |
 | ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
 | Connection       | The Microsoft Excel connection to use. OneDrive and SharePoint connections are supported.                                                                                                                                                                                     |         |
-| Drive or Site ID | The ID of the OneDrive or SharePoint site to list workbooks from.                                                                                                                                                                                                             |         |
+| Drive or Site ID | The ID of the OneDrive drive or SharePoint site that contains the workbook.                                                                                                                                                                                                   |         |
 | Workbook ID      | The ID of the workbook that contains the worksheet to create the column in.                                                                                                                                                                                                   |         |
 | Worksheet ID     | The ID or name of the worksheet to create the column in.                                                                                                                                                                                                                      |         |
 | Table ID         | The ID or name of the table to create the column in.                                                                                                                                                                                                                          |         |
 | Values           | A two-dimensional array of unformatted values of the table column.                                                                                                                                                                                                            |         |
-| Column ID        | Specifies the relative position of the new column. The previous column at this position is shifted to the right. The index value should be equal to or less than the last column's index value, so it can't be used to append a column at the end of the table. Zero-indexed. |         |
+| Column Index     | Specifies the relative position of the new column. The previous column at this position is shifted to the right. The index value should be equal to or less than the last column's index value, so it can't be used to append a column at the end of the table. Zero-indexed. |         |
 
 ### Create Multiple Rows {#createmultiplerows}
 
@@ -170,7 +177,7 @@ Adds rows to the end of a table.
 | Input            | Comments                                                                                                                                                       | Default |
 | ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
 | Connection       | The Microsoft Excel connection to use. OneDrive and SharePoint connections are supported.                                                                      |         |
-| Drive or Site ID | The ID of the OneDrive or SharePoint site to list workbooks from.                                                                                              |         |
+| Drive or Site ID | The ID of the OneDrive drive or SharePoint site that contains the workbook.                                                                                    |         |
 | Workbook ID      | The ID of the workbook that contains the worksheet to create the row in.                                                                                       |         |
 | Worksheet ID     | The ID or name of the worksheet to create the row in.                                                                                                          |         |
 | Table ID         | The ID or name of the table to create the row in.                                                                                                              |         |
@@ -184,7 +191,7 @@ Creates a row object inside a worksheet table.
 | Input            | Comments                                                                                                                                                       | Default |
 | ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
 | Connection       | The Microsoft Excel connection to use. OneDrive and SharePoint connections are supported.                                                                      |         |
-| Drive or Site ID | The ID of the OneDrive or SharePoint site to list workbooks from.                                                                                              |         |
+| Drive or Site ID | The ID of the OneDrive drive or SharePoint site that contains the workbook.                                                                                    |         |
 | Workbook ID      | The ID of the workbook that contains the worksheet to create the row in.                                                                                       |         |
 | Worksheet ID     | The ID or name of the worksheet to create the row in.                                                                                                          |         |
 | Table ID         | The ID or name of the table to create the row in.                                                                                                              |         |
@@ -198,7 +205,7 @@ Creates a table object inside a worksheet.
 | Input            | Comments                                                                                                                                           | Default |
 | ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
 | Connection       | The Microsoft Excel connection to use. OneDrive and SharePoint connections are supported.                                                          |         |
-| Drive or Site ID | The ID of the OneDrive or SharePoint site to list workbooks from.                                                                                  |         |
+| Drive or Site ID | The ID of the OneDrive drive or SharePoint site that contains the workbook.                                                                        |         |
 | Workbook ID      | The ID of the workbook that contains the worksheet to create the table in.                                                                         |         |
 | Worksheet ID     | The ID of the worksheet to create the table in.                                                                                                    |         |
 | Address          | Address or name of the range object representing the data source. If the address doesn't contain a sheet name, the currently active sheet is used. |         |
@@ -211,8 +218,8 @@ Creates a worksheet object inside a workbook.
 | Input            | Comments                                                                                  | Default |
 | ---------------- | ----------------------------------------------------------------------------------------- | ------- |
 | Connection       | The Microsoft Excel connection to use. OneDrive and SharePoint connections are supported. |         |
-| Drive or Site ID | The ID of the OneDrive or SharePoint site to list workbooks from.                         |         |
-| Workbook ID      | The ID of the workbook that contains the worksheet to update.                             |         |
+| Drive or Site ID | The ID of the OneDrive drive or SharePoint site that contains the workbook.               |         |
+| Workbook ID      | The ID of the workbook to create the worksheet in.                                        |         |
 | Worksheet Name   | The name shown on the worksheet tab in the workbook. Must be unique within the workbook.  |         |
 
 ### Delete Cell Range {#deletecellrange}
@@ -222,10 +229,10 @@ Deletes the cells associated with the range.
 | Input            | Comments                                                                                  | Default |
 | ---------------- | ----------------------------------------------------------------------------------------- | ------- |
 | Connection       | The Microsoft Excel connection to use. OneDrive and SharePoint connections are supported. |         |
-| Drive or Site ID | The ID of the OneDrive or SharePoint site to list workbooks from.                         |         |
-| Workbook ID      | The ID of the workbook that contains the worksheet to delete cells from.                  |         |
-| Worksheet ID     | The ID or name of the worksheet to delete cells from.                                     |         |
-| Address          | The address of the range to update.                                                       |         |
+| Drive or Site ID | The ID of the OneDrive drive or SharePoint site that contains the workbook.               |         |
+| Workbook ID      | The ID of the workbook that contains the worksheet that contains the cells to delete.     |         |
+| Worksheet ID     | The ID or name of the worksheet that contains the cells to delete.                        |         |
+| Address          | The address of the range to delete.                                                       |         |
 | Shift            | Specifies which way to shift the cells.                                                   |         |
 
 ### Delete Column {#deletecolumn}
@@ -235,11 +242,11 @@ Deletes a column object from a worksheet table.
 | Input            | Comments                                                                                  | Default |
 | ---------------- | ----------------------------------------------------------------------------------------- | ------- |
 | Connection       | The Microsoft Excel connection to use. OneDrive and SharePoint connections are supported. |         |
-| Drive or Site ID | The ID of the OneDrive or SharePoint site to list workbooks from.                         |         |
-| Workbook ID      | The ID of the workbook that contains the worksheet to delete the column from.             |         |
-| Worksheet ID     | The ID or name of the worksheet to delete the column from.                                |         |
-| Table ID         | The ID or name of the table to delete the column from.                                    |         |
-| Column ID        | The id or name of the column to delete.                                                   |         |
+| Drive or Site ID | The ID of the OneDrive drive or SharePoint site that contains the workbook.               |         |
+| Workbook ID      | The ID of the workbook that contains the worksheet that contains the column to delete.    |         |
+| Worksheet ID     | The ID or name of the worksheet that contains the column to delete.                       |         |
+| Table ID         | The ID or name of the table that contains the column to delete.                           |         |
+| Column ID        | The ID or name of the column to delete.                                                   |         |
 
 ### Delete Table {#deletetable}
 
@@ -248,9 +255,9 @@ Deletes a table object from a worksheet.
 | Input            | Comments                                                                                  | Default |
 | ---------------- | ----------------------------------------------------------------------------------------- | ------- |
 | Connection       | The Microsoft Excel connection to use. OneDrive and SharePoint connections are supported. |         |
-| Drive or Site ID | The ID of the OneDrive or SharePoint site to list workbooks from.                         |         |
-| Workbook ID      | The ID of the workbook that contains the worksheet to delete the table from.              |         |
-| Worksheet ID     | The ID or name of the worksheet to delete the table from.                                 |         |
+| Drive or Site ID | The ID of the OneDrive drive or SharePoint site that contains the workbook.               |         |
+| Workbook ID      | The ID of the workbook that contains the worksheet that contains the table to delete.     |         |
+| Worksheet ID     | The ID or name of the worksheet that contains the table to delete.                        |         |
 | Table ID         | The ID or name of the table to delete.                                                    |         |
 
 ### Delete Worksheet {#deleteworksheet}
@@ -260,7 +267,7 @@ Deletes a worksheet from a workbook.
 | Input            | Comments                                                                                  | Default |
 | ---------------- | ----------------------------------------------------------------------------------------- | ------- |
 | Connection       | The Microsoft Excel connection to use. OneDrive and SharePoint connections are supported. |         |
-| Drive or Site ID | The ID of the OneDrive or SharePoint site to list workbooks from.                         |         |
+| Drive or Site ID | The ID of the OneDrive drive or SharePoint site that contains the workbook.               |         |
 | Workbook ID      | The ID of the workbook that contains the worksheet to delete.                             |         |
 | Worksheet ID     | The ID of the worksheet to delete.                                                        |         |
 
@@ -271,22 +278,22 @@ Retrieves a cell from a worksheet.
 | Input            | Comments                                                                                  | Default |
 | ---------------- | ----------------------------------------------------------------------------------------- | ------- |
 | Connection       | The Microsoft Excel connection to use. OneDrive and SharePoint connections are supported. |         |
-| Drive or Site ID | The ID of the OneDrive or SharePoint site to list workbooks from.                         |         |
-| Workbook ID      | The ID of the workbook that contains the worksheet to list cells from.                    |         |
-| Worksheet ID     | The ID or name of the worksheet to list cells from.                                       |         |
+| Drive or Site ID | The ID of the OneDrive drive or SharePoint site that contains the workbook.               |         |
+| Workbook ID      | The ID of the workbook that contains the cell.                                            |         |
+| Worksheet ID     | The ID or name of the worksheet that contains the cell.                                   |         |
 | Row Index        | The zero-based index of the row to access within the worksheet.                           |         |
 | Column Index     | The zero-based index of the column to access within the worksheet.                        |         |
 
 ### Get Cell Range {#getcellrange}
 
-Retrieve the properties and relationships of a range object.
+Retrieves the properties and relationships of a range object.
 
 | Input            | Comments                                                                                  | Default |
 | ---------------- | ----------------------------------------------------------------------------------------- | ------- |
 | Connection       | The Microsoft Excel connection to use. OneDrive and SharePoint connections are supported. |         |
-| Drive or Site ID | The ID of the OneDrive or SharePoint site to list workbooks from.                         |         |
-| Workbook ID      | The ID of the workbook that contains the worksheet to list cells from.                    |         |
-| Worksheet ID     | The ID or name of the worksheet to list cells from.                                       |         |
+| Drive or Site ID | The ID of the OneDrive drive or SharePoint site that contains the workbook.               |         |
+| Workbook ID      | The ID of the workbook that contains the cell range.                                      |         |
+| Worksheet ID     | The ID or name of the worksheet that contains the cell range.                             |         |
 
 ### Get Column {#getcolumn}
 
@@ -295,10 +302,10 @@ Retrieves a column object from a worksheet table.
 | Input            | Comments                                                                                  | Default |
 | ---------------- | ----------------------------------------------------------------------------------------- | ------- |
 | Connection       | The Microsoft Excel connection to use. OneDrive and SharePoint connections are supported. |         |
-| Drive or Site ID | The ID of the OneDrive or SharePoint site to list workbooks from.                         |         |
-| Workbook ID      | The ID of the workbook that contains the worksheet to list column from.                   |         |
-| Worksheet ID     | The ID or name of the worksheet to list column from.                                      |         |
-| Table ID         | The ID or name of the table to list column from.                                          |         |
+| Drive or Site ID | The ID of the OneDrive drive or SharePoint site that contains the workbook.               |         |
+| Workbook ID      | The ID of the workbook that contains the column.                                          |         |
+| Worksheet ID     | The ID or name of the worksheet that contains the column.                                 |         |
+| Table ID         | The ID or name of the table that contains the column.                                     |         |
 | Column ID        | The ID or name of the column to retrieve.                                                 |         |
 
 ### Get Table {#gettable}
@@ -308,9 +315,9 @@ Retrieves a table object from a worksheet.
 | Input            | Comments                                                                                  | Default |
 | ---------------- | ----------------------------------------------------------------------------------------- | ------- |
 | Connection       | The Microsoft Excel connection to use. OneDrive and SharePoint connections are supported. |         |
-| Drive or Site ID | The ID of the OneDrive or SharePoint site to list workbooks from.                         |         |
-| Workbook ID      | The ID of the workbook that contains the worksheet to get the table from.                 |         |
-| Worksheet ID     | The ID or name of the worksheet to get the table from.                                    |         |
+| Drive or Site ID | The ID of the OneDrive drive or SharePoint site that contains the workbook.               |         |
+| Workbook ID      | The ID of the workbook that contains the table to retrieve.                               |         |
+| Worksheet ID     | The ID or name of the worksheet that contains the table to retrieve.                      |         |
 | Table ID         | The unique identifier or name of the table within the worksheet.                          |         |
 
 ### Get Worksheet {#getworksheet}
@@ -320,21 +327,21 @@ Retrieves a worksheet object from a workbook.
 | Input            | Comments                                                                                  | Default |
 | ---------------- | ----------------------------------------------------------------------------------------- | ------- |
 | Connection       | The Microsoft Excel connection to use. OneDrive and SharePoint connections are supported. |         |
-| Drive or Site ID | The ID of the OneDrive or SharePoint site to list workbooks from.                         |         |
+| Drive or Site ID | The ID of the OneDrive drive or SharePoint site that contains the workbook.               |         |
 | Workbook ID      | The ID of the workbook to retrieve.                                                       |         |
 | Worksheet ID     | The ID or name of the worksheet to retrieve.                                              |         |
 
 ### List Columns {#listcolumns}
 
-Retrieve a list of columns from a worksheet table.
+Retrieves a list of columns from a worksheet table.
 
 | Input            | Comments                                                                                                                           | Default |
 | ---------------- | ---------------------------------------------------------------------------------------------------------------------------------- | ------- |
 | Connection       | The Microsoft Excel connection to use. OneDrive and SharePoint connections are supported.                                          |         |
-| Drive or Site ID | The ID of the OneDrive or SharePoint site to list workbooks from.                                                                  |         |
-| Workbook ID      | The ID of the workbook that contains the worksheet to list columns from.                                                           |         |
-| Worksheet ID     | The ID or name of the worksheet to list columns from.                                                                              |         |
-| Table ID         | The ID or name of the table to list columns from.                                                                                  |         |
+| Drive or Site ID | The ID of the OneDrive drive or SharePoint site that contains the workbook.                                                        |         |
+| Workbook ID      | The ID of the workbook that contains the columns.                                                                                  |         |
+| Worksheet ID     | The ID or name of the worksheet that contains the columns.                                                                         |         |
+| Table ID         | The ID or name of the table that contains the columns.                                                                             |         |
 | Fetch All        | When true, automatically fetches all pages of results using pagination.                                                            | false   |
 | Pagination       | Result paging controls: page size, number of items to skip, and next-page token.                                                   |         |
 | Top              | The maximum number of results to return per page.                                                                                  |         |
@@ -350,15 +357,15 @@ Retrieve a list of columns from a worksheet table.
 
 ### List Rows {#listrows}
 
-Retrieve a list of rows from a worksheet table.
+Retrieves a list of rows from a worksheet table.
 
 | Input            | Comments                                                                                                                           | Default |
 | ---------------- | ---------------------------------------------------------------------------------------------------------------------------------- | ------- |
 | Connection       | The Microsoft Excel connection to use. OneDrive and SharePoint connections are supported.                                          |         |
-| Drive or Site ID | The ID of the OneDrive or SharePoint site to list workbooks from.                                                                  |         |
-| Workbook ID      | The ID of the workbook that contains the worksheet to list rows from.                                                              |         |
-| Worksheet ID     | The ID or name of the worksheet to list rows from.                                                                                 |         |
-| Table ID         | The ID or name of the table to list rows from.                                                                                     |         |
+| Drive or Site ID | The ID of the OneDrive drive or SharePoint site that contains the workbook.                                                        |         |
+| Workbook ID      | The ID of the workbook that contains the rows.                                                                                     |         |
+| Worksheet ID     | The ID or name of the worksheet that contains the rows.                                                                            |         |
+| Table ID         | The ID or name of the table that contains the rows.                                                                                |         |
 | Fetch All        | When true, automatically fetches all pages of results using pagination.                                                            | false   |
 | Pagination       | Result paging controls: page size, number of items to skip, and next-page token.                                                   |         |
 | Top              | The maximum number of results to return per page.                                                                                  |         |
@@ -374,14 +381,14 @@ Retrieve a list of rows from a worksheet table.
 
 ### List Tables {#listtables}
 
-Retrieve a list of tables from a worksheet.
+Retrieves a list of tables from a worksheet.
 
 | Input            | Comments                                                                                                                           | Default |
 | ---------------- | ---------------------------------------------------------------------------------------------------------------------------------- | ------- |
 | Connection       | The Microsoft Excel connection to use. OneDrive and SharePoint connections are supported.                                          |         |
-| Drive or Site ID | The ID of the OneDrive or SharePoint site to list workbooks from.                                                                  |         |
-| Workbook ID      | The ID of the workbook that contains the worksheet to list tables from.                                                            |         |
-| Worksheet ID     | The ID or name of the worksheet to list tables from.                                                                               |         |
+| Drive or Site ID | The ID of the OneDrive drive or SharePoint site that contains the workbook.                                                        |         |
+| Workbook ID      | The ID of the workbook that contains the tables.                                                                                   |         |
+| Worksheet ID     | The ID or name of the worksheet that contains the tables.                                                                          |         |
 | Fetch All        | When true, automatically fetches all pages of results using pagination.                                                            | false   |
 | Pagination       | Result paging controls: page size, number of items to skip, and next-page token.                                                   |         |
 | Top              | The maximum number of results to return per page.                                                                                  |         |
@@ -399,27 +406,27 @@ Retrieve a list of tables from a worksheet.
 
 Returns a collection of workbooks from either a OneDrive or SharePoint site.
 
-| Input            | Comments                                                                                  | Default |
-| ---------------- | ----------------------------------------------------------------------------------------- | ------- |
-| Connection       | The Microsoft Excel connection to use. OneDrive and SharePoint connections are supported. |         |
-| Path             | The path to the file or folder within the drive. Use this or Drive or Site ID.            |         |
-| Drive or Site ID | The ID of the OneDrive or SharePoint site to list workbooks from. Use this or Path.       |         |
-| List or Item ID  | The SharePoint list ID or OneDrive item ID used to scope the workbook search.             |         |
-| Fetch All        | When true, automatically fetches all pages of results using pagination.                   | false   |
-| Expand           | A comma-separated list of related resources to expand and include in the response.        |         |
-| Select           | A comma-separated list of properties to include in the response. Reduces payload size.    |         |
-| Skip Token       | Retrieves the next page of results from result sets that span multiple pages.             |         |
-| Top              | The maximum number of results to return per page.                                         |         |
-| Order By         | An OData orderBy expression to sort results. For example: displayName desc.               |         |
+| Input            | Comments                                                                                      | Default |
+| ---------------- | --------------------------------------------------------------------------------------------- | ------- |
+| Connection       | The Microsoft Excel connection to use. OneDrive and SharePoint connections are supported.     |         |
+| Path             | The path to the file or folder within the drive. Use this or Drive or Site ID.                |         |
+| Drive or Site ID | The ID of the OneDrive drive or SharePoint site that contains the workbook. Use this or Path. |         |
+| List or Item ID  | The SharePoint list ID or OneDrive item ID used to scope the workbook search.                 |         |
+| Fetch All        | When true, automatically fetches all pages of results using pagination.                       | false   |
+| Expand           | A comma-separated list of related resources to expand and include in the response.            |         |
+| Select           | A comma-separated list of properties to include in the response. Reduces payload size.        |         |
+| Skip Token       | Retrieves the next page of results from result sets that span multiple pages.                 |         |
+| Top              | The maximum number of results to return per page.                                             |         |
+| Order By         | An OData orderBy expression to sort results. For example: displayName desc.                   |         |
 
 ### List Worksheets {#listworksheets}
 
-Retrieve a list of worksheet objects.
+Retrieves a list of worksheet objects.
 
 | Input            | Comments                                                                                                                           | Default |
 | ---------------- | ---------------------------------------------------------------------------------------------------------------------------------- | ------- |
 | Connection       | The Microsoft Excel connection to use. OneDrive and SharePoint connections are supported.                                          |         |
-| Drive or Site ID | The ID of the OneDrive or SharePoint site to list workbooks from.                                                                  |         |
+| Drive or Site ID | The ID of the OneDrive drive or SharePoint site that contains the workbook.                                                        |         |
 | Workbook ID      | The ID of the workbook to retrieve.                                                                                                |         |
 | Fetch All        | When true, automatically fetches all pages of results using pagination.                                                            | false   |
 | Pagination       | Result paging controls: page size, number of items to skip, and next-page token.                                                   |         |
@@ -436,12 +443,12 @@ Retrieve a list of worksheet objects.
 
 ### Raw Request {#rawrequest}
 
-Send raw HTTP request to Microsoft Excel API.
+Sends a raw HTTP request to the Microsoft Excel API.
 
 | Input                   | Comments                                                                                                                                                                                                             | Default         |
 | ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------- |
 | Connection              | The Microsoft Excel connection to use. OneDrive and SharePoint connections are supported.                                                                                                                            |                 |
-| URL                     | Input the path only (/me/drive), The base URL is already included (https://graph.microsoft.com/v1.0). For example, to connect to https://graph.microsoft.com/v1.0/me/drive, only /me/drive is entered in this field. |                 |
+| URL                     | Input the path only (/me/drive). The base URL is already included (https://graph.microsoft.com/v1.0). For example, to connect to https://graph.microsoft.com/v1.0/me/drive, only /me/drive is entered in this field. |                 |
 | Method                  | The HTTP method to use.                                                                                                                                                                                              |                 |
 | Data                    | The HTTP body payload to send to the URL.                                                                                                                                                                            |                 |
 | Form Data               | The Form Data to be sent as a multipart form upload.                                                                                                                                                                 | <code>[]</code> |
@@ -474,14 +481,14 @@ Parses an xlsx file from a URL endpoint and outputs an array of worksheets.
 
 ### Update Cell Range {#updatecellrange}
 
-Update the properties of a range object.
+Updates the properties of a range object.
 
 | Input            | Comments                                                                                                                                                                                     | Default |
 | ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
 | Connection       | The Microsoft Excel connection to use. OneDrive and SharePoint connections are supported.                                                                                                    |         |
-| Drive or Site ID | The ID of the OneDrive or SharePoint site to list workbooks from.                                                                                                                            |         |
-| Workbook ID      | The ID of the workbook that contains the worksheet to update cells from.                                                                                                                     |         |
-| Worksheet ID     | The ID or name of the worksheet to update cells from.                                                                                                                                        |         |
+| Drive or Site ID | The ID of the OneDrive drive or SharePoint site that contains the workbook.                                                                                                                  |         |
+| Workbook ID      | The ID of the workbook that contains the worksheet that contains the cells to update.                                                                                                        |         |
+| Worksheet ID     | The ID or name of the worksheet that contains the cells to update.                                                                                                                           |         |
 | Address          | The address of the range to update.                                                                                                                                                          |         |
 | Column Hidden    | When true, all columns in the current range are hidden.                                                                                                                                      | false   |
 | Row Hidden       | When true, all rows in the current range are hidden.                                                                                                                                         | false   |
@@ -489,7 +496,7 @@ Update the properties of a range object.
 | Formulas Local   | Represents the formula in A1-style notation, in the user's language and number-formatting locale. For example, the English '=SUM(A1, 1.5)' formula would become '=SUMME(A1; 1,5)' in German. |         |
 | Formulas R1C1    | Represents the formula in R1C1-style notation.                                                                                                                                               |         |
 | Number Format    | Represents Excel's number format code for the given cell.                                                                                                                                    |         |
-| Values           | Represents the raw values of the specified range. The data returned could be of type string, number, or a Boolean. Cell that contains an error returns the error string.                     |         |
+| Values           | Represents the raw values of the specified range. The data returned could be of type string, number, or a Boolean. A cell that contains an error returns the error string.                   |         |
 
 ### Update Column {#updatecolumn}
 
@@ -498,11 +505,11 @@ Updates a column object from a worksheet table.
 | Input            | Comments                                                                                  | Default |
 | ---------------- | ----------------------------------------------------------------------------------------- | ------- |
 | Connection       | The Microsoft Excel connection to use. OneDrive and SharePoint connections are supported. |         |
-| Drive or Site ID | The ID of the OneDrive or SharePoint site to list workbooks from.                         |         |
-| Workbook ID      | The ID of the workbook that contains the worksheet to update the column from.             |         |
-| Worksheet ID     | The ID or name of the worksheet to update the column from.                                |         |
-| Table ID         | The ID or name of the table to update the column from.                                    |         |
-| Column ID        | The id or name of the column to update.                                                   |         |
+| Drive or Site ID | The ID of the OneDrive drive or SharePoint site that contains the workbook.               |         |
+| Workbook ID      | The ID of the workbook that contains the worksheet that contains the column to update.    |         |
+| Worksheet ID     | The ID or name of the worksheet that contains the column to update.                       |         |
+| Table ID         | The ID or name of the table that contains the column to update.                           |         |
+| Column ID        | The ID or name of the column to update.                                                   |         |
 | Values           | Represents the raw values of the specified range.                                         |         |
 
 ### Update Table {#updatetable}
@@ -512,9 +519,9 @@ Updates a table object from a worksheet.
 | Input            | Comments                                                                                      | Default |
 | ---------------- | --------------------------------------------------------------------------------------------- | ------- |
 | Connection       | The Microsoft Excel connection to use. OneDrive and SharePoint connections are supported.     |         |
-| Drive or Site ID | The ID of the OneDrive or SharePoint site to list workbooks from.                             |         |
-| Workbook ID      | The ID of the workbook that contains the worksheet to update the table from.                  |         |
-| Worksheet ID     | The ID or name of the worksheet to update the table from.                                     |         |
+| Drive or Site ID | The ID of the OneDrive drive or SharePoint site that contains the workbook.                   |         |
+| Workbook ID      | The ID of the workbook that contains the worksheet that contains the table to update.         |         |
+| Worksheet ID     | The ID or name of the worksheet that contains the table to update.                            |         |
 | Table ID         | The ID or name of the table to update.                                                        |         |
 | Name             | The display name of the table within the worksheet.                                           |         |
 | Show Headers     | When true, the header row of the table is visible.                                            | false   |
@@ -528,7 +535,7 @@ Updates a worksheet object from a workbook.
 | Input                | Comments                                                                                                                                                                      | Default |
 | -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
 | Connection           | The Microsoft Excel connection to use. OneDrive and SharePoint connections are supported.                                                                                     |         |
-| Drive or Site ID     | The ID of the OneDrive or SharePoint site to list workbooks from.                                                                                                             |         |
+| Drive or Site ID     | The ID of the OneDrive drive or SharePoint site that contains the workbook.                                                                                                   |         |
 | Workbook ID          | The ID of the workbook that contains the worksheet to update.                                                                                                                 |         |
 | Worksheet ID         | The ID of the worksheet to update.                                                                                                                                            |         |
 | Worksheet Name       | The new display name of the worksheet.                                                                                                                                        |         |

@@ -19,6 +19,10 @@ Additional information can be found in the [Google Sheets API Guides](https://de
 
 Authenticate requests to Google Sheets using values obtained from the Google Cloud Platform.
 
+:::note[Build-Only Connection Available]
+If **Components** > **Google Sheets** > **Connections** lists a **Build Only** connection, it can be used for development, testing and proofs of concept without creating an OAuth app. It cannot be used in production or by customers, so complete the steps below before deploying.
+:::
+
 The Google Sheets component authenticates requests through the Google Cloud Platform (GCP) OAuth 2.0 service.
 A GCP OAuth 2.0 app is required for the integration to authenticate and perform Google Sheets tasks on behalf of users.
 
@@ -137,7 +141,7 @@ Append new rows to a Worksheet
 
 ### Clear Worksheet {#clearsheet}
 
-Clear all data in the a Worksheet
+Clear all data in a worksheet
 
 | Input           | Comments                                                                                                                                         | Default |
 | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ | ------- |
@@ -192,7 +196,7 @@ Send raw HTTP request to Google Sheets
 | Input                   | Comments                                                                                                                                                                                                                                                                            | Default         |
 | ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------- |
 | Connection              | The Google Sheets connection to use.                                                                                                                                                                                                                                                |                 |
-| URL                     | Input the path only (/v4/spreadsheets/{spreadsheetId}), The base URL is already included (https://sheets.googleapis.com). For example, to connect to https://sheets.googleapis.com/v4/spreadsheets/{spreadsheetId}, only /v4/spreadsheets/{spreadsheetId} is entered in this field. |                 |
+| URL                     | Input the path only (/v4/spreadsheets/{spreadsheetId}). The base URL is already included (https://sheets.googleapis.com). For example, to connect to https://sheets.googleapis.com/v4/spreadsheets/{spreadsheetId}, only /v4/spreadsheets/{spreadsheetId} is entered in this field. |                 |
 | Method                  | The HTTP method to use.                                                                                                                                                                                                                                                             |                 |
 | Data                    | The HTTP body payload to send to the URL.                                                                                                                                                                                                                                           |                 |
 | Form Data               | The Form Data to be sent as a multipart form upload.                                                                                                                                                                                                                                | <code>[]</code> |
@@ -230,7 +234,7 @@ Set the column headings in a Worksheet
 
 ### Update Rows {#updaterows}
 
-Update call values of rows in a Worksheet
+Update cell values of rows in a Worksheet
 
 | Input            | Comments                                                                                                                                                                    | Default |
 | ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |

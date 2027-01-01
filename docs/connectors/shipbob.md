@@ -5,9 +5,9 @@ description: Manage ShipBob orders, shipments, products, inventory, warehouse re
 ---
 
 ![ShipBob](./assets/shipbob.png#connector-icon)
-[Shipbob](https://www.shipbob.com/) offers an end to end fulfillment services for Ecommerce vendors.
+[ShipBob](https://www.shipbob.com/) offers end-to-end fulfillment services for e-commerce vendors.
 
-Use the Shipbob component to manage orders, shipments, labels, and more.
+Use the ShipBob component to manage orders, shipments, labels, and more.
 
 ## Connections
 
@@ -77,7 +77,7 @@ Cancel an existing Order by Order ID
 | ------------------ | ------------------------------------- | ------- |
 | Connection         | The ShipBob connection to use.        |         |
 | Version            | The version of the ShipBob API to use | 1.0     |
-| Order ID           | The order ID to retrieve              |         |
+| Order ID           | The order ID to cancel                |         |
 | ShipBob Channel ID | Channel ID for operation              |         |
 
 ### Cancel Shipments {#cancelshipment}
@@ -224,13 +224,13 @@ Retrieve a list of several Products
 | Version            | The version of the ShipBob API to use                                                                             | 1.0     |
 | ShipBob Channel ID | Channel ID for operation                                                                                          |         |
 | Fetch All          | When enabled, automatically fetches all pages of results. Page and Limit inputs are ignored when this is enabled. | false   |
-| Order IDs          | Comma separated list of product ids to filter by                                                                  |         |
+| Product IDs        | Comma separated list of product ids to filter by                                                                  |         |
 | Reference IDs      | Comma-separated list of reference IDs to filter by                                                                |         |
 | Search             | Search term to filter by Inventory ID or Name                                                                     |         |
 | Active Status      | Filter by active status                                                                                           |         |
 | Bundle Status      | Filter by bundle status                                                                                           |         |
-| Page               | Page number of orders to retrieve                                                                                 |         |
-| Limit              | Number of orders per page to retrieve                                                                             |         |
+| Page               | Page number of products to retrieve                                                                               |         |
+| Limit              | Number of products per page to retrieve                                                                           |         |
 
 ### Get Order {#getorder}
 
@@ -319,8 +319,8 @@ Retrieve a list of Inventory Items
 | Sort               | Sort field(s) in ascending order (default). Prefix field with '-' for descending order. Example: -onHand,name sorts by onHand descending, then name ascending |         |
 | Search             | Search term to filter by Inventory ID or Name                                                                                                                 |         |
 | Location Type      | Location type to filter by. Options: hub, spoke, lts. Defaults to all locations if not specified                                                              |         |
-| Page               | Page number of orders to retrieve                                                                                                                             |         |
-| Limit              | Number of orders per page to retrieve                                                                                                                         |         |
+| Page               | Page number of inventory items to retrieve                                                                                                                    |         |
+| Limit              | Number of inventory items per page to retrieve                                                                                                                |         |
 
 ### List Locations {#listlocations}
 
@@ -356,7 +356,7 @@ Retrieve all Orders
 | Last Tracking Update Start Date | Start date to filter orders with tracking updates on or after this date (YYYY-MM-DD). Only returns orders with tracking information |         |
 | Last Tracking Update End Date   | End date to filter orders with tracking updates on or before this date (YYYY-MM-DD). Only returns orders with tracking information  |         |
 | Delivery Start Date             | Start date to filter orders with delivery date on or after this date (YYYY-MM-DD). Only returns orders with tracking information    |         |
-| Delivery En Date                | End date to filter orders with delivery date on or before this date (YYYY-MM-DD). Only returns orders with tracking information     |         |
+| Delivery End Date               | End date to filter orders with delivery date on or before this date (YYYY-MM-DD). Only returns orders with tracking information     |         |
 | Fulfillment Start Date          | Start date to filter orders with fulfillment date on or after this date (YYYY-MM-DD). Only returns orders with tracking information |         |
 | Fulfillment End Date            | End date to filter orders with fulfillment date on or before this date (YYYY-MM-DD). Only returns orders with tracking information  |         |
 | Page                            | Page number of orders to retrieve                                                                                                   |         |

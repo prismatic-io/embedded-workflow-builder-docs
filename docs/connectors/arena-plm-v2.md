@@ -499,7 +499,7 @@ Add a new substitute component to a specific BOM line in Arena PLM system.
 | --------------- | ------------------------------------------------------------------- | ------- |
 | Connection      | The Arena connection to use.                                        |         |
 | Item GUID       | The GUID of the item.                                               |         |
-| BOM Line GUID   | GUID of the BOM line to retrieve, update, or delete.                |         |
+| BOM Line GUID   | GUID of the BOM line to add the substitute to.                      |         |
 | BOM Item GUID   | GUID of the item to add to the BOM.                                 |         |
 | Quantity        | Quantity of the item in the BOM.                                    | 1       |
 | Notes           | Additional notes for the BOM line.                                  |         |
@@ -936,7 +936,7 @@ Add an address to a supplier in Arena PLM system.
 | Input              | Comments                                                               | Default |
 | ------------------ | ---------------------------------------------------------------------- | ------- |
 | Connection         | The Arena connection to use.                                           |         |
-| Supplier GUID      | GUID of the supplier that provides this item.                          |         |
+| Supplier GUID      | GUID of the supplier to add the address to.                            |         |
 | Address Label      | Label for the address (e.g., 'Main Office', 'Billing', 'Shipping').    |         |
 | Address            | Street address lines, city, state, province, postal code, and country. |         |
 | Address Line 1     | First line of the street address.                                      |         |
@@ -1073,7 +1073,7 @@ Removes an item with a given GUID from a change with a given GUID. Items can onl
 | ---------------------------- | ---------------------------------------------- | ------- |
 | Connection                   | The Arena connection to use.                   |         |
 | Change GUID                  | GUID of the change to update.                  |         |
-| Change Item Association GUID | GUID of the change-item association to update. |         |
+| Change Item Association GUID | GUID of the change-item association to delete. |         |
 
 ### Delete Change Markup File {#deletechangemarkupfile}
 

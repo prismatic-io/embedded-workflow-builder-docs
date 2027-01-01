@@ -19,7 +19,7 @@ The component was built using the [Toast API Reference](https://doc.toasttab.com
 
 Connection for Toast Client Credentials
 
-To authenticate via OAuth 2.0 You must provide a client identifier (clientId) and client secret (clientSecret) to the connection configuration of the integration. These may be obtained by requesting them from your Toast support team. Follow [these](https://doc.toasttab.com/doc/devguide/authentication.html#apiAuthTokenStorage) guidelines when storing your API credentials.
+To authenticate via OAuth 2.0, you must provide a client identifier (clientId) and client secret (clientSecret) to the connection configuration of the integration. These may be obtained by requesting them from your Toast support team. Follow [these](https://doc.toasttab.com/doc/devguide/authentication.html#apiAuthTokenStorage) guidelines when storing your API credentials.
 
 | Input         | Comments                 | Default |
 | ------------- | ------------------------ | ------- |
@@ -126,7 +126,7 @@ Returns a Job object containing information about one employee job at a restaura
 
 ### Get Shift {#getshift}
 
-Performs Get Shift
+Returns a schedule shift record for a restaurant employee.
 
 | Input                  | Comments                                                                                                                                          | Default |
 | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
@@ -167,7 +167,7 @@ Returns information about cash added to or removed from a cash drawer or other c
 
 ### List Connected Restaurants {#listconnectedrestaurants}
 
-Returns a PaginatedResponse object that contains a paginateResultsd array of the restaurants that have connected to your integrated partner service.
+Returns a PaginatedResponse object that contains a results array of the restaurants that have connected to your integrated partner service.
 
 | Input         | Comments                                                                                                                                                                                                                                    | Default |
 | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
@@ -247,7 +247,7 @@ Send raw HTTP request to Toast.
 | Input                   | Comments                                                                                                                                                                                                                                          | Default         |
 | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------- |
 | Connection              |                                                                                                                                                                                                                                                   |                 |
-| URL                     | Input the path only (/partners/v1/restaurants), The base URL is already included (https://toast-api-server). For example, to connect to https://toast-api-server/partners/v1/restaurants, only /partners/v1/restaurants is entered in this field. |                 |
+| URL                     | Input the path only (/partners/v1/restaurants). The base URL is already included (https://toast-api-server). For example, to connect to https://toast-api-server/partners/v1/restaurants, only /partners/v1/restaurants is entered in this field. |                 |
 | Method                  | The HTTP method to use.                                                                                                                                                                                                                           |                 |
 | Data                    | The HTTP body payload to send to the URL.                                                                                                                                                                                                         |                 |
 | Form Data               | The Form Data to be sent as a multipart form upload.                                                                                                                                                                                              | <code>[]</code> |
@@ -265,7 +265,7 @@ Send raw HTTP request to Toast.
 
 ### Update Employee {#updateemployee}
 
-Performs Update Employee
+Updates an existing restaurant employee record.
 
 | Input                  | Comments                                                                                                                                                                                                                     | Default |
 | ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |

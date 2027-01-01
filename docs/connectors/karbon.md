@@ -11,7 +11,7 @@ Use the Karbon component to manage your accounting firms.
 
 ## API Documentation
 
-This components was built using the [Karbon API Reference](https://karbonhq.github.io/karbon-api-reference/#overview).
+This component was built using the [Karbon API Reference](https://karbonhq.github.io/karbon-api-reference/#overview).
 
 ## Connections
 
@@ -21,10 +21,9 @@ API Key connection for Karbon
 
 ## Karbon API Keys
 
-To obtain your **Application ID** and **Access Key** Follow these steps:
+To obtain your **Application ID** and **Access Key**, follow these steps:
 
 1. **Register for a Developer Account:**
-
    - Register for a free developer account to create an application in Karbon and receive the **Application ID**.
    - Example: `00000000-0000-0000-0000-000000000000`
 
@@ -115,18 +114,18 @@ Get a single Contact by Contact key
 | Input                 | Comments                                                         | Default |
 | --------------------- | ---------------------------------------------------------------- | ------- |
 | Connection            |                                                                  |         |
-| Contactkey            | The Contact key. to get the Contact for.                         |         |
+| Contact Key           | The Contact key of the contact to get.                           |         |
 | Expand Business Cards | Whether to return the Business Card associated with the Contact. | false   |
 
 ### Get Invoice {#getinvoice}
 
 Get an invoice by key
 
-| Input              | Comments                                         | Default |
-| ------------------ | ------------------------------------------------ | ------- |
-| Connection         |                                                  |         |
-| Invoice Key        | The Invoice key to get the Invoice for.          |         |
-| Include Line Items | Include additional lineitems invoice properties. | false   |
+| Input              | Comments                                          | Default |
+| ------------------ | ------------------------------------------------- | ------- |
+| Connection         |                                                   |         |
+| Invoice Key        | The Invoice key to get the Invoice for.           |         |
+| Include Line Items | Include additional line items invoice properties. | false   |
 
 ### Get User {#getuser}
 
@@ -172,11 +171,11 @@ List all Contacts
 
 List invoices
 
-| Input              | Comments                                         | Default |
-| ------------------ | ------------------------------------------------ | ------- |
-| Connection         |                                                  |         |
-| Include Line Items | Include additional lineitems invoice properties. | false   |
-| Order By           | The property to order the results by.            |         |
+| Input              | Comments                                          | Default |
+| ------------------ | ------------------------------------------------- | ------- |
+| Connection         |                                                   |         |
+| Include Line Items | Include additional line items invoice properties. | false   |
+| Order By           | The property to order the results by.             |         |
 
 ### List Users {#listusers}
 
@@ -210,7 +209,7 @@ Send raw HTTP request to Karbon
 | Input                   | Comments                                                                                                                                                                                                                  | Default         |
 | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------- |
 | Connection              |                                                                                                                                                                                                                           |                 |
-| URL                     | Input the path only (/v3/ClientGroups), The base URL is already included (https://api.karbonhq.com). For example, to connect to https://api.karbonhq.com/v3/ClientGroups, only /v3/ClientGroups is entered in this field. |                 |
+| URL                     | Input the path only (/v3/ClientGroups). The base URL is already included (https://api.karbonhq.com). For example, to connect to https://api.karbonhq.com/v3/ClientGroups, only /v3/ClientGroups is entered in this field. |                 |
 | Method                  | The HTTP method to use.                                                                                                                                                                                                   |                 |
 | Data                    | The HTTP body payload to send to the URL.                                                                                                                                                                                 |                 |
 | Form Data               | The Form Data to be sent as a multipart form upload.                                                                                                                                                                      | <code>[]</code> |
@@ -229,24 +228,24 @@ Send raw HTTP request to Karbon
 
 Partially update a contact by Contact key
 
-| Input                    | Comments                                    | Default |
-| ------------------------ | ------------------------------------------- | ------- |
-| Connection               |                                             |         |
-| Contactkey               | The Contact key. to update the Contact for. |         |
-| Contact's First Name     | The first name of the Contact.              |         |
-| Contact's Last Name      | The last name of the Contact.               |         |
-| Contact's Middle Name    | The middle name of the Contact.             |         |
-| Contact's Preferred Name | The preferred name of the Contact.          |         |
-| Contact's Salutation     | The title to address the Contact.           |         |
-| Contact's Suffix         | The suffix of the Contact.                  |         |
+| Input                    | Comments                                  | Default |
+| ------------------------ | ----------------------------------------- | ------- |
+| Connection               |                                           |         |
+| Contact Key              | The Contact key of the contact to update. |         |
+| Contact's First Name     | The first name of the Contact.            |         |
+| Contact's Last Name      | The last name of the Contact.             |         |
+| Contact's Middle Name    | The middle name of the Contact.           |         |
+| Contact's Preferred Name | The preferred name of the Contact.        |         |
+| Contact's Salutation     | The title to address the Contact.         |         |
+| Contact's Suffix         | The suffix of the Contact.                |         |
 
 ### Update Work Item {#updateworkitem}
 
 Partially update a Work Item by Work Item key
 
-| Input         | Comments                                                                | Default |
-| ------------- | ----------------------------------------------------------------------- | ------- |
-| Connection    |                                                                         |         |
-| Work Item Key | The Work Item key to update a Work Item by.                             |         |
-| Description   | A free form text field to add more information about the Work Item      |         |
-| Deadline Date | The deadline of the workitem as ISO8601 formated datestamp or timestamp |         |
+| Input         | Comments                                                                 | Default |
+| ------------- | ------------------------------------------------------------------------ | ------- |
+| Connection    |                                                                          |         |
+| Work Item Key | The Work Item key to update a Work Item by.                              |         |
+| Description   | A free form text field to add more information about the Work Item       |         |
+| Deadline Date | The deadline of the workitem as ISO8601 formatted datestamp or timestamp |         |

@@ -282,7 +282,7 @@ Reads the stream of custom field events.
 | ---------- | -------------------------------------------------------------------------------------------------------------------------- | ------- |
 | Connection | The Zendesk Sell connection to use.                                                                                        |         |
 | Position   | The client position in the Firehose stream. Possible values: top, tail, or a position string from a previous API response. |         |
-| Limit      | Limits maximum number of events in single response.                                                                        |         |
+| Limit      | Limits the maximum number of events in a single response.                                                                  |         |
 
 ### Get Deal {#getdeal}
 
@@ -369,7 +369,7 @@ Reads the stream of product events.
 | ---------- | -------------------------------------------------------------------------------------------------------------------------- | ------- |
 | Connection | The Zendesk Sell connection to use.                                                                                        |         |
 | Position   | The client position in the Firehose stream. Possible values: top, tail, or a position string from a previous API response. |         |
-| Limit      | Limits maximum number of events in single response.                                                                        |         |
+| Limit      | Limits the maximum number of events in a single response.                                                                  |         |
 
 ### Get Stages Stream {#getstagesstream}
 
@@ -390,7 +390,7 @@ Provides a stream of changes to Zendesk Sell data.
 | Connection | The Zendesk Sell connection to use.                                                                                        |         |
 | Resource   | The resource to get the stream for. Possible values: contacts, deals, leads.                                               |         |
 | Position   | The client position in the Firehose stream. Possible values: top, tail, or a position string from a previous API response. |         |
-| Limit      | Limits maximum number of events in single response.                                                                        |         |
+| Limit      | Limits the maximum number of events in a single response.                                                                  |         |
 
 ### Get Task {#gettask}
 

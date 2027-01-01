@@ -62,15 +62,15 @@ Receive and validate webhook requests from Postmark for webhooks you configure.
 
 Create a new server
 
-| Input              | Comments                                                                                                                                                                | Default |
-| ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
-| Connection         | The Postmark connection to use.                                                                                                                                         |         |
-| Server Name        | Filter by a specific server name. <strong>Note:</strong> This is a partial match search - 'MyServer' will match 'MyServer', 'MyServer Production', and 'MyServer Test'. |         |
-| Server Color       | Color label for the server in the Postmark interface.                                                                                                                   |         |
-| SMTP API Activated | When true, SMTP is enabled on this server.                                                                                                                              | false   |
-| Raw Email Enabled  | When true, raw email content will be included with inbound webhook payloads under the RawEmail key.                                                                     | false   |
-| Delivery Type      | The type of environment for your server. Options: Live, Sandbox. Defaults to Live. <strong>Important:</strong> This cannot be changed after the server is created.      | Live    |
-| Inbound Hook URL   | The URL to POST to whenever an inbound email event occurs.                                                                                                              |         |
+| Input              | Comments                                                                                                                                              | Default |
+| ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
+| Connection         | The Postmark connection to use.                                                                                                                       |         |
+| Server Name        | The name of the server.                                                                                                                               |         |
+| Server Color       | Color label for the server in the Postmark interface.                                                                                                 |         |
+| SMTP API Activated | When true, SMTP is enabled on this server.                                                                                                            | false   |
+| Raw Email Enabled  | When true, raw email content will be included with inbound webhook payloads under the RawEmail key.                                                   | false   |
+| Delivery Type      | The type of environment for your server. Options: Live, Sandbox. Defaults to Live. **Important:** This cannot be changed after the server is created. | Live    |
+| Inbound Hook URL   | The URL to POST to whenever an inbound email event occurs.                                                                                            |         |
 
 ### Create Webhook {#createwebhook}
 
@@ -112,26 +112,26 @@ Delete a specific webhook
 
 Edit an existing server
 
-| Input                       | Comments                                                                                                                                                                | Default |
-| --------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
-| Connection                  | The Postmark connection to use.                                                                                                                                         |         |
-| Server ID                   | The unique numeric identifier of the server.                                                                                                                            |         |
-| Server Name                 | Filter by a specific server name. <strong>Note:</strong> This is a partial match search - 'MyServer' will match 'MyServer', 'MyServer Production', and 'MyServer Test'. |         |
-| Server Color                | Color label for the server in the Postmark interface.                                                                                                                   |         |
-| SMTP API Activated          | When true, SMTP is enabled on this server.                                                                                                                              | false   |
-| Raw Email Enabled           | When true, raw email content will be included with inbound webhook payloads under the RawEmail key.                                                                     | false   |
-| Inbound Hook URL            | The URL to POST to whenever an inbound email event occurs.                                                                                                              |         |
-| Enable SMTP API Error Hooks | When true, SMTP API errors will be included with bounce webhooks.                                                                                                       | false   |
+| Input                       | Comments                                                                                            | Default |
+| --------------------------- | --------------------------------------------------------------------------------------------------- | ------- |
+| Connection                  | The Postmark connection to use.                                                                     |         |
+| Server ID                   | The unique numeric identifier of the server.                                                        |         |
+| Server Name                 | The name of the server.                                                                             |         |
+| Server Color                | Color label for the server in the Postmark interface.                                               |         |
+| SMTP API Activated          | When true, SMTP is enabled on this server.                                                          | false   |
+| Raw Email Enabled           | When true, raw email content will be included with inbound webhook payloads under the RawEmail key. | false   |
+| Inbound Hook URL            | The URL to POST to whenever an inbound email event occurs.                                          |         |
+| Enable SMTP API Error Hooks | When true, SMTP API errors will be included with bounce webhooks.                                   | false   |
 
 ### Edit Server Using Server Token Account {#editserver}
 
 Edit an existing server
 
-| Input        | Comments                                                                                                                                                                | Default |
-| ------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
-| Connection   | The Postmark connection to use.                                                                                                                                         |         |
-| Server Name  | Filter by a specific server name. <strong>Note:</strong> This is a partial match search - 'MyServer' will match 'MyServer', 'MyServer Production', and 'MyServer Test'. |         |
-| Server Color | Color label for the server in the Postmark interface.                                                                                                                   |         |
+| Input        | Comments                                              | Default |
+| ------------ | ----------------------------------------------------- | ------- |
+| Connection   | The Postmark connection to use.                       |         |
+| Server Name  | The name of the server.                               |         |
+| Server Color | Color label for the server in the Postmark interface. |         |
 
 ### Edit Webhook {#editwebhook}
 
@@ -174,13 +174,13 @@ Retrieve a specific webhook
 
 Get a list of all servers associated with the account
 
-| Input       | Comments                                                                                                                                                                | Default |
-| ----------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
-| Connection  | The Postmark connection to use.                                                                                                                                         |         |
-| Server Name | Filter by a specific server name. <strong>Note:</strong> This is a partial match search - 'MyServer' will match 'MyServer', 'MyServer Production', and 'MyServer Test'. |         |
-| Fetch All   | When enabled, automatically fetches all pages of results. Count and Offset inputs are ignored when this is enabled.                                                     | false   |
-| Count       | Number of servers to return per request. Maximum 500.                                                                                                                   |         |
-| Offset      | Number of servers to skip for pagination.                                                                                                                               |         |
+| Input       | Comments                                                                                                                                                   | Default |
+| ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
+| Connection  | The Postmark connection to use.                                                                                                                            |         |
+| Server Name | Filter by a specific server name. **Note:** This is a partial match search - 'MyServer' will match 'MyServer', 'MyServer Production', and 'MyServer Test'. |         |
+| Fetch All   | When enabled, automatically fetches all pages of results. Count and Offset inputs are ignored when this is enabled.                                        | false   |
+| Count       | Number of servers to return per request. Maximum 500.                                                                                                      |         |
+| Offset      | Number of servers to skip for pagination.                                                                                                                  |         |
 
 ### List Webhooks {#listwebhooks}
 
@@ -198,7 +198,7 @@ Send raw HTTP request to Postmark
 | Input                   | Comments                                                                                                                                                                                                                        | Default         |
 | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------- |
 | Connection              | The Postmark connection to use.                                                                                                                                                                                                 |                 |
-| URL                     | Input the path only (/servers/9363760), The base URL is already included (https://api.postmarkapp.com). For example, to connect to https://api.postmarkapp.com/servers/9363760, only /servers/9363760 is entered in this field. |                 |
+| URL                     | Input the path only (/servers/9363760). The base URL is already included (https://api.postmarkapp.com). For example, to connect to https://api.postmarkapp.com/servers/9363760, only /servers/9363760 is entered in this field. |                 |
 | Method                  | The HTTP method to use.                                                                                                                                                                                                         |                 |
 | Data                    | The HTTP body payload to send to the URL.                                                                                                                                                                                       |                 |
 | Form Data               | The Form Data to be sent as a multipart form upload.                                                                                                                                                                            | <code>[]</code> |
@@ -247,10 +247,10 @@ Send a batch of emails using Postmark
 
 Send a batch of emails using a Postmark template
 
-| Input      | Comments                                                                                   | Default                                                                                                                                                                                                                                                                                                                                                                                                              |
-| ---------- | ------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Connection | The Postmark connection to use.                                                            |                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| Messages   | The list of templates to send. Please note that we accept up to 500 messages per API call. | <code>{<br /> "Messages": [<br /> {<br /> "From": "sender@example.com",<br /> "To": "receiver@example.com",<br /> "TemplateId": 31941508,<br /> "TemplateModel": {<br /> "fizz": "buzz"<br /> }<br /> },<br /> {<br /> "From": "sender@example.com",<br /> "To": "receiver@example.com",<br /> "TemplateAlias": "code-your-own",<br /> "TemplateModel": {<br /> "fizz": "buzz"<br /> }<br /> }<br /> ]<br />}</code> |
+| Input      | Comments                                                                                  | Default                                                                                                                                                                                                                                                                                                                                                                                                              |
+| ---------- | ----------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Connection | The Postmark connection to use.                                                           |                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| Messages   | The list of messages to send. Please note that we accept up to 500 messages per API call. | <code>{<br /> "Messages": [<br /> {<br /> "From": "sender@example.com",<br /> "To": "receiver@example.com",<br /> "TemplateId": 31941508,<br /> "TemplateModel": {<br /> "fizz": "buzz"<br /> }<br /> },<br /> {<br /> "From": "sender@example.com",<br /> "To": "receiver@example.com",<br /> "TemplateAlias": "code-your-own",<br /> "TemplateModel": {<br /> "fizz": "buzz"<br /> }<br /> }<br /> ]<br />}</code> |
 
 ### Send Email With Template {#sendemailwithtemplate}
 

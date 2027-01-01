@@ -359,17 +359,6 @@ Get all images in an account.
 | Connection | The Klaviyo connection to use.         |                 |
 | Fields     | The fields to include in the response. | <code>[]</code> |
 
-### List List Profiles {#listlistprofiles}
-
-Get all profiles within a list with the given list ID.
-
-| Input                     | Comments                                                           | Default         |
-| ------------------------- | ------------------------------------------------------------------ | --------------- |
-| Connection                | The Klaviyo connection to use.                                     |                 |
-| List ID                   | The unique identifier of the list.                                 |                 |
-| Additional Profile Fields | Request additional fields not included by default in the response. | <code>[]</code> |
-| Fields                    | The fields to include in the response.                             | <code>[]</code> |
-
 ### List Lists {#listlists}
 
 Get all lists in an account.
@@ -388,6 +377,17 @@ Get all profiles in an account.
 | Connection                | The Klaviyo connection to use.                                     |                 |
 | Fields                    | The fields to include in the response.                             | <code>[]</code> |
 | Additional Profile Fields | Request additional fields not included by default in the response. | <code>[]</code> |
+
+### List Profiles in List {#listlistprofiles}
+
+Get all profiles within a list with the given list ID.
+
+| Input                     | Comments                                                           | Default         |
+| ------------------------- | ------------------------------------------------------------------ | --------------- |
+| Connection                | The Klaviyo connection to use.                                     |                 |
+| List ID                   | The unique identifier of the list.                                 |                 |
+| Additional Profile Fields | Request additional fields not included by default in the response. | <code>[]</code> |
+| Fields                    | The fields to include in the response.                             | <code>[]</code> |
 
 ### List Segments {#listsegments}
 
@@ -415,7 +415,7 @@ Send raw HTTP request to Klaviyo.
 | ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------- |
 | Connection              | The Klaviyo connection to use.                                                                                                                                                                             |                 |
 | Exclude Authorization   | When true, omits the Authorization header from the request. Turn this on and include the company_id query param when calling public endpoints (/client).                                                   | false           |
-| URL                     | Input the path only (/api/accounts), The base URL is already included (https://a.klaviyo.com). For example, to connect to https://a.klaviyo.com/api/accounts, only /api/accounts is entered in this field. |                 |
+| URL                     | Input the path only (/api/accounts). The base URL is already included (https://a.klaviyo.com). For example, to connect to https://a.klaviyo.com/api/accounts, only /api/accounts is entered in this field. |                 |
 | Method                  | The HTTP method to use.                                                                                                                                                                                    |                 |
 | Data                    | The HTTP body payload to send to the URL.                                                                                                                                                                  |                 |
 | Form Data               | The Form Data to be sent as a multipart form upload.                                                                                                                                                       | <code>[]</code> |
@@ -537,6 +537,6 @@ Import an image from a url or file.
 | Input      | Comments                                                                                                                                                                                                     | Default |
 | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------- |
 | Connection | The Klaviyo connection to use.                                                                                                                                                                               |         |
-| Image URL  | An existing image url to import the image from. A base-64 encoded data URI (`data:image/...`) is also accepted. Supported image formats: jpeg,png,gif. Maximum image size: 5MB. Use this field or File Data. |         |
+| Image URL  | An existing image URL to import the image from. A base-64 encoded data URI (`data:image/...`) is also accepted. Supported image formats: jpeg,png,gif. Maximum image size: 5MB. Use this field or File Data. |         |
 | Image Name | A name for the image. Defaults to the filename if not provided. If the name matches an existing image, a suffix will be added.                                                                               |         |
 | File Data  | The image to upload, as binary data from a previous step. Use this field or Image URL.                                                                                                                       |         |

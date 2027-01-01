@@ -11,7 +11,7 @@ Use the component to manage your devices, groups, contacts, patches, and more.
 
 ## API Documentation
 
-The TeamViewer component was built using the [TeamViewer WEB API](https://webapi.teamviewer.com/api/v1/docs/index#/)
+The TeamViewer component was built using the [TeamViewer Web API](https://webapi.teamviewer.com/api/v1/docs/index#/)
 
 ## Connections
 
@@ -19,7 +19,7 @@ The TeamViewer component was built using the [TeamViewer WEB API](https://webapi
 
 Connect to TeamViewer to automate your remote support tasks.
 
-To Create an OAuth app in Teamviewer:
+To Create an OAuth app in TeamViewer:
 
 1. Login to your [TeamViewer](https://login.teamviewer.com/) account.
 1. In the top right corner select your user icon and select Edit profile.
@@ -56,7 +56,7 @@ Assigns a device to a user account.
 
 | Input              | Comments                                                                                                      | Default |
 | ------------------ | ------------------------------------------------------------------------------------------------------------- | ------- |
-| Device ID          | The ID of the device to retrieve.                                                                             |         |
+| Device ID          | The ID of the device to assign.                                                                               |         |
 | Assignment Options | Options controlling how the device is assigned, including the current password, easy access, and assign mode. |         |
 | Current Password   | The current password of the device.                                                                           |         |
 | Enable Easy Access | Whether to enable easy access for the device.                                                                 | false   |
@@ -134,8 +134,8 @@ Creates a user.
 
 | Input                    | Comments                                                                                                                                                          | Default |
 | ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
-| User Email               | User email to query from.                                                                                                                                         |         |
-| User Name                | User name to query from.                                                                                                                                          |         |
+| User Email               | The email address of the user to create.                                                                                                                          |         |
+| User Name                | The name of the user to create.                                                                                                                                   |         |
 | User Language            | User language.                                                                                                                                                    |         |
 | User Password            | User password.                                                                                                                                                    |         |
 | User Role ID             | The ID of the user role to assign to the user.                                                                                                                    |         |
@@ -194,7 +194,7 @@ Deletes a user.
 
 | Input            | Comments                                                        | Default |
 | ---------------- | --------------------------------------------------------------- | ------- |
-| User ID          | The ID of the user to retrieve.                                 |         |
+| User ID          | The ID of the user to delete.                                   |         |
 | Permanent Delete | Whether to permanently delete the user or just deactivate them. | false   |
 | Connection       |                                                                 |         |
 
@@ -260,7 +260,7 @@ Returns a managed device by its ID.
 
 ### Get Missing Patches {#getmissingpatches}
 
-This request will return all missing patches on the device, which id is provided in the request.
+This request will return all missing patches on the device whose ID is provided in the request.
 
 | Input      | Comments                                              | Default |
 | ---------- | ----------------------------------------------------- | ------- |
@@ -379,12 +379,12 @@ Retrieves all users with given filter criteria.
 
 ### Raw Request {#rawrequest}
 
-Send raw HTTP request to Teamviewer API
+Send raw HTTP request to TeamViewer API
 
 | Input                   | Comments                                                                                                                                                                                                                                     | Default         |
 | ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------- |
 | Connection              |                                                                                                                                                                                                                                              |                 |
-| URL                     | Input the path only (/contacts), The base URL is already included (https://webapi.teamviewer.com/api/v1/). For example, to connect to https://webapi.teamviewer.com/api/v1/contacts, only /contacts is entered in this field. e.g. /contacts |                 |
+| URL                     | Input the path only (/contacts). The base URL is already included (https://webapi.teamviewer.com/api/v1/). For example, to connect to https://webapi.teamviewer.com/api/v1/contacts, only /contacts is entered in this field. e.g. /contacts |                 |
 | Method                  | The HTTP method to use.                                                                                                                                                                                                                      |                 |
 | Data                    | The HTTP body payload to send to the URL.                                                                                                                                                                                                    |                 |
 | Form Data               | The Form Data to be sent as a multipart form upload.                                                                                                                                                                                         | <code>[]</code> |
@@ -403,11 +403,11 @@ Send raw HTTP request to Teamviewer API
 
 Retrieves the number of scan results for the specified devices.
 
-| Input              | Comments                                              | Default |
-| ------------------ | ----------------------------------------------------- | ------- |
-| Device ID List     | A list of device IDs to retrieve missing patches for. |         |
-| Continuation Token | The continuation token from the previous response.    |         |
-| Connection         |                                                       |         |
+| Input              | Comments                                                 | Default |
+| ------------------ | -------------------------------------------------------- | ------- |
+| Device ID List     | A list of device IDs to retrieve scan result counts for. |         |
+| Continuation Token | The continuation token from the previous response.       |         |
+| Connection         |                                                          |         |
 
 ### Update Account {#updateaccount}
 
@@ -428,7 +428,7 @@ Updates a device by its ID.
 
 | Input             | Comments                                              | Default |
 | ----------------- | ----------------------------------------------------- | ------- |
-| Device ID         | The ID of the device to retrieve.                     |         |
+| Device ID         | The ID of the device to update.                       |         |
 | Remote Control ID | The ID of the remote control to assign to the device. |         |
 | Alias             | The alias of the device.                              |         |
 | Group ID          | The ID of the group to which the device belongs.      |         |
@@ -480,11 +480,11 @@ Updates a user.
 
 | Input                   | Comments                                                                                                                                 | Default |
 | ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- | ------- |
-| User ID                 | The ID of the user to retrieve.                                                                                                          |         |
-| User Email              | User email to query from.                                                                                                                |         |
-| User Name               | User name to query from.                                                                                                                 |         |
+| User ID                 | The ID of the user to update.                                                                                                            |         |
+| User Email              | The new email address of the user.                                                                                                       |         |
+| User Name               | The new name of the user.                                                                                                                |         |
 | Assign User Role IDs    | Comma separated list of user role IDs to assign to the user.                                                                             |         |
-| Unassign User Role IDs  | Comma separated list of user role IDs to unassign to the user.                                                                           |         |
+| Unassign User Role IDs  | Comma separated list of user role IDs to unassign from the user.                                                                         |         |
 | User Password           | User password.                                                                                                                           |         |
 | Custom Quick Support ID | Custom Quick Support ID of the user                                                                                                      |         |
 | Custom Quick Join ID    | Custom Quick Join ID of the user                                                                                                         |         |

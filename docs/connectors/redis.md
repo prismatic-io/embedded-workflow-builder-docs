@@ -45,7 +45,7 @@ For encrypted connections, enable TLS and provide the necessary certificates:
 | Input              | Comments                                                                                                 | Default     |
 | ------------------ | -------------------------------------------------------------------------------------------------------- | ----------- |
 | Host               | Provide the string value for the host of the server.                                                     | 192.168.0.1 |
-| Port               | The port of the redis server.                                                                            |             |
+| Port               | The port of the Redis server.                                                                            |             |
 | Password           |                                                                                                          |             |
 | Username           |                                                                                                          |             |
 | Database           | Select a logical database to connect to.                                                                 |             |
@@ -58,7 +58,7 @@ For encrypted connections, enable TLS and provide the necessary certificates:
 
 ### Delete Key {#deletekey}
 
-Delete the value of a key
+Delete a key
 
 | Input      | Comments                                    | Default |
 | ---------- | ------------------------------------------- | ------- |
@@ -84,7 +84,7 @@ Get the value of a key
 
 ### Get Time {#gettime}
 
-Get the local time of the redis server
+Get the local time of the Redis server
 
 | Input      | Comments | Default |
 | ---------- | -------- | ------- |
@@ -101,7 +101,7 @@ Returns all keys matching a specified pattern
 
 ### Ping {#ping}
 
-Send a ping to the redis server
+Send a ping to the Redis server
 
 | Input      | Comments | Default |
 | ---------- | -------- | ------- |

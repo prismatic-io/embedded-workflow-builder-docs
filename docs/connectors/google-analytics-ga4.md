@@ -14,6 +14,10 @@ This component allows managing accounts and properties, running reports, and sen
 
 OAuth 2.0 connection for Google Analytics GA4
 
+:::note[Build-Only Connection Available]
+If **Components** > **Google Analytics - GA4** > **Connections** lists a **Build Only** connection, it can be used for development, testing and proofs of concept without creating an OAuth app. It cannot be used in production or by customers, so complete the steps below before deploying.
+:::
+
 The Google Analytics component authenticates requests through Google's OAuth 2.0 service.
 
 To create a Google Analytics developer account and authenticate, follow their [Configure OAuth Consent guide](https://developers.google.com/workspace/guides/configure-oauth-consent)
@@ -121,7 +125,7 @@ Send raw HTTP request to Google Analytics GA4
 | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------- |
 | Connection              |                                                                                                                                                                                                  |                 |
 | Base URL                |                                                                                                                                                                                                  |                 |
-| URL                     | Input the path only (/accounts), the base URL comes from the Base URL input. For example, to connect to the selected base URL followed by /accounts, only /accounts is entered in this field.    |                 |
+| URL                     | Input the path only (/accounts). The base URL comes from the Base URL input. For example, to connect to the selected base URL followed by /accounts, only /accounts is entered in this field.    |                 |
 | Method                  | The HTTP method to use.                                                                                                                                                                          |                 |
 | Data                    | The HTTP body payload to send to the URL.                                                                                                                                                        |                 |
 | Form Data               | The Form Data to be sent as a multipart form upload.                                                                                                                                             | <code>[]</code> |

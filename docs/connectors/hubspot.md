@@ -486,7 +486,7 @@ Creates new custom object schema.
 | Properties                   | Properties defined for this object type.                                                                                                 |                         |
 | Plural Label                 | The word for multiple objects. (There's no way to change this later.)                                                                    |                         |
 | Required Properties          | The names of properties that should be required when creating an object of this type.                                                    | <code>["000xxx"]</code> |
-| Searchable Properties        | Names of properties that will be indexed for this object type in by HubSpot's product search.                                            | <code>["000xxx"]</code> |
+| Searchable Properties        | Names of properties that will be indexed for this object type by HubSpot's product search.                                               | <code>["000xxx"]</code> |
 | Secondary Display Properties | The names of secondary properties for this object. These will be displayed as secondary on the HubSpot record page for this object type. | <code>["000xxx"]</code> |
 | Associated Objects           | Associations defined for this object type.                                                                                               | <code>["000xxx"]</code> |
 | Timeout                      | The maximum time a client will await a request                                                                                           |                         |
@@ -520,7 +520,7 @@ Create a communication, email, call, meeting, note, postal mail or task engageme
 | ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
 | Connection        | The connection to use for authenticating requests to HubSpot.                                                                                                                                                                            |         |
 | Engagement Object | Select an engagement object.                                                                                                                                                                                                             |         |
-| Associations      | To create and associate a task with existing records.                                                                                                                                                                                    |         |
+| Associations      | To create and associate an engagement with existing records.                                                                                                                                                                             |         |
 | Properties        | A properties object, attributes depend on the engagement type. For possible properties for each engagement type refer to [HubSpot Engagements API](https://developers.hubspot.com/docs/api-reference/latest/crm/activities/tasks/guide). |         |
 | Timeout           | The maximum time a client will await a request                                                                                                                                                                                           |         |
 
@@ -528,18 +528,18 @@ Create a communication, email, call, meeting, note, postal mail or task engageme
 
 Create a new line item.
 
-| Input                          | Comments                                                                                                                              | Default         |
-| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------- | --------------- |
-| Name                           | A descriptive name for the line item, displayed on quotes and invoices.                                                               |                 |
-| Product ID                     | The unique identifier of the product.                                                                                                 |                 |
-| Recurring Billing Frequency    | Provide the billing frequency of the product. Specify the integer of months in between a P and M in the following format: P{integer}M |                 |
-| Recurring Billing Monthly Rate | How often the line item is billed: monthly, quarterly, semi-annually, annually, or every two or three years.                          |                 |
-| Quantity                       | The quantity of product in the line item.                                                                                             |                 |
-| Price                          | The unit price of the product, in the account's default currency.                                                                     |                 |
-| Values                         | The names of the fields and their values to use when creating/updating a record.                                                      | <code>[]</code> |
-| Dynamic Fields                 | A field for dynamic inputs that can be configured at deploy time with the use of a key value config variable.                         |                 |
-| Timeout                        | The maximum time a client will await a request                                                                                        |                 |
-| Connection                     | The connection to use for authenticating requests to HubSpot.                                                                         |                 |
+| Input                       | Comments                                                                                                                              | Default         |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- | --------------- |
+| Name                        | A descriptive name for the line item, displayed on quotes and invoices.                                                               |                 |
+| Product ID                  | The unique identifier of the product.                                                                                                 |                 |
+| Recurring Billing Frequency | Provide the billing frequency of the product. Specify the integer of months in between a P and M in the following format: P{integer}M |                 |
+| Recurring Billing Frequency | How often the line item is billed: monthly, quarterly, semi-annually, annually, or every two or three years.                          |                 |
+| Quantity                    | The quantity of product in the line item.                                                                                             |                 |
+| Price                       | The unit price of the product, in the account's default currency.                                                                     |                 |
+| Values                      | The names of the fields and their values to use when creating/updating a record.                                                      | <code>[]</code> |
+| Dynamic Fields              | A field for dynamic inputs that can be configured at deploy time with the use of a key value config variable.                         |                 |
+| Timeout                     | The maximum time a client will await a request                                                                                        |                 |
+| Connection                  | The connection to use for authenticating requests to HubSpot.                                                                         |                 |
 
 ### Create Product {#createproduct}
 
@@ -687,8 +687,8 @@ Read a batch of contacts by internal ID, or unique property values.
 | ----------------------- | ------------------------------------------------------------- | --------------- |
 | Connection              | The connection to use for authenticating requests to HubSpot. |                 |
 | Return Archived Results | When true, returns only results that have been archived.      | false           |
-| Properties With History | A list of properties to read by.                              | <code>[]</code> |
-| Property                | A list of properties to read by.                              | <code>[]</code> |
+| Properties With History | Properties to return with their history.                      | <code>[]</code> |
+| Property                | Properties to return with their history.                      | <code>[]</code> |
 | ID Property             | An ID property to search by                                   |                 |
 | Contact Ids             | A list of contact IDs.                                        | <code>[]</code> |
 | Timeout                 | The maximum time a client will await a request                |                 |
@@ -759,17 +759,17 @@ Retrieve information and metadata about a deal by its Id or name.
 
 Get a communication, email, call, meeting, note, postal mail or task engagement object from HubSpot CRM.
 
-| Input                           | Comments                                                                                                                                                    | Default         |
-| ------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------- |
-| Connection                      | The connection to use for authenticating requests to HubSpot.                                                                                               |                 |
-| Engagement Object               | Select an engagement object.                                                                                                                                |                 |
-| Engagement ID                   | The unique identifier of the engagement. A taskId, meetingId, etc.                                                                                          |                 |
-| Return Archived Results         | When true, returns only results that have been archived.                                                                                                    | false           |
-| Properties To Return            | Properties to be returned in the response. If the specified property is not present on the requested object, it will be ignored.                            | <code>[]</code> |
-| Property With History To Return | A property to be returned along with it's history of previous values. If the specified property is not present on the requested object, it will be ignored. | <code>[]</code> |
-| Associations                    | List of object types to retrieve associated IDs for. If the specified association do not exist, it will be ignored.                                         | <code>[]</code> |
-| ID Property                     | The name of a property whose values are unique for this object type.                                                                                        |                 |
-| Timeout                         | The maximum time a client will await a request                                                                                                              |                 |
+| Input                           | Comments                                                                                                                                                   | Default         |
+| ------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------- |
+| Connection                      | The connection to use for authenticating requests to HubSpot.                                                                                              |                 |
+| Engagement Object               | Select an engagement object.                                                                                                                               |                 |
+| Engagement ID                   | The unique identifier of the engagement. A taskId, meetingId, etc.                                                                                         |                 |
+| Return Archived Results         | When true, returns only results that have been archived.                                                                                                   | false           |
+| Properties To Return            | Properties to be returned in the response. If the specified property is not present on the requested object, it will be ignored.                           | <code>[]</code> |
+| Property With History To Return | A property to be returned along with its history of previous values. If the specified property is not present on the requested object, it will be ignored. | <code>[]</code> |
+| Associations                    | List of object types to retrieve associated IDs for. If the specified association does not exist, it will be ignored.                                      | <code>[]</code> |
+| ID Property                     | The name of a property whose values are unique for this object type.                                                                                       |                 |
+| Timeout                         | The maximum time a client will await a request                                                                                                             |                 |
 
 ### Get Import {#getanimport}
 
@@ -1100,7 +1100,7 @@ Updates an object's schema.
 | Singular Label                                         | The word for one object. (There's no way to change this later.)                                               |                         |
 | Plural Label                                           | The word for multiple objects. (There's no way to change this later.)                                         |                         |
 | Required Properties                                    | The names of properties that should be required when creating an object of this type.                         | <code>["000xxx"]</code> |
-| Searchable Properties                                  | Names of properties that will be indexed for this object type in by HubSpot's product search.                 | <code>["000xxx"]</code> |
+| Searchable Properties                                  | Names of properties that will be indexed for this object type by HubSpot's product search.                    | <code>["000xxx"]</code> |
 | Timeout                                                | The maximum time a client will await a request                                                                |                         |
 | Values                                                 | The names of the fields and their values to use when creating/updating a record.                              | <code>[]</code>         |
 | Dynamic Fields                                         | A field for dynamic inputs that can be configured at deploy time with the use of a key value config variable. |                         |
@@ -1142,19 +1142,19 @@ Update a communication, email, call, meeting, note, postal mail or task engageme
 
 Update the information and metadata of an existing line item.
 
-| Input                          | Comments                                                                                                                              | Default         |
-| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------- | --------------- |
-| Line Item ID                   | The unique identifier of the line item.                                                                                               |                 |
-| Name                           | The updated name for the line item.                                                                                                   |                 |
-| Product ID                     | The unique identifier of the product.                                                                                                 |                 |
-| Recurring Billing Frequency    | Provide the billing frequency of the product. Specify the integer of months in between a P and M in the following format: P{integer}M |                 |
-| Recurring Billing Monthly Rate | How often the line item is billed: monthly, quarterly, semi-annually, annually, or every two or three years.                          |                 |
-| Quantity                       | The quantity of product in the line item.                                                                                             |                 |
-| Price                          | The updated unit price for the product.                                                                                               |                 |
-| Values                         | The names of the fields and their values to use when creating/updating a record.                                                      | <code>[]</code> |
-| Dynamic Fields                 | A field for dynamic inputs that can be configured at deploy time with the use of a key value config variable.                         |                 |
-| Timeout                        | The maximum time a client will await a request                                                                                        |                 |
-| Connection                     | The connection to use for authenticating requests to HubSpot.                                                                         |                 |
+| Input                       | Comments                                                                                                                              | Default         |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- | --------------- |
+| Line Item ID                | The unique identifier of the line item.                                                                                               |                 |
+| Name                        | The updated name for the line item.                                                                                                   |                 |
+| Product ID                  | The unique identifier of the product.                                                                                                 |                 |
+| Recurring Billing Frequency | Provide the billing frequency of the product. Specify the integer of months in between a P and M in the following format: P{integer}M |                 |
+| Recurring Billing Frequency | How often the line item is billed: monthly, quarterly, semi-annually, annually, or every two or three years.                          |                 |
+| Quantity                    | The quantity of product in the line item.                                                                                             |                 |
+| Price                       | The updated unit price for the product.                                                                                               |                 |
+| Values                      | The names of the fields and their values to use when creating/updating a record.                                                      | <code>[]</code> |
+| Dynamic Fields              | A field for dynamic inputs that can be configured at deploy time with the use of a key value config variable.                         |                 |
+| Timeout                     | The maximum time a client will await a request                                                                                        |                 |
+| Connection                  | The connection to use for authenticating requests to HubSpot.                                                                         |                 |
 
 ### Update Product {#updateproduct}
 
