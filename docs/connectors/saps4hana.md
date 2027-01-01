@@ -461,7 +461,7 @@ Reads subscription information for business events.
 
 ### List Timesheet Entry Collection {#listtimesheetentrycollection}
 
-Reads data for all workforce’s timesheet entries. It retrieves information about the time recording made by each workforce’s on a particular task and on a particular day.
+Reads data for all workforce’s timesheet entries. It retrieves information about the time recording made by each workforce member on a particular task and on a particular day.
 
 | Input        | Comments                        | Default         |
 | ------------ | ------------------------------- | --------------- |

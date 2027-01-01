@@ -486,7 +486,7 @@ Sends a raw HTTP request to the Contentful API.
 | Input                   | Comments                                                                                                                                                                                           | Default         |
 | ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------- |
 | Connection              | The Contentful connection to use.                                                                                                                                                                  |                 |
-| URL                     | Input the path only (/spaces), The base URL is already included (https://api.contentful.com). For example, to connect to https://api.contentful.com/spaces, only /spaces is entered in this field. |                 |
+| URL                     | Input the path only (/spaces). The base URL is already included (https://api.contentful.com). For example, to connect to https://api.contentful.com/spaces, only /spaces is entered in this field. |                 |
 | Method                  | The HTTP method to use.                                                                                                                                                                            |                 |
 | Data                    | The HTTP body payload to send to the URL.                                                                                                                                                          |                 |
 | Form Data               | The Form Data to be sent as a multipart form upload.                                                                                                                                               | <code>[]</code> |
@@ -619,8 +619,8 @@ Updates an existing webhook.
 
 Uploads a file to temporary file storage.
 
-| Input         | Comments                                                                                                                    | Default |
-| ------------- | --------------------------------------------------------------------------------------------------------------------------- | ------- |
-| Connection    | The Contentful connection to use.                                                                                           |         |
-| Space ID      | The unique identifier for the Contentful space.                                                                             |         |
-| File Contents | The contents to write to a file. This can be a string of text, it can be binary data that was generated in a previous step. |         |
+| Input         | Comments                                                                                                            | Default |
+| ------------- | ------------------------------------------------------------------------------------------------------------------- | ------- |
+| Connection    | The Contentful connection to use.                                                                                   |         |
+| Space ID      | The unique identifier for the Contentful space.                                                                     |         |
+| File Contents | The contents to write to a file. This can be a string of text or binary data that was generated in a previous step. |         |

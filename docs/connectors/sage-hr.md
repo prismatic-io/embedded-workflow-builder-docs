@@ -5,7 +5,7 @@ description: Manage Sage HR employees, documents, projects, teams, positions, an
 ---
 
 ![Sage HR](./assets/sage-hr.png#connector-icon)
-[Sage HR](https://sage.hr/) Sage HR is all inclusive Human Resource management solution. Use the Sage HR component to manage Employees, Teams, Projects, and more.
+[Sage HR](https://sage.hr/) is an all-inclusive human resource management solution. Use the Sage HR component to manage Employees, Teams, Projects, and more.
 
 ## Connections
 
@@ -54,67 +54,67 @@ Close a project.
 
 Creates a document only visible to the employee themselves.
 
-| Input                         | Comments                                                                                 | Default                 |
-| ----------------------------- | ---------------------------------------------------------------------------------------- | ----------------------- |
-| Connection                    |                                                                                          |                         |
-| File                          | The file to upload.                                                                      |                         |
-| File Name                     | The name of the file                                                                     |                         |
-| Employee IDs                  | Employee Identifier; also accepts and array of integers to share with multiple employees | <code>["000xxx"]</code> |
-| Category ID                   | Optional ID of the document category to filter by.                                       |                         |
-| Description                   | Document description.                                                                    |                         |
-| Notify                        | 'true' to notify employee by email                                                       | false                   |
-| Source                        | Source of the document                                                                   | API                     |
-| Shared With Everyone          | 'true' to share with all employees                                                       | false                   |
-| Shared With Team Manager      | 'true' to share with all team managers                                                   | false                   |
-| Shared With Direct Manager    | 'true' to share with all direct manager                                                  | false                   |
-| Status                        | Status of the document                                                                   |                         |
-| Right to Work Document Type   | Right to work document type                                                              |                         |
-| Right to Work Document Number | Right to work document number                                                            |                         |
-| Expires                       | if 'true' expiration_date is also required                                               | false                   |
-| Expiration Date               | Expiration date of the document, format: YYYY-MM-DD                                      |                         |
+| Input                         | Comments                                                                                | Default                 |
+| ----------------------------- | --------------------------------------------------------------------------------------- | ----------------------- |
+| Connection                    |                                                                                         |                         |
+| File                          | The file to upload.                                                                     |                         |
+| File Name                     | The name of the file                                                                    |                         |
+| Employee IDs                  | Employee Identifier; also accepts an array of integers to share with multiple employees | <code>["000xxx"]</code> |
+| Category ID                   | Optional ID of the document category.                                                   |                         |
+| Description                   | Document description.                                                                   |                         |
+| Notify                        | 'true' to notify employee by email                                                      | false                   |
+| Source                        | Source of the document                                                                  | API                     |
+| Shared With Everyone          | 'true' to share with all employees                                                      | false                   |
+| Shared With Team Manager      | 'true' to share with all team managers                                                  | false                   |
+| Shared With Direct Manager    | 'true' to share with all direct manager                                                 | false                   |
+| Status                        | Status of the document                                                                  |                         |
+| Right to Work Document Type   | Right to work document type                                                             |                         |
+| Right to Work Document Number | Right to work document number                                                           |                         |
+| Expires                       | if 'true' expiration_date is also required                                              | false                   |
+| Expiration Date               | Expiration date of the document, format: YYYY-MM-DD                                     |                         |
 
 ### Create Employee {#createemployee}
 
 Create new employee
 
-| Input                          | Comments                                                                                               | Default |
-| ------------------------------ | ------------------------------------------------------------------------------------------------------ | ------- |
-| Connection                     |                                                                                                        |         |
-| Email                          | Email address of the employee                                                                          |         |
-| First Name                     | First name of the employee                                                                             |         |
-| Last Name                      | Last name of the employee                                                                              |         |
-| Work Start Date                | Employees work start date, format: YYYY-MM-DD, leave empty to use todays date                          |         |
-| Send Email                     | 'true' to send welcome email to employee                                                               | false   |
-| Date of Birth                  | Employees date of birth, format: YYYY-MM-DD                                                            |         |
-| Gender                         | Employees gender, Must be one of: Male, Female, Other                                                  |         |
-| Marital Status                 | Employees marital status, Must be one of: Married, Single, Divorced, Widower, In a relationship, Other |         |
-| Nationality                    | Employees nationalty in long form, example: Canadian                                                   |         |
-| Country                        | Employees country two character ISO code                                                               |         |
-| State                          | Employees address: state                                                                               |         |
-| Post Code                      | Employees address: zip or postal code                                                                  |         |
-| Street First                   | Employees address first line                                                                           |         |
-| Street Second                  | Employees address second line                                                                          |         |
-| City                           | Employees address city                                                                                 |         |
-| Position Title                 | Employees position                                                                                     |         |
-| Home Phone                     | Home phone number                                                                                      |         |
-| Work Phone                     | Work phone number                                                                                      |         |
-| Mobile Phone                   | Mobile phone number                                                                                    |         |
-| Personal Identification Number | Personal identification number                                                                         |         |
-| Tax Number                     | Tax Number                                                                                             |         |
+| Input                          | Comments                                                                                                | Default |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------- | ------- |
+| Connection                     |                                                                                                         |         |
+| Email                          | Email address of the employee                                                                           |         |
+| First Name                     | First name of the employee                                                                              |         |
+| Last Name                      | Last name of the employee                                                                               |         |
+| Work Start Date                | Employee's work start date, format: YYYY-MM-DD, leave empty to use today's date                         |         |
+| Send Email                     | 'true' to send welcome email to employee                                                                | false   |
+| Date of Birth                  | Employee's date of birth, format: YYYY-MM-DD                                                            |         |
+| Gender                         | Employee's gender, Must be one of: Male, Female, Other                                                  |         |
+| Marital Status                 | Employee's marital status, Must be one of: Married, Single, Divorced, Widower, In a relationship, Other |         |
+| Nationality                    | Employee's nationality in long form, example: Canadian                                                  |         |
+| Country                        | Employee's country two character ISO code                                                               |         |
+| State                          | Employee's address: state                                                                               |         |
+| Post Code                      | Employee's address: zip or postal code                                                                  |         |
+| Street First                   | Employee's address first line                                                                           |         |
+| Street Second                  | Employee's address second line                                                                          |         |
+| City                           | Employee's address city                                                                                 |         |
+| Position Title                 | Employee's position                                                                                     |         |
+| Home Phone                     | Home phone number                                                                                       |         |
+| Work Phone                     | Work phone number                                                                                       |         |
+| Mobile Phone                   | Mobile phone number                                                                                     |         |
+| Personal Identification Number | Personal identification number                                                                          |         |
+| Tax Number                     | Tax Number                                                                                              |         |
 
 ### Create Project {#createproject}
 
 Create a new project.
 
-| Input                 | Comments                             | Default |
-| --------------------- | ------------------------------------ | ------- |
-| Connection            |                                      |         |
-| Project Name          | Name of the project                  |         |
-| Project Code          | Code of the project                  |         |
-| Start Date            | Last working day; format: YYYY-MM-DD |         |
-| End Date              | Last working day; format: YYYY-MM-DD |         |
-| Limit Total Hours     | Activate the limit of hours          | false   |
-| Max Limit Total Hours | The limit number of hours            |         |
+| Input                 | Comments                                      | Default |
+| --------------------- | --------------------------------------------- | ------- |
+| Connection            |                                               |         |
+| Project Name          | Name of the project                           |         |
+| Project Code          | Code of the project                           |         |
+| Start Date            | Start date of the project; format: YYYY-MM-DD |         |
+| End Date              | End date of the project; format: YYYY-MM-DD   |         |
+| Limit Total Hours     | Activate the limit of hours                   | false   |
+| Max Limit Total Hours | The limit number of hours                     |         |
 
 ### Create Projects {#createprojects}
 
@@ -135,14 +135,14 @@ Create new time off request
 | Type               | Time off request type                                                               |         |
 | Time Off Policy ID | Time off policy ID                                                                  |         |
 | Employee ID        | The ID of the employee                                                              |         |
-| Replacement ID     | Time off policy ID                                                                  |         |
-| Last Working Day   | format: YYYY-MM-DD; required if type is single                                      |         |
-| Last Working Day   | format: YYYY-MM-DD; required if type is multi                                       |         |
-| Last Working Day   | format: YYYY-MM-DD; required if type is multi                                       |         |
+| Replacement ID     | ID of the employee who replaces the requester                                       |         |
+| Date               | format: YYYY-MM-DD; required if type is single                                      |         |
+| Date From          | format: YYYY-MM-DD; required if type is multi                                       |         |
+| Date To            | format: YYYY-MM-DD; required if type is multi                                       |         |
 | Part of Day        | Part of day                                                                         |         |
 | Hours              | required if type is single & part_of_day is first_part_of_day or second_part_of_day |         |
-| Last Working Day   | format: H:M; required if part_of_day is specific_timespan                           |         |
-| Last Working Day   | format: H:M; required if part_of_day is specific_timespan                           |         |
+| Time From          | format: H:M; required if part_of_day is specific_timespan                           |         |
+| Time To            | format: H:M; required if part_of_day is specific_timespan                           |         |
 | Details            | required based on policy settings                                                   |         |
 
 ### Delete Document {#deletedocument}
@@ -296,7 +296,7 @@ Send raw HTTP request to Sage HR
 | Input                   | Comments                                                                                                                                                                                                           | Default         |
 | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------- |
 | Connection              |                                                                                                                                                                                                                    |                 |
-| URL                     | Input the path only (/employees), The base URL is already included (https://subdomain.sage.hr/api/). For example, to connect to https://subdomain.sage.hr/api/employees, only /employees is entered in this field. |                 |
+| URL                     | Input the path only (/employees). The base URL is already included (https://subdomain.sage.hr/api/). For example, to connect to https://subdomain.sage.hr/api/employees, only /employees is entered in this field. |                 |
 | Method                  | The HTTP method to use.                                                                                                                                                                                            |                 |
 | Data                    | The HTTP body payload to send to the URL.                                                                                                                                                                          |                 |
 | Form Data               | The Form Data to be sent as a multipart form upload.                                                                                                                                                               | <code>[]</code> |
@@ -349,59 +349,59 @@ Clock in and out employees on specific days
 
 Document will only be visible to employee themselves.
 
-| Input                         | Comments                                                                                 | Default                 |
-| ----------------------------- | ---------------------------------------------------------------------------------------- | ----------------------- |
-| Connection                    |                                                                                          |                         |
-| Document ID                   | ID of document to be updated                                                             |                         |
-| File                          | The file to upload.                                                                      |                         |
-| File Name                     | The name of the file                                                                     |                         |
-| Employee IDs                  | Employee Identifier; also accepts and array of integers to share with multiple employees | <code>["000xxx"]</code> |
-| Category ID                   | Optional ID of the document category to filter by.                                       |                         |
-| Description                   | Document description.                                                                    |                         |
-| Notify                        | 'true' to notify employee by email                                                       | false                   |
-| Source                        | Source of the document                                                                   | API                     |
-| Shared With Everyone          | 'true' to share with all employees                                                       | false                   |
-| Shared With Team Manager      | 'true' to share with all team managers                                                   | false                   |
-| Shared With Direct Manager    | 'true' to share with all direct manager                                                  | false                   |
-| Status                        | Status of the document                                                                   |                         |
-| Right to Work Document Type   | Right to work document type                                                              |                         |
-| Right to Work Document Number | Right to work document number                                                            |                         |
-| Expires                       | if 'true' expiration_date is also required                                               | false                   |
-| Expiration Date               | Expiration date of the document, format: YYYY-MM-DD                                      |                         |
+| Input                         | Comments                                                                                | Default                 |
+| ----------------------------- | --------------------------------------------------------------------------------------- | ----------------------- |
+| Connection                    |                                                                                         |                         |
+| Document ID                   | ID of document to be updated                                                            |                         |
+| File                          | The file to upload.                                                                     |                         |
+| File Name                     | The name of the file                                                                    |                         |
+| Employee IDs                  | Employee Identifier; also accepts an array of integers to share with multiple employees | <code>["000xxx"]</code> |
+| Category ID                   | Optional ID of the document category.                                                   |                         |
+| Description                   | Document description.                                                                   |                         |
+| Notify                        | 'true' to notify employee by email                                                      | false                   |
+| Source                        | Source of the document                                                                  | API                     |
+| Shared With Everyone          | 'true' to share with all employees                                                      | false                   |
+| Shared With Team Manager      | 'true' to share with all team managers                                                  | false                   |
+| Shared With Direct Manager    | 'true' to share with all direct manager                                                 | false                   |
+| Status                        | Status of the document                                                                  |                         |
+| Right to Work Document Type   | Right to work document type                                                             |                         |
+| Right to Work Document Number | Right to work document number                                                           |                         |
+| Expires                       | if 'true' expiration_date is also required                                              | false                   |
+| Expiration Date               | Expiration date of the document, format: YYYY-MM-DD                                     |                         |
 
 ### Update Employee {#updateemployee}
 
 Update employee
 
-| Input                          | Comments                                                                                               | Default                 |
-| ------------------------------ | ------------------------------------------------------------------------------------------------------ | ----------------------- |
-| Connection                     |                                                                                                        |                         |
-| Employee ID                    | The ID of the employee                                                                                 |                         |
-| First Name                     | First name of the employee                                                                             |                         |
-| Last Name                      | Last name of the employee                                                                              |                         |
-| Work Start Date                | Employees work start date, format: YYYY-MM-DD, leave empty to use todays date                          |                         |
-| Location ID                    | The ID of the location                                                                                 |                         |
-| Team ID                        | The ID of the team                                                                                     |                         |
-| Leader ID                      | The ID of the leader                                                                                   |                         |
-| Date of Birth                  | Employees date of birth, format: YYYY-MM-DD                                                            |                         |
-| Gender                         | Employees gender, Must be one of: Male, Female, Other                                                  |                         |
-| Marital Status                 | Employees marital status, Must be one of: Married, Single, Divorced, Widower, In a relationship, Other |                         |
-| Nationality                    | Employees nationalty in long form, example: Canadian                                                   |                         |
-| Country                        | Employees country two character ISO code                                                               |                         |
-| State                          | Employees address: state                                                                               |                         |
-| Post Code                      | Employees address: zip or postal code                                                                  |                         |
-| Street First                   | Employees address first line                                                                           |                         |
-| Street Second                  | Employees address second line                                                                          |                         |
-| City                           | Employees address city                                                                                 |                         |
-| Position ID                    | The ID of the position                                                                                 |                         |
-| Employee Number                | The employee number                                                                                    |                         |
-| Home Phone                     | Home phone number                                                                                      |                         |
-| Work Phone                     | Work phone number                                                                                      |                         |
-| Mobile Phone                   | Mobile phone number                                                                                    |                         |
-| Personal Identification Number | Personal identification number                                                                         |                         |
-| Tax Number                     | Tax Number                                                                                             |                         |
-| Approver IDs                   | List of approver IDs.                                                                                  | <code>["000xxx"]</code> |
-| Selected Leave Types           | Selected leave types.                                                                                  | <code>["000xxx"]</code> |
+| Input                          | Comments                                                                                                | Default                 |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------- | ----------------------- |
+| Connection                     |                                                                                                         |                         |
+| Employee ID                    | The ID of the employee                                                                                  |                         |
+| First Name                     | First name of the employee                                                                              |                         |
+| Last Name                      | Last name of the employee                                                                               |                         |
+| Work Start Date                | Employee's work start date, format: YYYY-MM-DD, leave empty to use today's date                         |                         |
+| Location ID                    | The ID of the location                                                                                  |                         |
+| Team ID                        | The ID of the team                                                                                      |                         |
+| Leader ID                      | The ID of the leader                                                                                    |                         |
+| Date of Birth                  | Employee's date of birth, format: YYYY-MM-DD                                                            |                         |
+| Gender                         | Employee's gender, Must be one of: Male, Female, Other                                                  |                         |
+| Marital Status                 | Employee's marital status, Must be one of: Married, Single, Divorced, Widower, In a relationship, Other |                         |
+| Nationality                    | Employee's nationality in long form, example: Canadian                                                  |                         |
+| Country                        | Employee's country two character ISO code                                                               |                         |
+| State                          | Employee's address: state                                                                               |                         |
+| Post Code                      | Employee's address: zip or postal code                                                                  |                         |
+| Street First                   | Employee's address first line                                                                           |                         |
+| Street Second                  | Employee's address second line                                                                          |                         |
+| City                           | Employee's address city                                                                                 |                         |
+| Position ID                    | The ID of the position                                                                                  |                         |
+| Employee Number                | The employee number                                                                                     |                         |
+| Home Phone                     | Home phone number                                                                                       |                         |
+| Work Phone                     | Work phone number                                                                                       |                         |
+| Mobile Phone                   | Mobile phone number                                                                                     |                         |
+| Personal Identification Number | Personal identification number                                                                          |                         |
+| Tax Number                     | Tax Number                                                                                              |                         |
+| Approver IDs                   | List of approver IDs.                                                                                   | <code>["000xxx"]</code> |
+| Selected Leave Types           | Selected leave types.                                                                                   | <code>["000xxx"]</code> |
 
 ### Update Employee Custom Field {#updateemployeecustomfield}
 
@@ -418,16 +418,16 @@ Update employee custom field
 
 Update a project.
 
-| Input                 | Comments                             | Default |
-| --------------------- | ------------------------------------ | ------- |
-| Connection            |                                      |         |
-| Project ID            | Id of the project                    |         |
-| Project Name          | Name of the project                  |         |
-| Project Code          | Code of the project                  |         |
-| Start Date            | Last working day; format: YYYY-MM-DD |         |
-| End Date              | Last working day; format: YYYY-MM-DD |         |
-| Limit Total Hours     | Activate the limit of hours          | false   |
-| Max Limit Total Hours | The limit number of hours            |         |
+| Input                 | Comments                                      | Default |
+| --------------------- | --------------------------------------------- | ------- |
+| Connection            |                                               |         |
+| Project ID            | Id of the project                             |         |
+| Project Name          | Name of the project                           |         |
+| Project Code          | Code of the project                           |         |
+| Start Date            | Start date of the project; format: YYYY-MM-DD |         |
+| End Date              | End date of the project; format: YYYY-MM-DD   |         |
+| Limit Total Hours     | Activate the limit of hours                   | false   |
+| Max Limit Total Hours | The limit number of hours                     |         |
 
 ### Update Projects {#updateprojects}
 

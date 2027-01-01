@@ -64,7 +64,7 @@ This connection type is used for:
 | Input                    | Comments                                                                                                                                                                                                                                                     | Default |
 | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------- |
 | API Base URL             | The base URL for the UKG Pro API environment. Common values: https://service5.ultipro.com (US), https://service4.ultipro.ca (Canada). See [Environment Configuration](https://developer.ukg.com/hcm/docs/web-service-account#service-endpoints) for details. |         |
-| Customer API Key         | The UKG Pro Customer API Key. Found in <strong>System Configuration > Security > Web Service Accounts</strong>. See [Authentication Overview](https://developer.ukg.com/hcm/docs/web-service-account#service-endpoints) for details.                         |         |
+| Customer API Key         | The UKG Pro Customer API Key. Found in **System Configuration > Security > Web Service Accounts**. See [Authentication Overview](https://developer.ukg.com/hcm/docs/web-service-account#service-endpoints) for details.                                      |         |
 | Service Account Username | The username for the Web Service Account configured in UKG Pro.                                                                                                                                                                                              |         |
 | Service Account Password | The password for the Web Service Account.                                                                                                                                                                                                                    |         |
 
@@ -341,7 +341,7 @@ Retrieve a list of work locations defined in the organization.
 | ------------ | ---------------------------------------------------- | ------- |
 | Connection   | Select your UKG Pro connection.                      |         |
 | Country Code | Filter locations by country code (e.g., US, CA, GB). |         |
-| Is Active    | When true, filters to only active jobs.              | false   |
+| Is Active    | When true, filters to only active locations.         | false   |
 
 ### List Positions {#listpositions}
 

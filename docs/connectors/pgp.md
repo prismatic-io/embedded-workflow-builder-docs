@@ -13,23 +13,23 @@ Encrypt and decrypt messages and files with PGP (Pretty Good Privacy) keys.
 
 Decrypt a file with a password or PGP private key and passphrase
 
-| Input                  | Comments                                                                                                                                       | Default |
-| ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
-| File to Decrypt        | This should be a reference to a previous step that returns binary data.                                                                        |         |
-| Password               | Provide a string password to encrypt the message. You can elect to encrypt the message with a password or public PGP key, but not both.        |         |
-| Private Key            | Provide a string PGP pviate key to decrypt the message. You can elect to decrypt the message with a password or private PGP key, but not both. |         |
-| Private Key Passphrase | Provide a string passphrase for your private key if you are using a private key to decrypt the message.                                        |         |
+| Input                  | Comments                                                                                                                                        | Default |
+| ---------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
+| File to Decrypt        | This should be a reference to a previous step that returns binary data.                                                                         |         |
+| Password               | Provide a string password to encrypt the message. You can elect to encrypt the message with a password or public PGP key, but not both.         |         |
+| Private Key            | Provide a string PGP private key to decrypt the message. You can elect to decrypt the message with a password or private PGP key, but not both. |         |
+| Private Key Passphrase | Provide a string passphrase for your private key if you are using a private key to decrypt the message.                                         |         |
 
 ### Decrypt Message {#decryptstring}
 
 Decrypt a string message with a password or PGP private key and passphrase
 
-| Input                  | Comments                                                                                                                                       | Default |
-| ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
-| Encrypted Message      | The message to be decrypted.                                                                                                                   |         |
-| Password               | Provide a string password to encrypt the message. You can elect to encrypt the message with a password or public PGP key, but not both.        |         |
-| Private Key            | Provide a string PGP pviate key to decrypt the message. You can elect to decrypt the message with a password or private PGP key, but not both. |         |
-| Private Key Passphrase | Provide a string passphrase for your private key if you are using a private key to decrypt the message.                                        |         |
+| Input                  | Comments                                                                                                                                        | Default |
+| ---------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
+| Encrypted Message      | The message to be decrypted.                                                                                                                    |         |
+| Password               | Provide a string password to encrypt the message. You can elect to encrypt the message with a password or public PGP key, but not both.         |         |
+| Private Key            | Provide a string PGP private key to decrypt the message. You can elect to decrypt the message with a password or private PGP key, but not both. |         |
+| Private Key Passphrase | Provide a string passphrase for your private key if you are using a private key to decrypt the message.                                         |         |
 
 ### Encrypt File {#encryptfile}
 

@@ -122,12 +122,12 @@ Add metaproperty options to an asset
 
 ### Close Campaign {#closecampaign}
 
-Delete an existing campaign
+Close an existing campaign
 
-| Input       | Comments                         | Default |
-| ----------- | -------------------------------- | ------- |
-| Campaign ID | The ID of the campaign to delete |         |
-| Connection  |                                  |         |
+| Input       | Comments                        | Default |
+| ----------- | ------------------------------- | ------- |
+| Campaign ID | The ID of the campaign to close |         |
+| Connection  |                                 |         |
 
 ### Create Campaign {#createcampaign}
 
@@ -139,7 +139,7 @@ Create a new campaign
 | Key            | 4 character key representing the campaign   |         |
 | Description    | The description of the campaign             |         |
 | Responsible ID | Id of the user responsible for the campaign |         |
-| Data           | Additional data to update the campaign      |         |
+| Data           | Additional data to create the campaign      |         |
 | Connection     |                                             |         |
 
 ### Create Collection {#createcollection}
@@ -185,10 +185,10 @@ Create a new user
 
 Delete an existing asset
 
-| Input      | Comments                           | Default |
-| ---------- | ---------------------------------- | ------- |
-| ID         | The ID of the resource to retrieve |         |
-| Connection |                                    |         |
+| Input      | Comments                         | Default |
+| ---------- | -------------------------------- | ------- |
+| ID         | The ID of the resource to delete |         |
+| Connection |                                  |         |
 
 ### Delete Asset Metaproperty Options {#deleteassetmetapropertyoptions}
 
@@ -285,7 +285,7 @@ Generate a derivative on the fly with a transformation (such as cropping, scalin
 | IO          | The operation(s) performed on the image before it's served to the client. It's possible to specify this parameter several times to have several operations applied. |         |
 | Focus Point | Focus point as a x,y coordinate (with values between 0 - 1). This will serve as the center point for the image operations.                                          |         |
 | Format      | Format of the served image. This can either be jpg or png and it will overwrite the default webP.                                                                   |         |
-| Format      | Image quality, ranging from 1 - 100 (has no effect when format is set to 'png').                                                                                    |         |
+| Quality     | Image quality, ranging from 1 - 100 (has no effect when format is set to 'png').                                                                                    |         |
 | Connection  |                                                                                                                                                                     |         |
 
 ### Get Account Information {#getaccountinformation}
@@ -488,7 +488,7 @@ Retrieve all metaproperties.
 | ---------- | --------------------------------------------------------------------------------------------------------------------------------------- | --------------- |
 | Count      | Indicates whether or not the response should include asset count results for metaproperty-options.                                      | false           |
 | Type       | List of asset types. Filters the count results by asset type. It only makes sense to be defined if the count parameter was set to true. | <code>[]</code> |
-| Format     | Indicates whether or not the response should include the metaproperty options of each metaproperty.                                     | false           |
+| Options    | Indicates whether or not the response should include the metaproperty options of each metaproperty.                                     | false           |
 | IDs        | List of metaproperty ids. Will return a metaproperty for each existing id.                                                              | <code>[]</code> |
 | Connection |                                                                                                                                         |                 |
 

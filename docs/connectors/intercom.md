@@ -5,54 +5,71 @@ description: Manage Intercom contacts, companies, tags, and tickets, and react t
 ---
 
 ![Intercom](./assets/intercom.png#connector-icon)
-[Intercom](https://intercom.com) is a tool purpose-built for sales, marketing, and support to use together.
+[Intercom](https://www.intercom.com/) is a tool purpose-built for sales, marketing, and support to use together.
+This component allows managing contacts, companies, tags, and tickets in Intercom.
+
+## API Documentation
+
+This component was built using the [Intercom REST API](https://developers.intercom.com/docs/references/rest-api/api.intercom.io).
 
 ## Connections
 
 ### Access Token {#intercomaccessstoken}
 
-Access Token connection for Intercom
+Authenticate requests to Intercom using an access token.
 
-You should use the given access Access Token if:
+Use the Access Token connection when:
 
-- You want to use the API to interact with your own Intercom app
-- You have scripts to push or extract data from your Intercom app
-- You want to use the API to programmatically automate certain actions in your own Intercom app
-- The data you interact with programmatically is your own customer data
+- The integration works with the workspace that owns the Intercom app
+- Scripts push or extract data from that workspace
+- Actions in that workspace are automated programmatically
+- The data accessed is the workspace's own customer data
 
-## How to get your Access Token
+#### How to Get the Access Token
 
-Intercom provide you with an Access Token as soon as you [create an app](https://app.intercom.com/a/developer-signup) on your workspace. You can find your Access Token in the Configure > Authentication section in your app within the [Developer Hub](https://app.intercom.io/a/apps/_/developer-hub/app-packages).
+Intercom provides an Access Token as soon as an app is [created](https://app.intercom.com/a/developer-signup) in the workspace. Find it under **Configure > Authentication** for the app in the [Developer Hub](https://app.intercom.com/a/apps/_/developer-hub/app-packages).
 
-You will also see it in your Test & Publish > Your Workspaces page of your app in the [Developer Hub](https://app.intercom.io/a/apps/_/developer-hub/app-packages). This lists out all of your workspaces that have the app installed. More about how this works can be found in their [Installing & Uninstalling Apps guide](https://developers.intercom.com/docs/build-an-integration/learn-more/authentication/installing-uninstalling-apps/).
+It also appears on the app's **Test & Publish > Your Workspaces** page, which lists every workspace that has the app installed. Refer to Intercom's [Installing & Uninstalling Apps guide](https://developers.intercom.com/docs/build-an-integration/learn-more/authentication/installing-uninstalling-apps) for details.
 
-### Never give your Access Token to a third party
+#### Configure the Connection
 
-Your Access Token can give access to your private Intercom data and should be treated like a password. If an app provider asks you for your Access Token, please do not provide it. Instead, let us know - apps are required to use OAuth rather than asking users for Access Tokens.
+- Enter the token into the **Access Token** field.
+- Optionally, enter an **API Version** such as `2.15` to send that version with every request. Leave it blank to use the version selected for the app under **API Version** in the Developer Hub. Refer to the [Intercom API changelog](https://developers.intercom.com/docs/build-an-integration/learn-more/rest-apis/api-changelog) for the available versions and what changed in each.
+- Select the **Region** where the Intercom workspace is hosted. Leave it as **United States** unless the workspace is hosted in Europe or Australia. Refer to the [Intercom API reference](https://developers.intercom.com/docs/references/rest-api/api.intercom.io) for the regional servers.
 
-| Input        | Comments                  | Default |
-| ------------ | ------------------------- | ------- |
-| Access Token | Access Token for Intercom |         |
+#### Never Share the Access Token with a Third Party
+
+The Access Token grants access to private Intercom data and must be treated like a password. Never give it to an app provider that asks for it: apps are required to use OAuth rather than requesting Access Tokens.
+
+| Input        | Comments                                                                                                                                                                                                                                                                                                | Default |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
+| Access Token | The access token for the Intercom app, found under **Configure > Authentication** in the Developer Hub. See [Authentication](https://developers.intercom.com/docs/build-an-integration/learn-more/authentication).                                                                                      |         |
+| API Version  | The Intercom API version to send with every request, such as 2.15. Leave blank to use the version selected for the app in the Intercom Developer Hub. See the [API changelog](https://developers.intercom.com/docs/build-an-integration/learn-more/rest-apis/api-changelog) for the available versions. |         |
+| Region       | The region where the Intercom workspace is hosted. Leave as United States unless the workspace is hosted in Europe or Australia. See the [API reference](https://developers.intercom.com/docs/references/rest-api/api.intercom.io) for the regional servers.                                            | us      |
 
 ### OAuth 2.0 {#intercom}
 
-OAuth 2.0 connection for Intercom
+Authenticate using OAuth 2.0.
 
-To connect to Intercom you will need to create a new app in their [Developer Hub](https://developers.intercom.com/).
+To connect to Intercom, create a new app in the [Developer Hub](https://developers.intercom.com/).
 
-Click "New App" and select "Public app" (you can use "Internal integration" if you do not need to connect to customer Intercom workspaces).
+Click **New App** and select **Public app** (select **Internal integration** instead when the integration does not connect to customer Intercom workspaces).
 
-To enable OAuth you need to navigate to "Authentication", click the "Edit" button, and check "Use OAuth". Click "Add redirect URL" and enter the callback URL: `https://oauth2.%WHITE_LABEL_BASE_URL%/callback`
+To enable OAuth, navigate to **Authentication**, click **Edit**, and check **Use OAuth**. Click **Add redirect URL** and enter the callback URL: `https://oauth2.%WHITE_LABEL_BASE_URL%/callback`
 
-You can also use this opportunity to reduce the selected Permissions (scopes) if desired. Once complete, click "Save".
+Optionally, reduce the selected **Permissions** (scopes). Once complete, click **Save**.
 
-Next, collect the **Client ID** and **Client secret** from the "Basic information" page.
+Next, collect the **Client ID** and **Client secret** from the **Basic information** page.
 
-You are now ready to create the OAuth 2.0 connection to Intercom:
+Create the OAuth 2.0 connection to Intercom:
 
 - Enter the **Client ID** and **Client secret** values into the same named fields.
+- Optionally, enter an **API Version** such as `2.15` to send that version with every request. Leave it blank to use the version selected for the app under **API Version** in the Developer Hub. Refer to the [Intercom API changelog](https://developers.intercom.com/docs/build-an-integration/learn-more/rest-apis/api-changelog) for the available versions and what changed in each.
+- Select the **Region** where the Intercom workspace is hosted. Leave it as **United States** unless the workspace is hosted in Europe or Australia. Refer to the [Intercom API reference](https://developers.intercom.com/docs/references/rest-api/api.intercom.io) for the regional servers.
 
-Save your integration and you should now be able to authenticate to Intercom.
+The authorization page is served from Intercom's United States host. According to Intercom's [OAuth guide](https://developers.intercom.com/docs/build-an-integration/learn-more/authentication/setting-up-oauth), a user who signs in with Google on a host that does not match the workspace's region cannot complete authorization. For a workspace hosted in Europe or Australia, sign in with an email and password, or use the Access Token connection.
+
+Save the integration to authenticate to Intercom.
 
 #### App Review
 
@@ -75,7 +92,7 @@ To submit the app for review:
 3. Complete the submission form, which includes:
    - A description of the integration's functionality
    - A screen recording or video demo demonstrating the OAuth flow and key features
-4. Submit. Intercom will notify when review is complete
+4. Submit. Intercom will notify you when review is complete
 
 For detailed submission requirements, refer to the [Intercom app review documentation](https://developers.intercom.com/docs/publish-to-the-app-store/review-publish-your-app).
 
@@ -86,10 +103,12 @@ If the integration is only used within a single Intercom workspace (created as *
 This connection uses OAuth 2.0, a common authentication mechanism for integrations.
 Read about how OAuth 2.0 works [here](../oauth2.md).
 
-| Input         | Comments                           | Default |
-| ------------- | ---------------------------------- | ------- |
-| Client ID     | Client ID of your Intercom app     |         |
-| Client Secret | Client Secret of your Intercom app |         |
+| Input         | Comments                                                                                                                                                                                                                                                                                                                                                                                                           | Default |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------- |
+| Client ID     | The Client ID of the Intercom app, found on the **Basic Information** page for the app in the Developer Hub. See [Setting up OAuth](https://developers.intercom.com/docs/build-an-integration/learn-more/authentication/setting-up-oauth).                                                                                                                                                                         |         |
+| Client Secret | The Client Secret of the Intercom app, found on the **Basic Information** page for the app in the Developer Hub. See [Setting up OAuth](https://developers.intercom.com/docs/build-an-integration/learn-more/authentication/setting-up-oauth).                                                                                                                                                                     |         |
+| API Version   | The Intercom API version to send with every request, such as 2.15. Leave blank to use the version selected for the app in the Intercom Developer Hub. See the [API changelog](https://developers.intercom.com/docs/build-an-integration/learn-more/rest-apis/api-changelog) for the available versions.                                                                                                            |         |
+| Region        | The region where the Intercom workspace is hosted. Leave as United States unless the workspace is hosted in Europe or Australia. See the [API reference](https://developers.intercom.com/docs/references/rest-api/api.intercom.io) for the regional servers. The authorization page uses the United States host, so for a workspace in Europe or Australia, sign in with an email and password rather than Google. | us      |
 
 ## Triggers
 
@@ -109,7 +128,7 @@ Retrieves existing and ongoing records for a specified Intercom resource type. L
 
 ### Archive Contact {#archivecontact}
 
-Archive an existing Contact
+Archive an existing Contact.
 
 | Input      | Comments                                           | Default |
 | ---------- | -------------------------------------------------- | ------- |
@@ -118,90 +137,92 @@ Archive an existing Contact
 
 ### Attach Company to Contact {#attachcompany}
 
-Attach Company to Contact
+Attach Company to Contact.
 
 | Input      | Comments                                           | Default |
 | ---------- | -------------------------------------------------- | ------- |
 | Connection |                                                    |         |
 | Contact ID | Unique identifier for the entity given by Intercom |         |
-| Company ID | Identifier of Company                              |         |
+| Company ID | The unique identifier for the company.             |         |
 
 ### Attach Tag to Contact {#attachtag}
 
-Attach a Tag to a Contact
+Attach a Tag to a Contact.
 
 | Input      | Comments                                           | Default |
 | ---------- | -------------------------------------------------- | ------- |
 | Connection |                                                    |         |
 | Contact ID | Unique identifier for the entity given by Intercom |         |
-| Tag ID     | Identifier of Tag                                  |         |
+| Tag ID     | The unique identifier for the tag.                 |         |
 
 ### Create Company {#createcompany}
 
-Create a new Company
+Create a new Company.
 
-| Input             | Comments                                                 | Default |
-| ----------------- | -------------------------------------------------------- | ------- |
-| Connection        |                                                          |         |
-| Company ID        | Identifier of Company                                    |         |
-| Remote Created At | Time the company was created by you                      |         |
-| Name              | Name of the company                                      |         |
-| Monthly Spend     | How much revenue the company generates for your business |         |
-| Plan              | Name of the plan associated with the company             |         |
-| Size              | Number of employees in this company                      |         |
-| Website           | The URL for this company's website                       |         |
-| Industry          | The industry this company operates in                    |         |
+| Input             | Comments                                                                                    | Default |
+| ----------------- | ------------------------------------------------------------------------------------------- | ------- |
+| Connection        |                                                                                             |         |
+| Company ID        | The unique identifier for the company.                                                      |         |
+| Remote Created At | The time the company was created in the external system. Format: Unix timestamp in seconds. |         |
+| Name              | The company's display name in Intercom.                                                     |         |
+| Company Details   | Monthly spend, plan, size, website, and industry.                                           |         |
+| Monthly Spend     | The monthly revenue the company generates, as a whole number.                               |         |
+| Plan              | Name of the plan associated with the company                                                |         |
+| Size              | Number of employees in this company                                                         |         |
+| Website           | The company's website, such as its homepage URL.                                            |         |
+| Industry          | The industry the company operates in, such as Manufacturing.                                |         |
 
 ### Create Contact {#createcontact}
 
-Create a new Contact
+Create a new Contact.
 
-| Input                    | Comments                                               | Default |
-| ------------------------ | ------------------------------------------------------ | ------- |
-| Connection               |                                                        |         |
-| Role                     | The role of the contact                                |         |
-| External ID              | Unique identifier for the entity from external systems |         |
-| Email                    | Email of the contact                                   |         |
-| Phone                    | Phone of the contact                                   |         |
-| Name                     | Name of the contact                                    |         |
-| Avatar URL               | An image URL containing the avatar of a contact        |         |
-| Signed Up At             | The time specified for when a contact signed up        |         |
-| Last Seen At             | The time when the contact was last seen                |         |
-| Unsubscribed From Emails | Whether the contact is unsubscribed from emails        | false   |
+| Input                    | Comments                                                                                                   | Default |
+| ------------------------ | ---------------------------------------------------------------------------------------------------------- | ------- |
+| Connection               |                                                                                                            |         |
+| Role                     | Whether the contact is a user (has signed up) or a lead.                                                   |         |
+| Email                    | The email address of the contact.                                                                          |         |
+| External ID              | Unique identifier for the entity from external systems                                                     |         |
+| Phone                    | The contact's phone number, including the country code.                                                    |         |
+| Name                     | Name of the contact                                                                                        |         |
+| Additional Fields        | Additional optional fields: includes Avatar URL, Signed Up At, Last Seen At, and Unsubscribed From Emails. |         |
+| Avatar URL               | An image URL containing the avatar of a contact                                                            |         |
+| Signed Up At             | The time the contact signed up. Format: Unix timestamp in seconds.                                         |         |
+| Last Seen At             | The time the contact was last seen. Format: Unix timestamp in seconds.                                     |         |
+| Unsubscribed From Emails | When true, the contact is unsubscribed from emails.                                                        | false   |
 
 ### Create Tag {#createtag}
 
-Create a new Tag
+Create a new Tag.
 
-| Input      | Comments        | Default |
-| ---------- | --------------- | ------- |
-| Connection |                 |         |
-| Name       | Name of the tag |         |
+| Input      | Comments                                     | Default |
+| ---------- | -------------------------------------------- | ------- |
+| Connection |                                              |         |
+| Name       | The tag name shown in Intercom, such as VIP. |         |
 
 ### Create Ticket {#createticket}
 
-Create a new Ticket
+Create a new Ticket.
 
 | Input             | Comments                                                                                                                                                                          | Default |
 | ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
-| Ticket Type ID    | The ID of the type of ticket you want to create                                                                                                                                   |         |
-| Contact ID        | The ID / email / external Id of the user affected by this ticket.                                                                                                                 |         |
-| Company ID        | The ID of the company that the ticket is associated with. The ID that you set upon company creation.                                                                              |         |
-| Ticket Attributes | The attributes set on the ticket. When setting the default title and description attributes, the attribute keys that should be used are _default_title_ and _default_description_ |         |
 | Connection        |                                                                                                                                                                                   |         |
+| Ticket Type ID    | The unique identifier for the ticket type to create.                                                                                                                              |         |
+| Contact ID        | The unique identifier for the contact the ticket is created for.                                                                                                                  |         |
+| Company ID        | The unique identifier for the company, as set when the company was created.                                                                                                       |         |
+| Ticket Attributes | The attributes set on the ticket. When setting the default title and description attributes, the attribute keys that should be used are _default_title_ and _default_description_ |         |
 
 ### Delete Company {#deletecompany}
 
-Delete an existing Company
+Delete an existing Company.
 
-| Input      | Comments              | Default |
-| ---------- | --------------------- | ------- |
-| Connection |                       |         |
-| Company ID | Identifier of Company |         |
+| Input      | Comments                               | Default |
+| ---------- | -------------------------------------- | ------- |
+| Connection |                                        |         |
+| Company ID | The unique identifier for the company. |         |
 
 ### Delete Contact {#deletecontact}
 
-Delete an existing Contact
+Delete an existing Contact.
 
 | Input      | Comments                                           | Default |
 | ---------- | -------------------------------------------------- | ------- |
@@ -210,45 +231,45 @@ Delete an existing Contact
 
 ### Delete Tag {#deletetag}
 
-Delete an existing Tag
+Delete an existing Tag.
 
-| Input      | Comments      | Default |
-| ---------- | ------------- | ------- |
-| Connection |               |         |
-| Tag ID     | ID of the tag |         |
+| Input      | Comments                           | Default |
+| ---------- | ---------------------------------- | ------- |
+| Connection |                                    |         |
+| Tag ID     | The unique identifier for the tag. |         |
 
 ### Detach Company from Contact {#detachcompany}
 
-Detach Company from Contact
+Detach Company from Contact.
 
 | Input      | Comments                                           | Default |
 | ---------- | -------------------------------------------------- | ------- |
 | Connection |                                                    |         |
 | Contact ID | Unique identifier for the entity given by Intercom |         |
-| Company ID | Identifier of Company                              |         |
+| Company ID | The unique identifier for the company.             |         |
 
 ### Detach Tag from Contact {#detachtag}
 
-Detach a Tag from a Contact
+Detach a Tag from a Contact.
 
 | Input      | Comments                                           | Default |
 | ---------- | -------------------------------------------------- | ------- |
 | Connection |                                                    |         |
 | Contact ID | Unique identifier for the entity given by Intercom |         |
-| Tag ID     | Identifier of Tag                                  |         |
+| Tag ID     | The unique identifier for the tag.                 |         |
 
 ### Get Company {#getcompany}
 
-Retrieves an existing Company
+Retrieves an existing Company.
 
-| Input      | Comments              | Default |
-| ---------- | --------------------- | ------- |
-| Connection |                       |         |
-| Company ID | Identifier of Company |         |
+| Input      | Comments                               | Default |
+| ---------- | -------------------------------------- | ------- |
+| Connection |                                        |         |
+| Company ID | The unique identifier for the company. |         |
 
 ### Get Contact {#getcontact}
 
-Retrieves an existing Contact
+Retrieves an existing Contact.
 
 | Input      | Comments                                           | Default |
 | ---------- | -------------------------------------------------- | ------- |
@@ -257,37 +278,39 @@ Retrieves an existing Contact
 
 ### List Companies {#listcompanies}
 
-Page through all Companies
+Page through all Companies.
 
-| Input                 | Comments                                                                                                                                                                                                            | Default |
-| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
-| Fetch All             | If true, all pages of results will be fetched.                                                                                                                                                                      | false   |
-| Page                  | The page of results to fetch.                                                                                                                                                                                       |         |
-| Per Page              | How many results to return per page. Default is 15. Max is 50.                                                                                                                                                      |         |
-| Order                 | The order to sort the results in. Default is 'desc'.                                                                                                                                                                | desc    |
-| Name                  | Name of the company to be used as filter.                                                                                                                                                                           |         |
-| Company ID            | Id of the company to be used as filter.                                                                                                                                                                             |         |
-| Tag ID                | Id of the tag to be used as filter.                                                                                                                                                                                 |         |
-| Segment ID            | Id of the segment to be used as filter.                                                                                                                                                                             |         |
-| Starting After Cursor | If you want to get the next page of data in the batch, you must make a new request with the starting_after parameter equal to the cursor pointer string. Use the starting_after parameter of the previous response. |         |
-| Connection            |                                                                                                                                                                                                                     |         |
+| Input                 | Comments                                                                                                                      | Default |
+| --------------------- | ----------------------------------------------------------------------------------------------------------------------------- | ------- |
+| Connection            |                                                                                                                               |         |
+| Fetch All             | When true, automatically fetches all pages of results using pagination.                                                       | false   |
+| Pagination            | Page, page-size, and cursor controls for paging through results.                                                              |         |
+| Page                  | The page number of results to fetch, starting at 1.                                                                           |         |
+| Per Page              | How many results to return per page. Default is 15. Max is 50.                                                                |         |
+| Starting After Cursor | The pagination cursor from a previous response's `pages.next.starting_after` value. Leave blank to start from the first page. |         |
+| Order                 | The order to sort the results in. Default is 'desc'.                                                                          | desc    |
+| Name                  | Name of the company to be used as filter.                                                                                     |         |
+| Company ID            | The unique identifier for the company to filter by.                                                                           |         |
+| Tag ID                | The unique identifier for the tag to filter by.                                                                               |         |
+| Segment ID            | Id of the segment to be used as filter.                                                                                       |         |
 
 ### List Contacts {#listcontacts}
 
-Page through all Contacts
+Page through all Contacts.
 
-| Input                 | Comments                                                                                                                                                                                                            | Default |
-| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
-| Fetch All             | If true, all pages of results will be fetched.                                                                                                                                                                      | false   |
-| Page                  | The page of results to fetch.                                                                                                                                                                                       |         |
-| Per Page              | How many results to return per page. Default is 15. Max is 50.                                                                                                                                                      |         |
-| Order                 | The order to sort the results in. Default is 'desc'.                                                                                                                                                                | desc    |
-| Starting After Cursor | If you want to get the next page of data in the batch, you must make a new request with the starting_after parameter equal to the cursor pointer string. Use the starting_after parameter of the previous response. |         |
-| Connection            |                                                                                                                                                                                                                     |         |
+| Input                 | Comments                                                                                                                      | Default |
+| --------------------- | ----------------------------------------------------------------------------------------------------------------------------- | ------- |
+| Connection            |                                                                                                                               |         |
+| Fetch All             | When true, automatically fetches all pages of results using pagination.                                                       | false   |
+| Pagination            | Page, page-size, and cursor controls for paging through results.                                                              |         |
+| Page                  | The page number of results to fetch, starting at 1.                                                                           |         |
+| Per Page              | How many results to return per page. Default is 15. Max is 50.                                                                |         |
+| Starting After Cursor | The pagination cursor from a previous response's `pages.next.starting_after` value. Leave blank to start from the first page. |         |
+| Order                 | The order to sort the results in. Default is 'desc'.                                                                          | desc    |
 
 ### List Tags {#listtags}
 
-List all Tags
+List all Tags.
 
 | Input      | Comments | Default |
 | ---------- | -------- | ------- |
@@ -303,7 +326,7 @@ Get a list of all ticket types for a workspace.
 
 ### Raw Request {#rawrequest}
 
-Send a raw request to Intercom
+Send a raw request to Intercom.
 
 | Input                   | Comments                                                                                                                                                                                         | Default         |
 | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------- |
@@ -323,31 +346,31 @@ Send a raw request to Intercom
 | Max Retry Count         | The maximum number of retries to attempt. Specify 0 for no retries.                                                                                                                              | 0               |
 | Use Exponential Backoff | Specifies whether to use a pre-defined exponential backoff strategy for retries. When enabled, 'Retry Delay (ms)' is ignored.                                                                    | false           |
 
-### Retrieve a ticket {#getticket}
+### Retrieve Ticket {#getticket}
 
-Retrieve a ticket by ID
+Retrieve a ticket by ID.
 
 | Input      | Comments                      | Default |
 | ---------- | ----------------------------- | ------- |
-| Ticket ID  | ID of the ticket to retrieve. |         |
 | Connection |                               |         |
+| Ticket ID  | ID of the ticket to retrieve. |         |
 
 ### Search Contacts {#searchcontacts}
 
-Search through all Contacts
+Search through all Contacts.
 
-| Input                 | Comments                                                                                                                                                                                                            | Default |
-| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
-| Connection            |                                                                                                                                                                                                                     |         |
-| Role                  | The role of the contact                                                                                                                                                                                             |         |
-| Name                  | Name of the contact                                                                                                                                                                                                 |         |
-| Email                 | Email of the contact                                                                                                                                                                                                |         |
-| JSON Query            | If you wanted to provide a custom query instead of the one constructed by the action, you can use this input to bypass it.                                                                                          |         |
-| Starting After Cursor | If you want to get the next page of data in the batch, you must make a new request with the starting_after parameter equal to the cursor pointer string. Use the starting_after parameter of the previous response. |         |
+| Input                 | Comments                                                                                                                      | Default |
+| --------------------- | ----------------------------------------------------------------------------------------------------------------------------- | ------- |
+| Connection            |                                                                                                                               |         |
+| Role                  | Whether the contact is a user (has signed up) or a lead.                                                                      |         |
+| Name                  | Name of the contact                                                                                                           |         |
+| Email                 | The email address of the contact.                                                                                             |         |
+| JSON Query            | A custom Intercom search query in JSON. When set, replaces the query built from Role, Name and Email.                         |         |
+| Starting After Cursor | The pagination cursor from a previous response's `pages.next.starting_after` value. Leave blank to start from the first page. |         |
 
 ### Unarchive Contact {#unarchivecontact}
 
-Unarchive an archived Contact
+Unarchive an archived Contact.
 
 | Input      | Comments                                           | Default |
 | ---------- | -------------------------------------------------- | ------- |
@@ -356,44 +379,46 @@ Unarchive an archived Contact
 
 ### Update Company {#updatecompany}
 
-Update an existing Company
+Update an existing Company.
 
-| Input             | Comments                                                 | Default |
-| ----------------- | -------------------------------------------------------- | ------- |
-| Connection        |                                                          |         |
-| Company ID        | Identifier of Company                                    |         |
-| Remote Created At | Time the company was created by you                      |         |
-| Name              | Name of the contact                                      |         |
-| Monthly Spend     | How much revenue the company generates for your business |         |
-| Plan              | Name of the plan associated with the company             |         |
-| Size              | Number of employees in this company                      |         |
-| Website           | The URL for this company's website                       |         |
-| Industry          | The industry this company operates in                    |         |
+| Input             | Comments                                                                                    | Default |
+| ----------------- | ------------------------------------------------------------------------------------------- | ------- |
+| Connection        |                                                                                             |         |
+| Company ID        | The unique identifier for the company.                                                      |         |
+| Remote Created At | The time the company was created in the external system. Format: Unix timestamp in seconds. |         |
+| Name              | The company's display name in Intercom.                                                     |         |
+| Company Details   | Monthly spend, plan, size, website, and industry.                                           |         |
+| Monthly Spend     | The monthly revenue the company generates, as a whole number.                               |         |
+| Plan              | Name of the plan associated with the company                                                |         |
+| Size              | Number of employees in this company                                                         |         |
+| Website           | The company's website, such as its homepage URL.                                            |         |
+| Industry          | The industry the company operates in, such as Manufacturing.                                |         |
 
 ### Update Contact {#updatecontact}
 
-Update an existing Contact
+Update an existing Contact.
 
-| Input                    | Comments                                               | Default |
-| ------------------------ | ------------------------------------------------------ | ------- |
-| Connection               |                                                        |         |
-| Contact ID               | Unique identifier for the entity given by Intercom     |         |
-| Role                     | The role of the contact                                |         |
-| External ID              | Unique identifier for the entity from external systems |         |
-| Email                    | Email of the contact                                   |         |
-| Phone                    | Phone of the contact                                   |         |
-| Name                     | Name of the contact                                    |         |
-| Avatar URL               | An image URL containing the avatar of a contact        |         |
-| Signed Up At             | The time specified for when a contact signed up        |         |
-| Last Seen At             | The time when the contact was last seen                |         |
-| Unsubscribed From Emails | Whether the contact is unsubscribed from emails        | false   |
+| Input                    | Comments                                                                                                   | Default |
+| ------------------------ | ---------------------------------------------------------------------------------------------------------- | ------- |
+| Connection               |                                                                                                            |         |
+| Contact ID               | Unique identifier for the entity given by Intercom                                                         |         |
+| Role                     | Whether the contact is a user (has signed up) or a lead.                                                   |         |
+| Email                    | The email address of the contact.                                                                          |         |
+| External ID              | Unique identifier for the entity from external systems                                                     |         |
+| Phone                    | The contact's phone number, including the country code.                                                    |         |
+| Name                     | Name of the contact                                                                                        |         |
+| Additional Fields        | Additional optional fields: includes Avatar URL, Signed Up At, Last Seen At, and Unsubscribed From Emails. |         |
+| Avatar URL               | An image URL containing the avatar of a contact                                                            |         |
+| Signed Up At             | The time the contact signed up. Format: Unix timestamp in seconds.                                         |         |
+| Last Seen At             | The time the contact was last seen. Format: Unix timestamp in seconds.                                     |         |
+| Unsubscribed From Emails | When true, the contact is unsubscribed from emails.                                                        | false   |
 
 ### Update Tag {#updatetag}
 
-Update an existing Tag
+Update an existing Tag.
 
-| Input      | Comments        | Default |
-| ---------- | --------------- | ------- |
-| Connection |                 |         |
-| Tag ID     | ID of the tag   |         |
-| Name       | Name of the tag |         |
+| Input      | Comments                                     | Default |
+| ---------- | -------------------------------------------- | ------- |
+| Connection |                                              |         |
+| Tag ID     | The unique identifier for the tag.           |         |
+| Name       | The tag name shown in Intercom, such as VIP. |         |

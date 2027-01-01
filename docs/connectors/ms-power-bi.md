@@ -206,7 +206,7 @@ Returns a list of reports from 'My Workspace'
 
 ### List Tables {#listtables}
 
-Returns a list of tables tables within the specified dataset from 'My Workspace'
+Returns a list of tables within the specified dataset from 'My Workspace'
 
 | Input       | Comments                                                                                                                                                                                           | Default |
 | ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
@@ -222,7 +222,7 @@ Send raw HTTP request to Microsoft Power BI
 | Input                   | Comments                                                                                                                                                                                                                 | Default         |
 | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------- |
 | Connection              |                                                                                                                                                                                                                          |                 |
-| URL                     | Input the path only (/profiles), The base URL is already included (https://api.powerbi.com/v1.0/myorg). For example, to connect to https://api.powerbi.com/v1.0/myorg/profiles, only /profiles is entered in this field. | /imports        |
+| URL                     | Input the path only (/profiles). The base URL is already included (https://api.powerbi.com/v1.0/myorg). For example, to connect to https://api.powerbi.com/v1.0/myorg/profiles, only /profiles is entered in this field. | /imports        |
 | Method                  | The HTTP method to use.                                                                                                                                                                                                  |                 |
 | Data                    | The HTTP body payload to send to the URL.                                                                                                                                                                                |                 |
 | Form Data               | The Form Data to be sent as a multipart form upload.                                                                                                                                                                     | <code>[]</code> |

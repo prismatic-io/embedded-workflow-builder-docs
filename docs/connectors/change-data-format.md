@@ -13,33 +13,33 @@ Convert data between JSON, XML, YAML, CSV, and JavaScript objects, and serialize
 
 Convert a value to a boolean
 
-| Input                                  | Comments | Default |
-| -------------------------------------- | -------- | ------- |
-| The value to be converted to a boolean |          |         |
+| Input                                  | Comments                                                                                                                                                      | Default |
+| -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
+| The value to be converted to a boolean | The value to convert. "true", "t", "yes" and "y" (any case) become true; "false", "f", "no" and "n" become false; any other value is converted by truthiness. |         |
 
 ### Convert To Integer {#converttoint}
 
 Convert a value to an int
 
-| Input                                  | Comments | Default |
-| -------------------------------------- | -------- | ------- |
-| The value to be converted to a integer |          |         |
+| Input                                  | Comments                                                                                                               | Default |
+| -------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ------- |
+| The value to be converted to a integer | The value to convert. Decimals are truncated, not rounded, and text that does not start with a number causes an error. |         |
 
 ### Convert To Number {#converttonumber}
 
 Convert a value to a number
 
-| Input                                 | Comments | Default |
-| ------------------------------------- | -------- | ------- |
-| The value to be converted to a number |          |         |
+| Input                                 | Comments                                                                                   | Default |
+| ------------------------------------- | ------------------------------------------------------------------------------------------ | ------- |
+| The value to be converted to a number | The value to convert. Empty values return 0, and text that is not numeric causes an error. |         |
 
 ### Convert To String {#converttostring}
 
 Convert a value to a string
 
-| Input                                 | Comments | Default |
-| ------------------------------------- | -------- | ------- |
-| The value to be converted to a string |          |         |
+| Input                                 | Comments                                                                                                          | Default |
+| ------------------------------------- | ----------------------------------------------------------------------------------------------------------------- | ------- |
+| The value to be converted to a string | The value to convert. null and undefined become an empty string; other values are converted to their string form. |         |
 
 ### CSV to JSON {#csvtojson}
 
@@ -48,8 +48,8 @@ Convert CSV to JSON
 | Input               | Comments                                                                                                                                                                                                       | Default |
 | ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
 | Data                | CSV data to convert to JSON                                                                                                                                                                                    |         |
-| CSV Header          | Specify if your CSV contains a header row.                                                                                                                                                                     | true    |
 | Un-Flatten CSV Keys | When enabled, keys with double-underscores will be parsed as nested objects. For example, 'person__first,person__last' will become '{ person: { first, last } }' rather than '{ person__first, person__last }' | false   |
+| CSV Header          | When true, the first row is treated as a header row and each subsequent row is returned as an object keyed by those column names. When false, each row is returned as an array of values.                      | true    |
 
 ### CSV to XML {#csvtoxml}
 
@@ -58,8 +58,8 @@ Convert CSV to XML
 | Input               | Comments                                                                                                                                                                                                       | Default |
 | ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
 | Data                | CSV data to convert to XML                                                                                                                                                                                     |         |
-| CSV Header          | Specify if your CSV contains a header row.                                                                                                                                                                     | true    |
 | Un-Flatten CSV Keys | When enabled, keys with double-underscores will be parsed as nested objects. For example, 'person__first,person__last' will become '{ person: { first, last } }' rather than '{ person__first, person__last }' | false   |
+| CSV Header          | When true, the first row is treated as a header row and each subsequent row is returned as an object keyed by those column names. When false, each row is returned as an array of values.                      | true    |
 
 ### CSV to YAML {#csvtoyaml}
 
@@ -68,16 +68,16 @@ Convert CSV to YAML
 | Input               | Comments                                                                                                                                                                                                       | Default |
 | ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
 | Data                | CSV data to convert to YAML                                                                                                                                                                                    |         |
-| CSV Header          | Specify if your CSV contains a header row.                                                                                                                                                                     | true    |
 | Un-Flatten CSV Keys | When enabled, keys with double-underscores will be parsed as nested objects. For example, 'person__first,person__last' will become '{ person: { first, last } }' rather than '{ person__first, person__last }' | false   |
+| CSV Header          | When true, the first row is treated as a header row and each subsequent row is returned as an object keyed by those column names. When false, each row is returned as an array of values.                      | true    |
 
-### Deserialize BINARY {#deserializefrombinary}
+### Deserialize Binary {#deserializefrombinary}
 
-Deserialize BINARY data
+Deserialize Binary data
 
 | Input | Comments                                                                 | Default |
 | ----- | ------------------------------------------------------------------------ | ------- |
-| Data  | BINARY text to deserialize so it can be referenced in a subsequent step. |         |
+| Data  | Binary text to deserialize so it can be referenced in a subsequent step. |         |
 
 ### Deserialize CSV {#deserializefromcsv}
 
@@ -86,8 +86,8 @@ Deserialize CSV data
 | Input               | Comments                                                                                                                                                                                                       | Default |
 | ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
 | Data                | CSV text to deserialize so it can be referenced in a subsequent step.                                                                                                                                          |         |
-| CSV Header          | Specify if your CSV contains a header row.                                                                                                                                                                     | true    |
 | Un-Flatten CSV Keys | When enabled, keys with double-underscores will be parsed as nested objects. For example, 'person__first,person__last' will become '{ person: { first, last } }' rather than '{ person__first, person__last }' | false   |
+| CSV Header          | When true, the first row is treated as a header row and each subsequent row is returned as an object keyed by those column names. When false, each row is returned as an array of values.                      | true    |
 
 ### Deserialize JSON {#deserializefromjson}
 
@@ -101,9 +101,9 @@ Deserialize JSON data
 
 Transform .jsonl data to a JavaScript array
 
-| Input      | Comments | Default |
-| ---------- | -------- | ------- |
-| JSONL Data |          |         |
+| Input      | Comments                                                                           | Default |
+| ---------- | ---------------------------------------------------------------------------------- | ------- |
+| JSONL Data | Newline-delimited JSON text with one JSON value per line. Empty lines are skipped. |         |
 
 ### Deserialize URL-encoded Form Data {#deserializeformdata}
 
@@ -117,10 +117,10 @@ Deserialize Form Data (x-www-form-urlencoded)
 
 Deserialize XML data
 
-| Input                     | Comments                                                              | Default |
-| ------------------------- | --------------------------------------------------------------------- | ------- |
-| Data                      | XML text to deserialize so it can be referenced in a subsequent step. |         |
-| Parse numbers as strings? | Interpret numbers as strings?                                         | false   |
+| Input                     | Comments                                                                                                                                   | Default |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ | ------- |
+| Data                      | XML text to deserialize so it can be referenced in a subsequent step.                                                                      |         |
+| Parse numbers as strings? | When true, numeric values in the XML (such as IDs or ZIP codes with leading zeros) are kept as strings instead of being parsed as numbers. | false   |
 
 ### Deserialize YAML {#deserializefromyaml}
 
@@ -190,9 +190,9 @@ Convert JSON to YAML
 
 Format data to be more human-readable
 
-| Input | Comments             | Default |
-| ----- | -------------------- | ------- |
-| Data  | Data to pretty print |         |
+| Input | Comments                                                                                                                                                                  | Default |
+| ----- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
+| Data  | The value to format as indented JSON. Objects and arrays from a previous step are printed with two-space indentation; a plain string is returned as a quoted JSON string. |         |
 
 ### Serialize JSON Lines (.jsonl) {#serializejsonl}
 
@@ -206,36 +206,36 @@ Serialize an array of JavaScript objects into .jsonl
 
 Serialize Form Data (x-www-form-urlencoded)
 
-| Input | Comments                                                               | Default |
-| ----- | ---------------------------------------------------------------------- | ------- |
-| Data  | Form data to deserialize so it can be referenced in a subsequent step. |         |
+| Input | Comments                                                                       | Default |
+| ----- | ------------------------------------------------------------------------------ | ------- |
+| Data  | A JSON object of key-value pairs to encode as an x-www-form-urlencoded string. |         |
 
 ### XML to CSV {#xmltocsv}
 
 Convert XML to CSV
 
-| Input                     | Comments                      | Default |
-| ------------------------- | ----------------------------- | ------- |
-| Data                      | XML data to convert to CSV    |         |
-| Parse numbers as strings? | Interpret numbers as strings? | false   |
+| Input                     | Comments                                                                                                                                   | Default |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ | ------- |
+| Data                      | XML data to convert to CSV                                                                                                                 |         |
+| Parse numbers as strings? | When true, numeric values in the XML (such as IDs or ZIP codes with leading zeros) are kept as strings instead of being parsed as numbers. | false   |
 
 ### XML to JSON {#xmltojson}
 
 Convert XML to JSON
 
-| Input                     | Comments                      | Default |
-| ------------------------- | ----------------------------- | ------- |
-| Data                      | XML data to convert to JSON   |         |
-| Parse numbers as strings? | Interpret numbers as strings? | false   |
+| Input                     | Comments                                                                                                                                   | Default |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ | ------- |
+| Data                      | XML data to convert to JSON                                                                                                                |         |
+| Parse numbers as strings? | When true, numeric values in the XML (such as IDs or ZIP codes with leading zeros) are kept as strings instead of being parsed as numbers. | false   |
 
 ### XML to YAML {#xmltoyaml}
 
 Convert XML to YAML
 
-| Input                     | Comments                      | Default |
-| ------------------------- | ----------------------------- | ------- |
-| Data                      | XML data to convert to YAML   |         |
-| Parse numbers as strings? | Interpret numbers as strings? | false   |
+| Input                     | Comments                                                                                                                                   | Default |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ | ------- |
+| Data                      | XML data to convert to YAML                                                                                                                |         |
+| Parse numbers as strings? | When true, numeric values in the XML (such as IDs or ZIP codes with leading zeros) are kept as strings instead of being parsed as numbers. | false   |
 
 ### YAML to CSV {#yamltocsv}
 

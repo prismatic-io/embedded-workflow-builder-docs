@@ -103,7 +103,7 @@ Read about how OAuth 2.0 works [here](../oauth2.md).
 
 | Input         | Comments                                                                                                                                                                                                                                                                                                                           | Default                                                                      |
 | ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
-| Token URL     | The OAuth 2.0 Token URL for Microsoft Intune. <strong>Important:</strong> Replace **<YOUR_TENANT_ID>** with the Azure AD tenant ID. Find the tenant ID in Azure Portal > Azure Active Directory > Overview.                                                                                                                        | https://login.microsoftonline.com/\*\*<YOUR_TENANT_ID>\*\*/oauth2/v2.0/token |
+| Token URL     | The OAuth 2.0 Token URL for Microsoft Intune. **Important:** Replace **<YOUR_TENANT_ID>** with the Azure AD tenant ID. Find the tenant ID in Azure Portal > Azure Active Directory > Overview.                                                                                                                                     | https://login.microsoftonline.com/\*\*<YOUR_TENANT_ID>\*\*/oauth2/v2.0/token |
 | Scopes        | The scope for Microsoft Graph API access. For client credentials flow, use https://graph.microsoft.com/.default to request all permissions configured in the app registration. [Learn more](https://learn.microsoft.com/en-us/graph/auth-v2-service)                                                                               | https://graph.microsoft.com/.default                                         |
 | Client ID     | Application (client) ID from the App Registration in the Azure Portal. Navigate to Azure Active Directory > App registrations and open the app registration to find this value. [Learn more](https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-register-app)                                                    |                                                                              |
 | Client Secret | Client secret value from the App Registration in the Azure Portal. Navigate to Azure Active Directory > App registrations, open the app registration, and go to Certificates & secrets to generate a new secret. [Learn more](https://learn.microsoft.com/en-us/entra/identity-platform/how-to-add-credentials?tabs=client-secret) |                                                                              |
@@ -112,16 +112,16 @@ Read about how OAuth 2.0 works [here](../oauth2.md).
 
 ### Resource Change {#resourcetrigger}
 
-Receive resource change notifications from Microsoft Intune. Handles URL validation challenges automatically and manages webhook subscriptions on deploy and deletion.
+Receive resource change notifications from Microsoft Intune. Handles URL validation challenges automatically and manages webhook subscriptions on deploy and deletion. Supports scheduled renewal to keep the subscription active.
 
 > **Creates webhook:** This trigger configures a webhook in Microsoft Intune when your %WORKFLOW% is enabled.
 
-| Input                | Comments                                                                                                                                                                                                                                                                                                                                                        | Default         |
-| -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------- |
-| Connection           | The Microsoft Intune connection to use.                                                                                                                                                                                                                                                                                                                         |                 |
-| Change Type          | The type of change that will trigger notifications. Select one or more change types to monitor. Users and groups accept Updated and Deleted only: a new or soft-deleted user or group arrives as Updated, and selecting Created makes Microsoft Graph reject the subscription.                                                                                  | <code>[]</code> |
-| Resource             | The Microsoft Graph resource path to monitor for changes. Of the resources this component manages, Microsoft Graph v1.0 sends change notifications for users and groups only (for example, users, users/{id}, groups or groups/{id}). [Learn more](https://learn.microsoft.com/en-us/graph/api/resources/change-notifications-api-overview?view=graph-rest-1.0) |                 |
-| Expiration Date Time | The date and time when the webhook subscription expires in UTC format (ISO 8601). The maximum duration varies by resource type. [Learn more](https://learn.microsoft.com/en-us/graph/api/resources/subscription?view=graph-rest-1.0)                                                                                                                            |                 |
+| Input                | Comments                                                                                                                                                                                                                                                                                                                                                                                                                                        | Default         |
+| -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------- |
+| Connection           | The Microsoft Intune connection to use.                                                                                                                                                                                                                                                                                                                                                                                                         |                 |
+| Change Type          | The type of change that will trigger notifications. Select one or more change types to monitor. Users and groups accept Updated and Deleted only: a new or soft-deleted user or group arrives as Updated, and selecting Created makes Microsoft Graph reject the subscription.                                                                                                                                                                  | <code>[]</code> |
+| Resource             | The Microsoft Graph resource path to monitor for changes. Of the resources this component manages, Microsoft Graph v1.0 sends change notifications for users and groups only (for example, users, users/{id}, groups or groups/{id}). [Learn more](https://learn.microsoft.com/en-us/graph/api/resources/change-notifications-api-overview?view=graph-rest-1.0)                                                                                 |                 |
+| Expiration Date Time | The date and time when the webhook subscription expires in UTC format (ISO 8601). The maximum duration varies by resource type. Set a schedule on the trigger to renew the subscription before it expires. Each scheduled renewal extends the subscription to just under the 29-day maximum for users and groups, regardless of this date. [Learn more](https://learn.microsoft.com/en-us/graph/api/resources/subscription?view=graph-rest-1.0) |                 |
 
 ## Actions
 
@@ -153,7 +153,7 @@ Assign a device compliance policy by ID.
 | Input                       | Comments                                                                                                                           | Default |
 | --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- | ------- |
 | Connection                  | The Microsoft Intune connection to use.                                                                                            |         |
-| Device Compliance Policy ID | Unique Identifier for the device to assign the compliance policy.                                                                  |         |
+| Device Compliance Policy ID | The unique identifier for the device compliance policy to assign.                                                                  |         |
 | Assignment ID               | The unique identifier for the policy assignment.                                                                                   |         |
 | Target                      | The device compliance policy assignment target type (e.g., configurationManagerCollectionAssignmentTarget, groupAssignmentTarget). |         |
 | Collection ID               | The unique identifier for the Configuration Manager target collection.                                                             |         |
@@ -356,19 +356,19 @@ Retrieve a device compliance policy setting state summary by its ID.
 
 Retrieve a device configuration by ID.
 
-| Input                   | Comments                                      | Default |
-| ----------------------- | --------------------------------------------- | ------- |
-| Connection              | The Microsoft Intune connection to use.       |         |
-| Device Configuration ID | Unique Identifier for the device to retrieve. |         |
+| Input                   | Comments                                                        | Default |
+| ----------------------- | --------------------------------------------------------------- | ------- |
+| Connection              | The Microsoft Intune connection to use.                         |         |
+| Device Configuration ID | The unique identifier for the device configuration to retrieve. |         |
 
 ### Get Directory Audit {#getdirectoyaudit}
 
 Get a specific Microsoft Entra audit log item.
 
-| Input              | Comments                                                                  | Default |
-| ------------------ | ------------------------------------------------------------------------- | ------- |
-| Connection         | The Microsoft Intune connection to use.                                   |         |
-| Microsoft Entra ID | The unique identifier for the Microsoft Entra audit log item to retrieve. |         |
+| Input        | Comments                                                                  | Default |
+| ------------ | ------------------------------------------------------------------------- | ------- |
+| Connection   | The Microsoft Intune connection to use.                                   |         |
+| Audit Log ID | The unique identifier for the Microsoft Entra audit log item to retrieve. |         |
 
 ### Get Group {#getgroup}
 
@@ -439,22 +439,22 @@ Read properties and relationships of the User object.
 
 List properties and relationships of the Detected Apps objects.
 
-| Input      | Comments                                                                                         | Default |
-| ---------- | ------------------------------------------------------------------------------------------------ | ------- |
-| Connection | The Microsoft Intune connection to use.                                                          |         |
-| Fetch All  | When true, automatically fetches all pages of results.                                           | false   |
-| Pagination | Page and page-size controls.                                                                     |         |
-| Top        | Maximum number of results to return per page.                                                    |         |
-| Skip       | Number of results to skip, counted from 0. Use with $top for manual pagination.                  |         |
-| Skip Token | Token from a previous response's @odata.nextLink to retrieve the next page of results.           |         |
-| Filters    | Optional query controls to sort and refine the results.                                          |         |
-| Filter     | OData filter expression to filter results. Supports operators like eq, ne, startswith, contains. |         |
-| Select     | Comma-separated list of properties to include in the response. Reduces payload size.             |         |
-| Expand     | Comma-separated list of relationships to expand and include in the response.                     |         |
-| Order By   | Property to sort results by. Add 'asc' or 'desc' suffix for sort direction.                      |         |
-| Count      | When true, retrieves the total count of matching resources.                                      | false   |
-| Search     | Returns results based on search criteria. Use format 'property:value' for specific searches.     |         |
-| Format     | Response format. Typically 'json' for JSON output.                                               |         |
+| Input      | Comments                                                                                                                                             | Default |
+| ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
+| Connection | The Microsoft Intune connection to use.                                                                                                              |         |
+| Fetch All  | When true, automatically fetches all pages of results.                                                                                               | false   |
+| Pagination | Page and page-size controls.                                                                                                                         |         |
+| Top        | Maximum number of results to return per page.                                                                                                        |         |
+| Skip       | Number of results to skip, counted from 0. Use with $top for manual pagination.                                                                      |         |
+| Skip Token | Token from a previous response's @odata.nextLink to retrieve the next page of results.                                                               |         |
+| Filters    | Optional query controls to sort and refine the results.                                                                                              |         |
+| Filter     | OData filter expression to filter results. Supports operators like eq, ne, startswith, contains.                                                     |         |
+| Select     | Comma-separated list of properties to include in the response. Reduces payload size.                                                                 |         |
+| Expand     | Comma-separated list of relationships to expand and include in the response.                                                                         |         |
+| Order By   | Property to sort results by. Add 'asc' or 'desc' suffix for sort direction.                                                                          |         |
+| Count      | When true, retrieves the total count of matching resources.                                                                                          | false   |
+| Search     | Returns results based on search criteria. Each clause is "property:value" enclosed in double quotes; join clauses with AND or OR outside the quotes. |         |
+| Format     | Response format. Typically 'json' for JSON output.                                                                                                   |         |
 
 ### List Device Compliance Policies {#listdevicecompliancepolicies}
 
@@ -499,140 +499,140 @@ Retrieve a list of directory audits.
 
 Retrieve a list of domain objects.
 
-| Input      | Comments                                                                                         | Default |
-| ---------- | ------------------------------------------------------------------------------------------------ | ------- |
-| Connection | The Microsoft Intune connection to use.                                                          |         |
-| Pagination | Page and page-size controls.                                                                     |         |
-| Top        | Maximum number of results to return per page.                                                    |         |
-| Skip       | Number of results to skip, counted from 0. Use with $top for manual pagination.                  |         |
-| Skip Token | Token from a previous response's @odata.nextLink to retrieve the next page of results.           |         |
-| Filters    | Optional query controls to sort and refine the results.                                          |         |
-| Filter     | OData filter expression to filter results. Supports operators like eq, ne, startswith, contains. |         |
-| Select     | Comma-separated list of properties to include in the response. Reduces payload size.             |         |
-| Expand     | Comma-separated list of relationships to expand and include in the response.                     |         |
-| Order By   | Property to sort results by. Add 'asc' or 'desc' suffix for sort direction.                      |         |
-| Count      | When true, retrieves the total count of matching resources.                                      | false   |
-| Search     | Returns results based on search criteria. Use format 'property:value' for specific searches.     |         |
-| Format     | Response format. Typically 'json' for JSON output.                                               |         |
+| Input      | Comments                                                                                                                                             | Default |
+| ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
+| Connection | The Microsoft Intune connection to use.                                                                                                              |         |
+| Pagination | Page and page-size controls.                                                                                                                         |         |
+| Top        | Maximum number of results to return per page.                                                                                                        |         |
+| Skip       | Number of results to skip, counted from 0. Use with $top for manual pagination.                                                                      |         |
+| Skip Token | Token from a previous response's @odata.nextLink to retrieve the next page of results.                                                               |         |
+| Filters    | Optional query controls to sort and refine the results.                                                                                              |         |
+| Filter     | OData filter expression to filter results. Supports operators like eq, ne, startswith, contains.                                                     |         |
+| Select     | Comma-separated list of properties to include in the response. Reduces payload size.                                                                 |         |
+| Expand     | Comma-separated list of relationships to expand and include in the response.                                                                         |         |
+| Order By   | Property to sort results by. Add 'asc' or 'desc' suffix for sort direction.                                                                          |         |
+| Count      | When true, retrieves the total count of matching resources.                                                                                          | false   |
+| Search     | Returns results based on search criteria. Each clause is "property:value" enclosed in double quotes; join clauses with AND or OR outside the quotes. |         |
+| Format     | Response format. Typically 'json' for JSON output.                                                                                                   |         |
 
 ### List Group Members {#listmembersfromgroup}
 
 List all members of a security or Microsoft 365 group.
 
-| Input      | Comments                                                                                         | Default |
-| ---------- | ------------------------------------------------------------------------------------------------ | ------- |
-| Connection | The Microsoft Intune connection to use.                                                          |         |
-| Group ID   | The unique identifier of a MS365 or Security group.                                              |         |
-| Fetch All  | When true, automatically fetches all pages of results.                                           | false   |
-| Top        | Maximum number of results to return per page.                                                    |         |
-| Filters    | Optional query controls to sort and refine the results.                                          |         |
-| Filter     | OData filter expression to filter results. Supports operators like eq, ne, startswith, contains. |         |
-| Count      | When true, retrieves the total count of matching resources.                                      | false   |
-| Select     | Comma-separated list of properties to include in the response. Reduces payload size.             |         |
-| Search     | Returns results based on search criteria. Use format 'property:value' for specific searches.     |         |
-| Expand     | Comma-separated list of relationships to expand and include in the response.                     |         |
+| Input      | Comments                                                                                                                                             | Default |
+| ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
+| Connection | The Microsoft Intune connection to use.                                                                                                              |         |
+| Group ID   | The unique identifier of a MS365 or Security group.                                                                                                  |         |
+| Fetch All  | When true, automatically fetches all pages of results.                                                                                               | false   |
+| Top        | Maximum number of results to return per page.                                                                                                        |         |
+| Filters    | Optional query controls to sort and refine the results.                                                                                              |         |
+| Filter     | OData filter expression to filter results. Supports operators like eq, ne, startswith, contains.                                                     |         |
+| Count      | When true, retrieves the total count of matching resources.                                                                                          | false   |
+| Select     | Comma-separated list of properties to include in the response. Reduces payload size.                                                                 |         |
+| Search     | Returns results based on search criteria. Each clause is "property:value" enclosed in double quotes; join clauses with AND or OR outside the quotes. |         |
+| Expand     | Comma-separated list of relationships to expand and include in the response.                                                                         |         |
 
 ### List Groups {#listgroups}
 
 List all groups.
 
-| Input      | Comments                                                                                         | Default |
-| ---------- | ------------------------------------------------------------------------------------------------ | ------- |
-| Connection | The Microsoft Intune connection to use.                                                          |         |
-| Fetch All  | When true, automatically fetches all pages of results.                                           | false   |
-| Top        | Maximum number of results to return per page.                                                    |         |
-| Filters    | Optional query controls to sort and refine the results.                                          |         |
-| Count      | When true, retrieves the total count of matching resources.                                      | false   |
-| Expand     | Comma-separated list of relationships to expand and include in the response.                     |         |
-| Filter     | OData filter expression to filter results. Supports operators like eq, ne, startswith, contains. |         |
-| Order By   | Property to sort results by. Add 'asc' or 'desc' suffix for sort direction.                      |         |
-| Search     | Returns results based on search criteria. Use format 'property:value' for specific searches.     |         |
-| Select     | Comma-separated list of properties to include in the response. Reduces payload size.             |         |
+| Input      | Comments                                                                                                                                             | Default |
+| ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
+| Connection | The Microsoft Intune connection to use.                                                                                                              |         |
+| Fetch All  | When true, automatically fetches all pages of results.                                                                                               | false   |
+| Top        | Maximum number of results to return per page.                                                                                                        |         |
+| Filters    | Optional query controls to sort and refine the results.                                                                                              |         |
+| Count      | When true, retrieves the total count of matching resources.                                                                                          | false   |
+| Expand     | Comma-separated list of relationships to expand and include in the response.                                                                         |         |
+| Filter     | OData filter expression to filter results. Supports operators like eq, ne, startswith, contains.                                                     |         |
+| Order By   | Property to sort results by. Add 'asc' or 'desc' suffix for sort direction.                                                                          |         |
+| Search     | Returns results based on search criteria. Each clause is "property:value" enclosed in double quotes; join clauses with AND or OR outside the quotes. |         |
+| Select     | Comma-separated list of properties to include in the response. Reduces payload size.                                                                 |         |
 
 ### List Managed Apps {#listmanagedapps}
 
 List all managed apps in Intune.
 
-| Input      | Comments                                                                                         | Default                                                                                                                                      |
-| ---------- | ------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| Connection | The Microsoft Intune connection to use.                                                          |                                                                                                                                              |
-| Fetch All  | When true, automatically fetches all pages of results.                                           | false                                                                                                                                        |
-| Pagination | Page and page-size controls.                                                                     |                                                                                                                                              |
-| Top        | Maximum number of results to return per page.                                                    |                                                                                                                                              |
-| Skip       | Number of results to skip, counted from 0. Use with $top for manual pagination.                  |                                                                                                                                              |
-| Skip Token | Token from a previous response's @odata.nextLink to retrieve the next page of results.           |                                                                                                                                              |
-| Filters    | Optional query controls to sort and refine the results.                                          |                                                                                                                                              |
-| Filter     | OData filter expression to filter results. Supports operators like eq, ne, startswith, contains. | (microsoft.graph.managedApp/appAvailability eq null or microsoft.graph.managedApp/appAvailability eq 'lineOfBusiness' or isAssigned eq true) |
-| Select     | Comma-separated list of properties to include in the response. Reduces payload size.             |                                                                                                                                              |
-| Expand     | Comma-separated list of relationships to expand and include in the response.                     |                                                                                                                                              |
-| Order By   | Property to sort results by. Add 'asc' or 'desc' suffix for sort direction.                      |                                                                                                                                              |
-| Count      | When true, retrieves the total count of matching resources.                                      | false                                                                                                                                        |
-| Search     | Returns results based on search criteria. Use format 'property:value' for specific searches.     |                                                                                                                                              |
-| Format     | Response format. Typically 'json' for JSON output.                                               |                                                                                                                                              |
+| Input      | Comments                                                                                                                                             | Default                                                                                                                                      |
+| ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| Connection | The Microsoft Intune connection to use.                                                                                                              |                                                                                                                                              |
+| Fetch All  | When true, automatically fetches all pages of results.                                                                                               | false                                                                                                                                        |
+| Pagination | Page and page-size controls.                                                                                                                         |                                                                                                                                              |
+| Top        | Maximum number of results to return per page.                                                                                                        |                                                                                                                                              |
+| Skip       | Number of results to skip, counted from 0. Use with $top for manual pagination.                                                                      |                                                                                                                                              |
+| Skip Token | Token from a previous response's @odata.nextLink to retrieve the next page of results.                                                               |                                                                                                                                              |
+| Filters    | Optional query controls to sort and refine the results.                                                                                              |                                                                                                                                              |
+| Filter     | OData filter expression to filter results. Supports operators like eq, ne, startswith, contains.                                                     | (microsoft.graph.managedApp/appAvailability eq null or microsoft.graph.managedApp/appAvailability eq 'lineOfBusiness' or isAssigned eq true) |
+| Select     | Comma-separated list of properties to include in the response. Reduces payload size.                                                                 |                                                                                                                                              |
+| Expand     | Comma-separated list of relationships to expand and include in the response.                                                                         |                                                                                                                                              |
+| Order By   | Property to sort results by. Add 'asc' or 'desc' suffix for sort direction.                                                                          |                                                                                                                                              |
+| Count      | When true, retrieves the total count of matching resources.                                                                                          | false                                                                                                                                        |
+| Search     | Returns results based on search criteria. Each clause is "property:value" enclosed in double quotes; join clauses with AND or OR outside the quotes. |                                                                                                                                              |
+| Format     | Response format. Typically 'json' for JSON output.                                                                                                   |                                                                                                                                              |
 
 ### List Managed Devices {#listmanageddevices}
 
 List properties and relationships of the Managed Device objects.
 
-| Input      | Comments                                                                                         | Default |
-| ---------- | ------------------------------------------------------------------------------------------------ | ------- |
-| Connection | The Microsoft Intune connection to use.                                                          |         |
-| Fetch All  | When true, automatically fetches all pages of results.                                           | false   |
-| Pagination | Page and page-size controls.                                                                     |         |
-| Top        | Maximum number of results to return per page.                                                    |         |
-| Skip       | Number of results to skip, counted from 0. Use with $top for manual pagination.                  |         |
-| Skip Token | Token from a previous response's @odata.nextLink to retrieve the next page of results.           |         |
-| Filters    | Optional query controls to sort and refine the results.                                          |         |
-| Filter     | OData filter expression to filter results. Supports operators like eq, ne, startswith, contains. |         |
-| Select     | Comma-separated list of properties to include in the response. Reduces payload size.             |         |
-| Expand     | Comma-separated list of relationships to expand and include in the response.                     |         |
-| Order By   | Property to sort results by. Add 'asc' or 'desc' suffix for sort direction.                      |         |
-| Count      | When true, retrieves the total count of matching resources.                                      | false   |
-| Search     | Returns results based on search criteria. Use format 'property:value' for specific searches.     |         |
-| Format     | Response format. Typically 'json' for JSON output.                                               |         |
+| Input      | Comments                                                                                                                                             | Default |
+| ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
+| Connection | The Microsoft Intune connection to use.                                                                                                              |         |
+| Fetch All  | When true, automatically fetches all pages of results.                                                                                               | false   |
+| Pagination | Page and page-size controls.                                                                                                                         |         |
+| Top        | Maximum number of results to return per page.                                                                                                        |         |
+| Skip       | Number of results to skip, counted from 0. Use with $top for manual pagination.                                                                      |         |
+| Skip Token | Token from a previous response's @odata.nextLink to retrieve the next page of results.                                                               |         |
+| Filters    | Optional query controls to sort and refine the results.                                                                                              |         |
+| Filter     | OData filter expression to filter results. Supports operators like eq, ne, startswith, contains.                                                     |         |
+| Select     | Comma-separated list of properties to include in the response. Reduces payload size.                                                                 |         |
+| Expand     | Comma-separated list of relationships to expand and include in the response.                                                                         |         |
+| Order By   | Property to sort results by. Add 'asc' or 'desc' suffix for sort direction.                                                                          |         |
+| Count      | When true, retrieves the total count of matching resources.                                                                                          | false   |
+| Search     | Returns results based on search criteria. Each clause is "property:value" enclosed in double quotes; join clauses with AND or OR outside the quotes. |         |
+| Format     | Response format. Typically 'json' for JSON output.                                                                                                   |         |
 
 ### List Mobile App Assignments {#listmobileappassignments}
 
 List all assignments for a mobile app.
 
-| Input         | Comments                                                                                         | Default |
-| ------------- | ------------------------------------------------------------------------------------------------ | ------- |
-| Connection    | The Microsoft Intune connection to use.                                                          |         |
-| Mobile App ID | Unique identifier for the mobile app (UUID format).                                              |         |
-| Fetch All     | When true, automatically fetches all pages of results.                                           | false   |
-| Pagination    | Page and page-size controls.                                                                     |         |
-| Top           | Maximum number of results to return per page.                                                    |         |
-| Skip          | Number of results to skip, counted from 0. Use with $top for manual pagination.                  |         |
-| Skip Token    | Token from a previous response's @odata.nextLink to retrieve the next page of results.           |         |
-| Filters       | Optional query controls to sort and refine the results.                                          |         |
-| Filter        | OData filter expression to filter results. Supports operators like eq, ne, startswith, contains. |         |
-| Select        | Comma-separated list of properties to include in the response. Reduces payload size.             |         |
-| Expand        | Comma-separated list of relationships to expand and include in the response.                     |         |
-| Order By      | Property to sort results by. Add 'asc' or 'desc' suffix for sort direction.                      |         |
-| Count         | When true, retrieves the total count of matching resources.                                      | false   |
-| Search        | Returns results based on search criteria. Use format 'property:value' for specific searches.     |         |
-| Format        | Response format. Typically 'json' for JSON output.                                               |         |
+| Input         | Comments                                                                                                                                             | Default |
+| ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
+| Connection    | The Microsoft Intune connection to use.                                                                                                              |         |
+| Mobile App ID | Unique identifier for the mobile app (UUID format).                                                                                                  |         |
+| Fetch All     | When true, automatically fetches all pages of results.                                                                                               | false   |
+| Pagination    | Page and page-size controls.                                                                                                                         |         |
+| Top           | Maximum number of results to return per page.                                                                                                        |         |
+| Skip          | Number of results to skip, counted from 0. Use with $top for manual pagination.                                                                      |         |
+| Skip Token    | Token from a previous response's @odata.nextLink to retrieve the next page of results.                                                               |         |
+| Filters       | Optional query controls to sort and refine the results.                                                                                              |         |
+| Filter        | OData filter expression to filter results. Supports operators like eq, ne, startswith, contains.                                                     |         |
+| Select        | Comma-separated list of properties to include in the response. Reduces payload size.                                                                 |         |
+| Expand        | Comma-separated list of relationships to expand and include in the response.                                                                         |         |
+| Order By      | Property to sort results by. Add 'asc' or 'desc' suffix for sort direction.                                                                          |         |
+| Count         | When true, retrieves the total count of matching resources.                                                                                          | false   |
+| Search        | Returns results based on search criteria. Each clause is "property:value" enclosed in double quotes; join clauses with AND or OR outside the quotes. |         |
+| Format        | Response format. Typically 'json' for JSON output.                                                                                                   |         |
 
 ### List Mobile Apps {#listmobileapps}
 
 Retrieve a list of mobile apps.
 
-| Input      | Comments                                                                                         | Default |
-| ---------- | ------------------------------------------------------------------------------------------------ | ------- |
-| Connection | The Microsoft Intune connection to use.                                                          |         |
-| Fetch All  | When true, automatically fetches all pages of results.                                           | false   |
-| Pagination | Page and page-size controls.                                                                     |         |
-| Top        | Maximum number of results to return per page.                                                    |         |
-| Skip       | Number of results to skip, counted from 0. Use with $top for manual pagination.                  |         |
-| Skip Token | Token from a previous response's @odata.nextLink to retrieve the next page of results.           |         |
-| Filters    | Optional query controls to sort and refine the results.                                          |         |
-| Filter     | OData filter expression to filter results. Supports operators like eq, ne, startswith, contains. |         |
-| Select     | Comma-separated list of properties to include in the response. Reduces payload size.             |         |
-| Expand     | Comma-separated list of relationships to expand and include in the response.                     |         |
-| Order By   | Property to sort results by. Add 'asc' or 'desc' suffix for sort direction.                      |         |
-| Count      | When true, retrieves the total count of matching resources.                                      | false   |
-| Search     | Returns results based on search criteria. Use format 'property:value' for specific searches.     |         |
-| Format     | Response format. Typically 'json' for JSON output.                                               |         |
+| Input      | Comments                                                                                                                                             | Default |
+| ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
+| Connection | The Microsoft Intune connection to use.                                                                                                              |         |
+| Fetch All  | When true, automatically fetches all pages of results.                                                                                               | false   |
+| Pagination | Page and page-size controls.                                                                                                                         |         |
+| Top        | Maximum number of results to return per page.                                                                                                        |         |
+| Skip       | Number of results to skip, counted from 0. Use with $top for manual pagination.                                                                      |         |
+| Skip Token | Token from a previous response's @odata.nextLink to retrieve the next page of results.                                                               |         |
+| Filters    | Optional query controls to sort and refine the results.                                                                                              |         |
+| Filter     | OData filter expression to filter results. Supports operators like eq, ne, startswith, contains.                                                     |         |
+| Select     | Comma-separated list of properties to include in the response. Reduces payload size.                                                                 |         |
+| Expand     | Comma-separated list of relationships to expand and include in the response.                                                                         |         |
+| Order By   | Property to sort results by. Add 'asc' or 'desc' suffix for sort direction.                                                                          |         |
+| Count      | When true, retrieves the total count of matching resources.                                                                                          | false   |
+| Search     | Returns results based on search criteria. Each clause is "property:value" enclosed in double quotes; join clauses with AND or OR outside the quotes. |         |
+| Format     | Response format. Typically 'json' for JSON output.                                                                                                   |         |
 
 ### List Software Update Status Summary {#listsoftwareupdatestatussummary}
 
@@ -646,7 +646,7 @@ List the status summary of a software update.
 | Filters    | Optional query controls to sort and refine the results.                                                                                                                      |         |
 | Select     | Comma-separated list of properties to include in the response. Reduces payload size.                                                                                         |         |
 | Expand     | Comma-separated list of relationships to expand and include in the response.                                                                                                 |         |
-| Search     | Returns results based on search criteria. Use format 'property:value' for specific searches.                                                                                 |         |
+| Search     | Returns results based on search criteria. Each clause is "property:value" enclosed in double quotes; join clauses with AND or OR outside the quotes.                         |         |
 | Format     | Response format. Typically 'json' for JSON output.                                                                                                                           |         |
 
 ### List Subscriptions {#listsubscriptions}
@@ -663,22 +663,22 @@ List all Subscriptions.
 
 Retrieve a list of user objects.
 
-| Input      | Comments                                                                                         | Default |
-| ---------- | ------------------------------------------------------------------------------------------------ | ------- |
-| Connection | The Microsoft Intune connection to use.                                                          |         |
-| Fetch All  | When true, automatically fetches all pages of results.                                           | false   |
-| Pagination | Page and page-size controls.                                                                     |         |
-| Top        | Maximum number of results to return per page.                                                    |         |
-| Skip       | Number of results to skip, counted from 0. Use with $top for manual pagination.                  |         |
-| Skip Token | Token from a previous response's @odata.nextLink to retrieve the next page of results.           |         |
-| Filters    | Optional query controls to sort and refine the results.                                          |         |
-| Filter     | OData filter expression to filter results. Supports operators like eq, ne, startswith, contains. |         |
-| Select     | Comma-separated list of properties to include in the response. Reduces payload size.             |         |
-| Expand     | Comma-separated list of relationships to expand and include in the response.                     |         |
-| Order By   | Property to sort results by. Add 'asc' or 'desc' suffix for sort direction.                      |         |
-| Count      | When true, retrieves the total count of matching resources.                                      | false   |
-| Search     | Returns results based on search criteria. Use format 'property:value' for specific searches.     |         |
-| Format     | Response format. Typically 'json' for JSON output.                                               |         |
+| Input      | Comments                                                                                                                                             | Default |
+| ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
+| Connection | The Microsoft Intune connection to use.                                                                                                              |         |
+| Fetch All  | When true, automatically fetches all pages of results.                                                                                               | false   |
+| Pagination | Page and page-size controls.                                                                                                                         |         |
+| Top        | Maximum number of results to return per page.                                                                                                        |         |
+| Skip       | Number of results to skip, counted from 0. Use with $top for manual pagination.                                                                      |         |
+| Skip Token | Token from a previous response's @odata.nextLink to retrieve the next page of results.                                                               |         |
+| Filters    | Optional query controls to sort and refine the results.                                                                                              |         |
+| Filter     | OData filter expression to filter results. Supports operators like eq, ne, startswith, contains.                                                     |         |
+| Select     | Comma-separated list of properties to include in the response. Reduces payload size.                                                                 |         |
+| Expand     | Comma-separated list of relationships to expand and include in the response.                                                                         |         |
+| Order By   | Property to sort results by. Add 'asc' or 'desc' suffix for sort direction.                                                                          |         |
+| Count      | When true, retrieves the total count of matching resources.                                                                                          | false   |
+| Search     | Returns results based on search criteria. Each clause is "property:value" enclosed in double quotes; join clauses with AND or OR outside the quotes. |         |
+| Format     | Response format. Typically 'json' for JSON output.                                                                                                   |         |
 
 ### Raw Request {#rawrequest}
 
@@ -688,7 +688,7 @@ Send raw HTTP request to Microsoft Intune API.
 | ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------- |
 | Connection              | The Microsoft Intune connection to use.                                                                                                                                                                                                                                                                                 |                 |
 | API Version             | The version of the API to use.                                                                                                                                                                                                                                                                                          |                 |
-| URL                     | Input the path only (/deviceManagement/detectedApps), The base URL is already included (https://graph.microsoft.com/v1.0). For example, to connect to https://graph.microsoft.com/v1.0/deviceManagement/detectedApps, only /deviceManagement/detectedApps is entered in this field. e.g. /deviceManagement/detectedApps |                 |
+| URL                     | Input the path only (/deviceManagement/detectedApps). The base URL is already included (https://graph.microsoft.com/v1.0). For example, to connect to https://graph.microsoft.com/v1.0/deviceManagement/detectedApps, only /deviceManagement/detectedApps is entered in this field. e.g. /deviceManagement/detectedApps |                 |
 | Method                  | The HTTP method to use.                                                                                                                                                                                                                                                                                                 |                 |
 | Data                    | The HTTP body payload to send to the URL.                                                                                                                                                                                                                                                                               |                 |
 | Form Data               | The Form Data to be sent as a multipart form upload.                                                                                                                                                                                                                                                                    | <code>[]</code> |
@@ -748,17 +748,17 @@ Update an App object.
 | Connection                   | The Microsoft Intune connection to use.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |         |
 | Mobile App ID                | The ID of the app to update.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |         |
 | OData App Type               | The type of app to update. This depends on the platform of the app. Check the Microsoft Graph API documentation for the correct type. Documentation for an Office Suite app can be found [here](https://learn.microsoft.com/en-us/graph/api/intune-apps-officesuiteapp-update?view=graph-rest-beta).                                                                                                                                                                                                                                   |         |
-| Is Featured                  | Update whether the app is featured. Featured apps are displayed prominently in the Company Portal.​                                                                                                                                                                                                                                                                                                                                                                                                                                    | false   |
+| Is Featured                  | Update whether the app is featured. Featured apps are displayed prominently in the Company Portal.                                                                                                                                                                                                                                                                                                                                                                                                                                     | false   |
 | Display Name                 | Update the name for the app. This name will be visible in the Intune apps list and to users in the Company Portal.                                                                                                                                                                                                                                                                                                                                                                                                                     |         |
 | Description                  | Update the description to help device users understand what the app is and what they can do in the app. This description will be visible to them in Company Portal.                                                                                                                                                                                                                                                                                                                                                                    |         |
 | Additional Fields            | Additional optional fields: includes Publisher, Icon Image Type, Icon Image Data, Privacy Information URL, Information URL, Owner, Developer, Notes, and Specific Platform Properties.                                                                                                                                                                                                                                                                                                                                                 |         |
 | Publisher                    | Update the name of the developer or company that distributes the app. This information will be visible to users in Company Portal.                                                                                                                                                                                                                                                                                                                                                                                                     |         |
 | Icon Image Type              | Update the type of the Icon image. This field is required if the Icon Image Data is provided.                                                                                                                                                                                                                                                                                                                                                                                                                                          |         |
 | Icon Image Data              | Update the base64 encoded image data for the Icon image. This field is required if the Icon Image Type is provided.                                                                                                                                                                                                                                                                                                                                                                                                                    |         |
-| Privacy Information URL      | Update the URL that links to the privacy information for the app. The privacy information URL will be visible to users in Company Portal.​                                                                                                                                                                                                                                                                                                                                                                                             |         |
-| Information URL              | Update the URL that links to more information about the app. This URL will be visible to users in Company Portal.​                                                                                                                                                                                                                                                                                                                                                                                                                     |         |
+| Privacy Information URL      | Update the URL that links to the privacy information for the app. The privacy information URL will be visible to users in Company Portal.                                                                                                                                                                                                                                                                                                                                                                                              |         |
+| Information URL              | Update the URL that links to more information about the app. This URL will be visible to users in Company Portal.                                                                                                                                                                                                                                                                                                                                                                                                                      |         |
 | Owner                        | Update the name of the person or company that owns the app. This information will be visible to people signed into the admin center.​                                                                                                                                                                                                                                                                                                                                                                                                  |         |
-| Developer                    | Update the developer of the app. This information will be visible to users in Company Portal.​                                                                                                                                                                                                                                                                                                                                                                                                                                         |         |
+| Developer                    | Update the developer of the app. This information will be visible to users in Company Portal.                                                                                                                                                                                                                                                                                                                                                                                                                                          |         |
 | Notes                        | Update any notes about the app. This information will be visible to people signed into the admin center.​                                                                                                                                                                                                                                                                                                                                                                                                                              |         |
 | Specific Platform Properties | The specific properties for the app to be updated, generic properties like '@odata.type', 'displayName', 'description', etc. are already covered by the other inputs. This input should be a JSON object with the specific properties for the app to be updated. Check the Microsoft Graph API documentation for the correct properties for the app type being updated. Documentation for an Office Suite app can be found [here](https://learn.microsoft.com/en-us/graph/api/intune-apps-officesuiteapp-update?view=graph-rest-beta). |         |
 

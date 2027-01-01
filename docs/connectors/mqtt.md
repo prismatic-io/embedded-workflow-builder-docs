@@ -48,7 +48,7 @@ An MQTT broker connection requires a host, protocol, and optionally authenticati
 
 ### Publish Message {#publish}
 
-Publish a message to a MQTT topic.
+Publish a message to an MQTT topic.
 
 | Input      | Comments                                               | Default |
 | ---------- | ------------------------------------------------------ | ------- |

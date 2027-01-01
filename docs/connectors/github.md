@@ -141,7 +141,7 @@ Create a reference.
 | Connection      |                                                                                                                           |         |
 | Owner           | The account owner of the repository. For example, in https://github.com/octocat/Hello-World, the owner is 'octocat'.      |         |
 | Repository Name | The name of the repository. For example, in https://github.com/octocat/Hello-World, the repository name is 'Hello-World'. |         |
-| Ref             | The name of the fully qualified reference (ie: "refs/heads/master")                                                       |         |
+| Ref             | The name of the fully qualified reference (e.g., "refs/heads/master")                                                     |         |
 | Sha             | The SHA1 value for this reference                                                                                         |         |
 
 ### Create Repository Webhook {#reposcreatewebhook}
@@ -331,7 +331,7 @@ Send raw HTTP request to GitHub.
 | Input                   | Comments                                                                                                                                                                                         | Default         |
 | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------- |
 | Connection              |                                                                                                                                                                                                  |                 |
-| URL                     | Input the path only (/octocat), The base URL is already included (https://api.github.com). For example, to connect to https://api.github.com/octocat, only /octocat is entered in this field.    |                 |
+| URL                     | Input the path only (/octocat). The base URL is already included (https://api.github.com). For example, to connect to https://api.github.com/octocat, only /octocat is entered in this field.    |                 |
 | Method                  | The HTTP method to use.                                                                                                                                                                          |                 |
 | Data                    | The HTTP body payload to send to the URL.                                                                                                                                                        |                 |
 | Form Data               | The Form Data to be sent as a multipart form upload.                                                                                                                                             | <code>[]</code> |

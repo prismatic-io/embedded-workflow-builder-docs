@@ -163,27 +163,27 @@ Read about how OAuth 2.0 works [here](../oauth2.md).
 
 ### Group Changes {#grouptrigger}
 
-Receive group change notifications from Microsoft Entra ID. Automatically creates and manages a webhook subscription for groups when the instance is deployed, and removes the subscription when the instance is deleted.
+Receive group change notifications from Microsoft Entra ID. Automatically creates and manages a webhook subscription for groups when the instance is deployed, and removes the subscription when the instance is deleted. Supports scheduled renewal to keep the subscription active.
 
 > **Creates webhook:** This trigger configures a webhook in Microsoft Entra ID when your %WORKFLOW% is enabled.
 
-| Input                | Comments                                                                                                                                                                                                          | Default         |
-| -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------- |
-| Connection           | The Microsoft Entra ID connection to use.                                                                                                                                                                         |                 |
-| Change Type          | The type of change on the subscribed resource that triggers a notification. 'Created / Updated / Soft Deleted' covers created, updated, and soft-deleted events. 'Permanently Deleted' covers permanent deletion. | <code>[]</code> |
-| Expiration Date Time | The date and time when the trigger subscription expires. If not specified, the subscription defaults to 29 days from the current date and time. This trigger must be reactivated after expiration.                |                 |
+| Input                | Comments                                                                                                                                                                                                                                                                                                                                                                                     | Default         |
+| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------- |
+| Connection           | The Microsoft Entra ID connection to use.                                                                                                                                                                                                                                                                                                                                                    |                 |
+| Change Type          | The type of change on the subscribed resource that triggers a notification. 'Created / Updated / Soft Deleted' covers created, updated, and soft-deleted events. 'Permanently Deleted' covers permanent deletion.                                                                                                                                                                            | <code>[]</code> |
+| Expiration Date Time | The date and time when the trigger subscription expires. If not specified, the subscription defaults to 29 days from the current date and time. Set a schedule on the trigger to renew the subscription before it expires. Each scheduled renewal extends the subscription to just under the 29-day maximum, regardless of this date. Format: ISO 8601 (e.g., 2016-11-20T18:23:45.9356913Z). |                 |
 
 ### User Changes {#usertrigger}
 
-Receive user change notifications from Microsoft Entra ID. Automatically creates and manages a webhook subscription for users when the instance is deployed, and removes the subscription when the instance is deleted.
+Receive user change notifications from Microsoft Entra ID. Automatically creates and manages a webhook subscription for users when the instance is deployed, and removes the subscription when the instance is deleted. Supports scheduled renewal to keep the subscription active.
 
 > **Creates webhook:** This trigger configures a webhook in Microsoft Entra ID when your %WORKFLOW% is enabled.
 
-| Input                | Comments                                                                                                                                                                                                          | Default         |
-| -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------- |
-| Connection           | The Microsoft Entra ID connection to use.                                                                                                                                                                         |                 |
-| Change Type          | The type of change on the subscribed resource that triggers a notification. 'Created / Updated / Soft Deleted' covers created, updated, and soft-deleted events. 'Permanently Deleted' covers permanent deletion. | <code>[]</code> |
-| Expiration Date Time | The date and time when the trigger subscription expires. If not specified, the subscription defaults to 29 days from the current date and time. This trigger must be reactivated after expiration.                |                 |
+| Input                | Comments                                                                                                                                                                                                                                                                                                                                                                                     | Default         |
+| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------- |
+| Connection           | The Microsoft Entra ID connection to use.                                                                                                                                                                                                                                                                                                                                                    |                 |
+| Change Type          | The type of change on the subscribed resource that triggers a notification. 'Created / Updated / Soft Deleted' covers created, updated, and soft-deleted events. 'Permanently Deleted' covers permanent deletion.                                                                                                                                                                            | <code>[]</code> |
+| Expiration Date Time | The date and time when the trigger subscription expires. If not specified, the subscription defaults to 29 days from the current date and time. Set a schedule on the trigger to renew the subscription before it expires. Each scheduled renewal extends the subscription to just under the 29-day maximum, regardless of this date. Format: ISO 8601 (e.g., 2016-11-20T18:23:45.9356913Z). |                 |
 
 ### Webhook {#webhook}
 
@@ -410,10 +410,10 @@ List group objects and their properties.
 
 Retrieves a list of active subscriptions.
 
-| Input      | Comments                                                     | Default |
-| ---------- | ------------------------------------------------------------ | ------- |
-| Connection | The Microsoft Entra ID connection to use.                    |         |
-| Fetch All  | When true, automatically fetches all pages of subscriptions. | false   |
+| Input      | Comments                                                                | Default |
+| ---------- | ----------------------------------------------------------------------- | ------- |
+| Connection | The Microsoft Entra ID connection to use.                               |         |
+| Fetch All  | When true, automatically fetches all pages of results using pagination. | false   |
 
 ### List Users {#listusers}
 
@@ -440,7 +440,7 @@ Send raw HTTP request to Microsoft Entra ID.
 | Input                   | Comments                                                                                                                                                                                                    | Default         |
 | ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------- |
 | Connection              | The Microsoft Entra ID connection to use.                                                                                                                                                                   |                 |
-| URL                     | Input the path only (/users), The base URL is already included (https://graph.microsoft.com/v1.0). For example, to connect to https://graph.microsoft.com/v1.0/users, only /users is entered in this field. |                 |
+| URL                     | Input the path only (/users). The base URL is already included (https://graph.microsoft.com/v1.0). For example, to connect to https://graph.microsoft.com/v1.0/users, only /users is entered in this field. |                 |
 | Method                  | The HTTP method to use.                                                                                                                                                                                     |                 |
 | Data                    | The HTTP body payload to send to the URL.                                                                                                                                                                   |                 |
 | Form Data               | The Form Data to be sent as a multipart form upload.                                                                                                                                                        | <code>[]</code> |

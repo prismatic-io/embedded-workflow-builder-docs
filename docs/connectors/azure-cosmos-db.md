@@ -43,13 +43,13 @@ Use these values to configure the component connection.
 
 Create a new collection in a database
 
-| Input              | Comments                                                                                                                                                    | Default |
-| ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
-| Connection         | Azure Cosmos DB connection configured with endpoint URL and access key.                                                                                     |         |
-| Database ID        | The ID of the database.                                                                                                                                     |         |
-| Collection ID      | The ID of the collection.                                                                                                                                   |         |
-| Partition Key Path | The path used as the partition key when creating the collection, e.g., `/category`.                                                                         |         |
-| Throughput (RU/s)  | The provisioned throughput for the collection in Request Units per second. <strong>Note:</strong> Serverless collections do not support setting throughput. |         |
+| Input              | Comments                                                                                                                                       | Default |
+| ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
+| Connection         | Azure Cosmos DB connection configured with endpoint URL and access key.                                                                        |         |
+| Database ID        | The ID of the database.                                                                                                                        |         |
+| Collection ID      | The ID of the collection.                                                                                                                      |         |
+| Partition Key Path | The path used as the partition key when creating the collection, e.g., `/category`.                                                            |         |
+| Throughput (RU/s)  | The provisioned throughput for the collection in Request Units per second. **Note:** Serverless collections do not support setting throughput. |         |
 
 ### Create Database {#createdatabase}
 

@@ -10,7 +10,7 @@ description: Retrieve Yoti Sign identity verification session results and media,
 Use the Yoti Sign component to send, sign, track, and manage the signature process.
 
 API Documentation:
-[Yoti eSignatures](https://developers.yoti.com/eSignatures/overview),
+[Yoti eSignatures](https://developers.yoti.com/eSignatures/overview)
 
 ## Connections
 
@@ -18,8 +18,7 @@ API Documentation:
 
 The connection to the Yoti API
 
-Before you start
-Request your API keys, please notify Yoti Client Support and specify if you want to use sandbox or production.
+Before you start, request your API keys. Please notify Yoti Client Support and specify if you want to use sandbox or production.
 [Get your API Keys here](https://www.yotisign.com/app/contact-us/)
 
 Yoti Sign uses an HTTP authentication scheme called ‘bearer authentication’. This involves security tokens called ‘bearer tokens’. They are the predominant type of access token used with OAuth 2.0. A resource should interpret a bearer token as "Give the bearer of this token access". The client must send this token in the Authorization header when making requests to protected resources.
@@ -141,7 +140,7 @@ Get Envelope details based on Envelope ID
 
 ### Get IDV session media {#getidvsessionmedia}
 
-This action will allow you to obtain the individual media generated in the identity verification session submitted in signing e.g the image of a document.
+This action will allow you to obtain the individual media generated in the identity verification session submitted in signing e.g. the image of a document.
 
 | Input        | Comments                | Default |
 | ------------ | ----------------------- | ------- |
@@ -160,15 +159,15 @@ This will return the result of the Identity verification session in JSON format
 
 ### List Envelopes {#listenvelopes}
 
-List Envelopes based on the search criteria. If no search criteria is provided, it will return all envelopes.
+List Envelopes based on the search criteria. If no search criteria are provided, it will return all envelopes.
 
-| Input            | Comments                                              | Default         |
-| ---------------- | ----------------------------------------------------- | --------------- |
-| Connection       |                                                       |                 |
-| Fetch All        | Boolean to determine if all records should be fetched | false           |
-| Offset           | The files to be used for the envelope                 |                 |
-| Limit            | The amount of envelopes to return                     |                 |
-| Key Value Params | Key value pairs to be used as query parameters        | <code>[]</code> |
+| Input            | Comments                                                 | Default         |
+| ---------------- | -------------------------------------------------------- | --------------- |
+| Connection       |                                                          |                 |
+| Fetch All        | Boolean to determine if all records should be fetched    | false           |
+| Offset           | The number of envelopes to skip before returning results |                 |
+| Limit            | The number of envelopes to return                        |                 |
+| Key Value Params | Key value pairs to be used as query parameters           | <code>[]</code> |
 
 ### Send Reminder {#sendenvelopereminder}
 

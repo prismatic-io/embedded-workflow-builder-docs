@@ -6,7 +6,7 @@ description: Send SOAP requests, call BAPIs, and manage IDocs in SAP ECC.
 
 ![SAP ECC](./assets/sap-ecc.png#connector-icon)
 [SAP ECC](https://www.sap.com/products/erp.html) is an enterprise resource planning (ERP) system from SAP for managing core business processes.
-This component allows sending SOAP requests, call BAPIs via RFC, send and track IDocs, and receive change notifications from SAP ECC systems.
+This component allows sending SOAP requests, calling BAPIs via RFC, sending and tracking IDocs, and receiving change notifications from SAP ECC systems.
 
 ## API Documentation
 

@@ -18,6 +18,52 @@ This component was built using the [Google Cloud Storage JSON API](https://cloud
 
 OAuth 2.0 connection for Google Cloud Storage
 
+:::note[Build-Only Connection Available]
+If **Components** > **Google Cloud Storage** > **Connections** lists a **Build Only** connection, it can be used for development, testing and proofs of concept without creating an OAuth app. It cannot be used in production or by customers, so complete the steps below before deploying.
+:::
+
+The OAuth 2.0 connection authorizes requests to Google Cloud Storage on behalf of an authenticated Google user.
+
+To create a Google Cloud Storage OAuth 2.0 connection, configure an OAuth client in the Google Cloud Console.
+
+#### Prerequisites
+
+- A Google Cloud account with access to create projects and credentials
+- A Google Cloud project that hosts the storage buckets the integration uses
+
+#### Setup Steps
+
+1. Open the Google Cloud Console at `console.cloud.google.com` and select the project that hosts the buckets
+2. From **APIs & Services** > **Library**, confirm that the **Cloud Storage API** is enabled
+3. Navigate to **APIs & Services** > **Credentials** and select **Create Credentials**
+4. Choose **OAuth client ID**
+5. If this is the first time creating credentials, configure the OAuth consent screen:
+   - Enter an **App name** (company or product name)
+   - Provide a **User support email**
+   - Enter **Developer contact information**
+6. Add the Cloud Storage scope the integration needs. The connection defaults to `https://www.googleapis.com/auth/devstorage.read_write`. Refer to [Google's OAuth 2.0 Scopes documentation](https://developers.google.com/identity/protocols/oauth2/scopes#storage) for the other Cloud Storage scopes
+7. Return to **Create OAuth client ID**:
+   - Under **Application type** select **Web application**
+   - Provide a **Name** for the OAuth client
+   - Under **Authorized redirect URIs** click **Add URI** and enter: `https://oauth2.%WHITE_LABEL_BASE_URL%/callback`
+   - Click **Create**
+8. Copy the **Client ID** and **Client Secret** from the confirmation dialog
+
+The **Client ID** and **Client Secret** can be retrieved later from **APIs & Services** > **Credentials** under **OAuth 2.0 Client IDs** by selecting the name of the OAuth client.
+
+#### Configure the Connection
+
+- Enter the **Client ID** and **Client Secret** from the OAuth client created above
+- For **Scopes**, keep the default value unless the integration needs a different level of access:
+  ```
+  https://www.googleapis.com/auth/devstorage.read_write
+  ```
+- Enter the **Project ID** of the Google Cloud project that hosts the storage buckets
+
+#### App Verification
+
+Until the OAuth app is published, only the test users listed on its OAuth consent screen can authorize the connection. Publish the app from **APIs & Services** > **OAuth consent screen** before customers connect, and complete Google's verification review if the app requests scopes Google classifies as sensitive or restricted.
+
 This connection uses OAuth 2.0, a common authentication mechanism for integrations.
 Read about how OAuth 2.0 works [here](../oauth2.md).
 
@@ -85,13 +131,13 @@ Ensure the service account has the appropriate permissions to access the Cloud S
 
 Completes a multipart upload for a file in Google Cloud Storage
 
-| Input              | Comments                                                                                                                                                                                           | Default |
-| ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
-| Part Uploads       | A JSON array of part uploads. Each part must have a partNumber and etag property. <strong>Note:</strong> Parts less than 5 MiB that are not the final part will result in a 400 Bad Request error. |         |
-| File Name          | The file path within the bucket. Do not include a leading slash.                                                                                                                                   |         |
-| Upload ID          | The unique identifier for the multipart upload. This value is returned when the multipart upload is initiated.                                                                                     |         |
-| Destination Bucket | The name of the bucket where the file will be copied. When copying files within a single bucket, use the same bucket name for both source and destination.                                         |         |
-| Connection         |                                                                                                                                                                                                    |         |
+| Input              | Comments                                                                                                                                                                              | Default |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
+| Part Uploads       | A JSON array of part uploads. Each part must have a partNumber and etag property. **Note:** Parts less than 5 MiB that are not the final part will result in a 400 Bad Request error. |         |
+| File Name          | The file path within the bucket. Do not include a leading slash.                                                                                                                      |         |
+| Upload ID          | The unique identifier for the multipart upload. This value is returned when the multipart upload is initiated.                                                                        |         |
+| Destination Bucket | The name of the bucket containing the multipart upload.                                                                                                                               |         |
+| Connection         |                                                                                                                                                                                       |         |
 
 ### Copy Files {#copyfile}
 
@@ -229,7 +275,7 @@ Send raw HTTP request to Google Cloud Storage
 | Input                   | Comments                                                                                                                                                                                         | Default         |
 | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------- |
 | Connection              |                                                                                                                                                                                                  |                 |
-| URL                     | Input the path only (/storage/v1/b/[BUCKET_NAME]/o/[OBJECT_NAME]), The base URL is already included (https://storage.googleapis.com).                                                            |                 |
+| URL                     | Input the path only (/storage/v1/b/[BUCKET_NAME]/o/[OBJECT_NAME]). The base URL is already included (https://storage.googleapis.com).                                                            |                 |
 | Method                  | The HTTP method to use.                                                                                                                                                                          |                 |
 | Data                    | The HTTP body payload to send to the URL.                                                                                                                                                        |                 |
 | Form Data               | The Form Data to be sent as a multipart form upload.                                                                                                                                             | <code>[]</code> |

@@ -29,7 +29,7 @@ To generate a token, your application requires a Client ID and Client Secret ple
 - Type of application i.e. Public Client (Desktop, Mobile application) or Confidential (Web Server). _If the type is a Confidential Client application you must supply your "Redirect Url"._
   - For integrations the details will be - Confidential (Web Server). Redirect URI: `https://oauth2.%WHITE_LABEL_BASE_URL%/callback`
 
-Sage will then confirm your request and have you submit the following [form](https://sage.az1.qualtrics.com/jfe/form/SV_bQ14AM1zXki0msm). Once completed, It may take Sage a few days to process the request but you will eventually receive credentials for the integration connection configuration.
+Sage will then confirm your request and have you submit the following [form](https://sage.az1.qualtrics.com/jfe/form/SV_bQ14AM1zXki0msm). Once completed, it may take Sage a few days to process the request but you will eventually receive credentials for the integration connection configuration.
 
 ## Native API access via Microsoft Entra ID/Active Directory Tunnelling
 
@@ -176,7 +176,7 @@ Create a new sales invoice. Note: Posting a sales invoice does not actually crea
 | Document Tax Discount Value | Amount VAT is discounted when a settlement discount is applied.                                                                                                |         |
 | Discount Percent            | Percentage discount. This defaults to the settlement discount from the customer record.                                                                        |         |
 | Discount Days               | Number of days to pay to qualify for the settlement discount. This defaults to the settlement days from the customer record.                                   |         |
-| Triangular Transaction      | Indicates whether the transaction is triangluted.                                                                                                              | false   |
+| Triangular Transaction      | Indicates whether the transaction is triangulated.                                                                                                             | false   |
 | Tax Analysis Items          | Tax analysis lines. See [Sage 200 API documentation](https://developer.sage.com/200/reference/sales_invoices_tax_analysis_items) for more information.         |         |
 | Nominal Analysis Items      | Nominal analysis lines. See [Sage 200 API documentation](https://developer.sage.com/200/reference/sales_invoices_nominal_analysis_items) for more information. |         |
 
@@ -195,7 +195,7 @@ Create a new sales order
 | Is To Sequence Lines                      | If this is set to true, then the order of the line objects in the lines collection will determine the line number (print sequence number) for each line.                                                                                                                                                                                                 | false   |
 | Override On Hold                          | Allows a user that has the permissions to override the order's On Hold status, applied when a customer's account balance is over its credit limit.                                                                                                                                                                                                       | false   |
 | Recalculate Prices                        | Allows recalculation of the prices for the order when the exchange rate has changed.                                                                                                                                                                                                                                                                     | false   |
-| Apply Available Document Discount Percent | This should be passed within to apply the 'available_document_discount_percent' to the sales order only if the 'available_document_discount_percent' is greater than a positive 'Document Discount Percent'.                                                                                                                                             | false   |
+| Apply Available Document Discount Percent | This should be passed in to apply the 'available_document_discount_percent' to the sales order only if the 'available_document_discount_percent' is greater than a positive 'Document Discount Percent'.                                                                                                                                                 | false   |
 | Customer Delivery Address ID              | The Id of the customer delivery address to copy details to the sales order delivery address and resets 'Use Invoice Address'. See [Sage 200 API documentation](https://developer.sage.com/200/reference/customer_delivery_addresses) for more information.                                                                                               |         |
 | Suppress Warnings                         | If this is set to true, we will suppress warnings specifically for payment with order and this is also the case if 'Is Editing' is false.                                                                                                                                                                                                                | false   |
 | Customer Type                             | SOP customer type. See [Sage 200 API documentation](https://developer.sage.com/200/reference/sop_customer_types) for more information.                                                                                                                                                                                                                   |         |
@@ -245,7 +245,7 @@ Delete a customer delivery address by ID
 | Connection          |                                                                                                          |         |
 | Site                | The site ID. You can get and reference this value from the 'Get Site and Company Information' action.    |         |
 | Company             | The company ID. You can get and reference this value from the 'Get Site and Company Information' action. |         |
-| Delivery Address ID | The ID of the customer delivery addresses to delete.                                                     |         |
+| Delivery Address ID | The ID of the customer delivery address to delete.                                                       |         |
 
 ### Delete Product {#deleteproduct}
 
@@ -300,7 +300,7 @@ Retrieve customer delivery address by ID
 | Connection          |                                                                                                          |         |
 | Site                | The site ID. You can get and reference this value from the 'Get Site and Company Information' action.    |         |
 | Company             | The company ID. You can get and reference this value from the 'Get Site and Company Information' action. |         |
-| Delivery Address ID | The ID of the customer delivery addresses to retrieve.                                                   |         |
+| Delivery Address ID | The ID of the customer delivery address to retrieve.                                                     |         |
 
 ### Get Customer Price Band {#getcustomerpriceband}
 
@@ -390,7 +390,7 @@ Retrieve an existing sales order by ID
 
 ### Get Site and Company Information {#getsiteandcompanyinformation}
 
-Get Site and Company ID's information for all sites the authenticated user has access to.
+Get Site and Company IDs information for all sites the authenticated user has access to.
 
 | Input      | Comments | Default |
 | ---------- | -------- | ------- |
@@ -544,7 +544,7 @@ Send raw HTTP request to Sage 200
 | Input                   | Comments                                                                                                                                                                                                                                                      | Default         |
 | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------- |
 | Connection              |                                                                                                                                                                                                                                                               |                 |
-| URL                     | Input the path only (/sites), The base URL is already included (https://api.columbus.sage.com/uk/sage200extra/accounts/v1). For example, to connect to https://api.columbus.sage.com/uk/sage200extra/accounts/v1/sites, only /sites is entered in this field. |                 |
+| URL                     | Input the path only (/sites). The base URL is already included (https://api.columbus.sage.com/uk/sage200extra/accounts/v1). For example, to connect to https://api.columbus.sage.com/uk/sage200extra/accounts/v1/sites, only /sites is entered in this field. |                 |
 | Method                  | The HTTP method to use.                                                                                                                                                                                                                                       |                 |
 | Data                    | The HTTP body payload to send to the URL.                                                                                                                                                                                                                     |                 |
 | Form Data               | The Form Data to be sent as a multipart form upload.                                                                                                                                                                                                          | <code>[]</code> |
@@ -646,7 +646,7 @@ Edit an existing customer delivery address by ID
 | Connection              |                                                                                                                                             |           |
 | Site                    | The site ID. You can get and reference this value from the 'Get Site and Company Information' action.                                       |           |
 | Company                 | The company ID. You can get and reference this value from the 'Get Site and Company Information' action.                                    |           |
-| Delivery Address ID     | The ID of the customer delivery addresses to update.                                                                                        |           |
+| Delivery Address ID     | The ID of the customer delivery address to update.                                                                                          |           |
 | Is Default              | Flag to indicate if this is the default customer delivery address for the parent customer.                                                  | undefined |
 | Postal Name             | Postal name is the name of the person or company who the invoice or sales order is addressed to.                                            |           |
 | Address 1               | Address line 1.                                                                                                                             |           |
@@ -710,7 +710,7 @@ Edit an existing sales Order by ID
 | Is To Sequence Lines                      | If this is set to true, then the order of the line objects in the lines collection will determine the line number (print sequence number) for each line.                                                                                                   | undefined |
 | Override On Hold                          | Allows a user that has the permissions to override the order's On Hold status, applied when a customer's account balance is over its credit limit.                                                                                                         | undefined |
 | Recalculate Prices                        | Allows recalculation of the prices for the order when the exchange rate has changed.                                                                                                                                                                       | undefined |
-| Apply Available Document Discount Percent | This should be passed within to apply the 'available_document_discount_percent' to the sales order only if the 'available_document_discount_percent' is greater than a positive 'Document Discount Percent'.                                               | undefined |
+| Apply Available Document Discount Percent | This should be passed in to apply the 'available_document_discount_percent' to the sales order only if the 'available_document_discount_percent' is greater than a positive 'Document Discount Percent'.                                                   | undefined |
 | Customer Delivery Address ID              | The Id of the customer delivery address to copy details to the sales order delivery address and resets 'Use Invoice Address'. See [Sage 200 API documentation](https://developer.sage.com/200/reference/customer_delivery_addresses) for more information. |           |
 | Suppress Warnings                         | If this is set to true, we will suppress warnings specifically for payment with order and this is also the case if 'Is Editing' is false.                                                                                                                  | undefined |
 | Customer Type                             | SOP customer type. See [Sage 200 API documentation](https://developer.sage.com/200/reference/sop_customer_types) for more information.                                                                                                                     |           |

@@ -51,12 +51,12 @@ Manages Guru webhook subscriptions for your instance. On instance deploy, this t
 
 > **Creates webhook:** This trigger configures a webhook in Guru when your %WORKFLOW% is enabled.
 
-| Input         | Comments                                                                                                             | Default                                       |
-| ------------- | -------------------------------------------------------------------------------------------------------------------- | --------------------------------------------- |
-| Connection    |                                                                                                                      |                                               |
-| Event Types   | Select which event types should trigger the webhook. <strong>Important:</strong> Max 10 event types can be selected. | <code>["card-created", "card-updated"]</code> |
-| Active        | Whether the webhook subscription is active.                                                                          | true                                          |
-| Delivery Mode | The delivery mode of the webhook subscription.                                                                       | BATCH                                         |
+| Input         | Comments                                                                                                | Default                                       |
+| ------------- | ------------------------------------------------------------------------------------------------------- | --------------------------------------------- |
+| Connection    |                                                                                                         |                                               |
+| Event Types   | Select which event types should trigger the webhook. **Important:** Max 10 event types can be selected. | <code>["card-created", "card-updated"]</code> |
+| Active        | Whether the webhook subscription is active.                                                             | true                                          |
+| Delivery Mode | The delivery mode of the webhook subscription.                                                          | BATCH                                         |
 
 ## Actions
 
@@ -64,13 +64,13 @@ Manages Guru webhook subscriptions for your instance. On instance deploy, this t
 
 Add a user group member
 
-| Input      | Comments                                                                             | Default |
-| ---------- | ------------------------------------------------------------------------------------ | ------- |
-| Connection |                                                                                      |         |
-| First Name | The user's first name.                                                               |         |
-| Last Name  | The user's last name.                                                                |         |
-| Email      | The user's email address. <strong>Important:</strong> Must be an existing Guru user. |         |
-| Group ID   | The ID of the group.                                                                 |         |
+| Input      | Comments                                                                | Default |
+| ---------- | ----------------------------------------------------------------------- | ------- |
+| Connection |                                                                         |         |
+| First Name | The user's first name.                                                  |         |
+| Last Name  | The user's last name.                                                   |         |
+| Email      | The user's email address. **Important:** Must be an existing Guru user. |         |
+| Group ID   | The ID of the group.                                                    |         |
 
 ### Create Card {#createcard}
 
@@ -101,13 +101,13 @@ Create a new folder in a collection
 
 Create a new webhook subscription to receive real-time Guru events
 
-| Input         | Comments                                                                                                             | Default                                       |
-| ------------- | -------------------------------------------------------------------------------------------------------------------- | --------------------------------------------- |
-| Connection    |                                                                                                                      |                                               |
-| Webhook URL   | The URL where webhook events will be sent.                                                                           |                                               |
-| Event Types   | Select which event types should trigger the webhook. <strong>Important:</strong> Max 10 event types can be selected. | <code>["card-created", "card-updated"]</code> |
-| Active        | Whether the webhook subscription is active.                                                                          | true                                          |
-| Delivery Mode | The delivery mode of the webhook subscription.                                                                       | BATCH                                         |
+| Input         | Comments                                                                                                | Default                                       |
+| ------------- | ------------------------------------------------------------------------------------------------------- | --------------------------------------------- |
+| Connection    |                                                                                                         |                                               |
+| Webhook URL   | The URL where webhook events will be sent.                                                              |                                               |
+| Event Types   | Select which event types should trigger the webhook. **Important:** Max 10 event types can be selected. | <code>["card-created", "card-updated"]</code> |
+| Active        | Whether the webhook subscription is active.                                                             | true                                          |
+| Delivery Mode | The delivery mode of the webhook subscription.                                                          | BATCH                                         |
 
 ### Delete All Webhook Subscriptions {#deleteallwebhooksubscriptions}
 
@@ -194,11 +194,11 @@ Retrieve details of a specific folder by ID
 
 Retrieve all items (cards and subfolders) in a specific folder
 
-| Input      | Comments                               | Default |
-| ---------- | -------------------------------------- | ------- |
-| Connection |                                        |         |
-| Folder ID  | The unique identifier of the folder.   |         |
-| Fetch All  | Turn on to fetch more than 50 folders. | false   |
+| Input      | Comments                             | Default |
+| ---------- | ------------------------------------ | ------- |
+| Connection |                                      |         |
+| Folder ID  | The unique identifier of the folder. |         |
+| Fetch All  | Turn on to fetch more than 50 items. | false   |
 
 ### Get Team Analytics {#getteamanalytics}
 
@@ -292,7 +292,7 @@ Send raw HTTP request to Guru API
 | Input                   | Comments                                                                                                                                                                                                | Default         |
 | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------- |
 | Connection              |                                                                                                                                                                                                         |                 |
-| URL                     | Input the path only (/cards), The base URL is already included (https://api.getguru.com/api/v1). For example, to connect to https://api.getguru.com/api/v1/cards, only /cards is entered in this field. |                 |
+| URL                     | Input the path only (/cards). The base URL is already included (https://api.getguru.com/api/v1). For example, to connect to https://api.getguru.com/api/v1/cards, only /cards is entered in this field. |                 |
 | Method                  | The HTTP method to use.                                                                                                                                                                                 |                 |
 | Data                    | The HTTP body payload to send to the URL.                                                                                                                                                               |                 |
 | Form Data               | The Form Data to be sent as a multipart form upload.                                                                                                                                                    | <code>[]</code> |
@@ -377,16 +377,16 @@ Update an existing folder
 
 ### Update Webhook Subscription {#updatewebhooksubscription}
 
-Update an existing webhook subscription settings
+Update the settings of an existing webhook subscription
 
-| Input         | Comments                                                                                                             | Default                                       |
-| ------------- | -------------------------------------------------------------------------------------------------------------------- | --------------------------------------------- |
-| Connection    |                                                                                                                      |                                               |
-| Webhook ID    | The unique identifier of the webhook.                                                                                |                                               |
-| Webhook URL   | The URL where webhook events will be sent.                                                                           |                                               |
-| Event Types   | Select which event types should trigger the webhook. <strong>Important:</strong> Max 10 event types can be selected. | <code>["card-created", "card-updated"]</code> |
-| Active        | Whether the webhook subscription is active.                                                                          | true                                          |
-| Delivery Mode | The delivery mode of the webhook subscription.                                                                       | BATCH                                         |
+| Input         | Comments                                                                                                | Default                                       |
+| ------------- | ------------------------------------------------------------------------------------------------------- | --------------------------------------------- |
+| Connection    |                                                                                                         |                                               |
+| Webhook ID    | The unique identifier of the webhook.                                                                   |                                               |
+| Webhook URL   | The URL where webhook events will be sent.                                                              |                                               |
+| Event Types   | Select which event types should trigger the webhook. **Important:** Max 10 event types can be selected. | <code>["card-created", "card-updated"]</code> |
+| Active        | Whether the webhook subscription is active.                                                             | true                                          |
+| Delivery Mode | The delivery mode of the webhook subscription.                                                          | BATCH                                         |
 
 ### Verify Card {#verifycard}
 

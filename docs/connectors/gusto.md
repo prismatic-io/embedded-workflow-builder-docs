@@ -117,10 +117,10 @@ Creates a Webhook Subscription to receive notifications when entities change for
 
 Deletes the Webhook Subscription associated with the provided UUID for Gusto.
 
-| Input                     | Comments                                                                 | Default |
-| ------------------------- | ------------------------------------------------------------------------ | ------- |
-| Connection                |                                                                          |         |
-| Webhook Subscription UUID | The unique identifier of the webhook subscription to retrieve or modify. |         |
+| Input                     | Comments                                                     | Default |
+| ------------------------- | ------------------------------------------------------------ | ------- |
+| Connection                |                                                              |         |
+| Webhook Subscription UUID | The unique identifier of the webhook subscription to delete. |         |
 
 ### Find Employee by Email {#findemployeebyemail}
 
@@ -243,7 +243,7 @@ Sends a raw HTTP request to Gusto.
 | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------- |
 | Connection              |                                                                                                                                                                                                         |                 |
 | API Version             | The Gusto API version sent in the X-Gusto-API-Version header.                                                                                                                                           | 2026-06-15      |
-| URL                     | Input the path only (/provision), The base URL is already included (https://api.gusto.com/v1). For example, to connect to https://api.gusto.com/v1/provision, only /provision is entered in this field. |                 |
+| URL                     | Input the path only (/provision). The base URL is already included (https://api.gusto.com/v1). For example, to connect to https://api.gusto.com/v1/provision, only /provision is entered in this field. |                 |
 | Method                  | The HTTP method to use.                                                                                                                                                                                 |                 |
 | Data                    | The HTTP body payload to send to the URL.                                                                                                                                                               |                 |
 | Form Data               | The Form Data to be sent as a multipart form upload.                                                                                                                                                    | <code>[]</code> |

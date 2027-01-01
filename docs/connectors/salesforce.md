@@ -54,6 +54,10 @@ Create a connection of type **Basic Authentication** and enter:
 
 Authenticate requests using OAuth 2.0.
 
+:::note[Build-Only Connection Available]
+If **Components** > **Salesforce** > **Connections** lists a **Build Only** connection, it can be used for development, testing and proofs of concept without creating an OAuth app. It cannot be used in production or by customers, so complete the steps below before deploying.
+:::
+
 OAuth 2.0 provides a simple way for users to authorize applications.
 To use OAuth 2.0, create and configure an External Client App (recommended) or a [Connected App](https://help.salesforce.com/s/articleView?id=xcloud.connected_app_create.htm&type=5) within Salesforce.
 
@@ -461,7 +465,7 @@ The selected user's permissions determine what the integration can access.
 
 #### Configure the Connection
 
-- **Instance URL**: Enter the Salesforce My Domain URL (e.g., `https://acme-corp.my.salesforce.com`)
+- **Instance URL**: Enter the Salesforce My Domain URL without a trailing slash (e.g., `https://acme-corp.my.salesforce.com`)
 - **Consumer Key**: Enter the Consumer Key from the Connected App
 - **Consumer Secret**: Enter the Consumer Secret from the Connected App
 - **Scopes**: Scopes are configured in the Salesforce Connected App settings
@@ -473,12 +477,12 @@ For sandbox environments, use the sandbox My Domain URL format: `https://your-co
 This connection uses OAuth 2.0, a common authentication mechanism for integrations.
 Read about how OAuth 2.0 works [here](../oauth2.md).
 
-| Input           | Comments                                                                                                                                                   | Default |
-| --------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
-| Instance URL    | The Salesforce My Domain URL (e.g., `https://your-company.my.salesforce.com`). For sandbox, use `https://your-company--sandbox.sandbox.my.salesforce.com`. |         |
-| Consumer Key    | The Consumer Key from the Salesforce Connected App.                                                                                                        |         |
-| Consumer Secret | The Consumer Secret from the Salesforce Connected App.                                                                                                     |         |
-| Scopes          | Scopes are configured in the Salesforce Connected App settings.                                                                                            |         |
+| Input           | Comments                                                                                                                                                                            | Default |
+| --------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
+| Instance URL    | The Salesforce My Domain URL without a trailing slash (e.g., `https://your-company.my.salesforce.com`). For sandbox, use `https://your-company--sandbox.sandbox.my.salesforce.com`. |         |
+| Consumer Key    | The Consumer Key from the Salesforce Connected App.                                                                                                                                 |         |
+| Consumer Secret | The Consumer Secret from the Salesforce Connected App.                                                                                                                              |         |
+| Scopes          | Scopes are configured in the Salesforce Connected App settings.                                                                                                                     |         |
 
 ## Triggers
 
@@ -488,16 +492,16 @@ Receive Flow-based outbound messages from Salesforce. Automatically creates and 
 
 > **Creates webhook:** This trigger configures a webhook in Salesforce when your %WORKFLOW% is enabled.
 
-| Input               | Comments                                                                                                                                                         | Default         |
-| ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------- |
-| Version             | The Salesforce API version number to use for requests.                                                                                                           | 63.0            |
-| Prefix              | Sets a prefix to the Flow Name and Outbound Messages created. Must start with a letter, can contain letters, numbers, underscores, and be at most 15 characters. |                 |
-| Trigger Record Type | The Salesforce object API name (e.g., Account, Contact) whose record changes will trigger this flow.                                                             |                 |
-| Trigger On          | When to trigger the flow (record creation, update, or both).                                                                                                     | CreateAndUpdate |
-| Fields              | Fields to include in the Outbound Message.                                                                                                                       | <code>[]</code> |
-| Flow Metadata       | Additional Flow metadata in JSON format. This will be merged with other inputs.                                                                                  |                 |
-| Filter Formula      | Optional formula to filter which records trigger the flow.                                                                                                       |                 |
-| Connection          | The Salesforce connection to use.                                                                                                                                |                 |
+| Input               | Comments                                                                                                                                                             | Default         |
+| ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------- |
+| Version             | The Salesforce API version number to use for requests.                                                                                                               | 63.0            |
+| Prefix              | Sets a prefix to the Flow Name and Outbound Messages created. Must start with a letter, can contain letters, numbers, and underscores, and be at most 15 characters. |                 |
+| Trigger Record Type | The Salesforce object API name (e.g., Account, Contact) whose record changes will trigger this flow.                                                                 |                 |
+| Trigger On          | When to trigger the flow (record creation, update, or both).                                                                                                         | CreateAndUpdate |
+| Fields              | Fields to include in the Outbound Message.                                                                                                                           | <code>[]</code> |
+| Flow Metadata       | Additional Flow metadata in JSON format. This will be merged with other inputs.                                                                                      |                 |
+| Filter Formula      | Optional formula to filter which records trigger the flow.                                                                                                           |                 |
+| Connection          | The Salesforce connection to use.                                                                                                                                    |                 |
 
 ### New and Updated Records {#pollchangestrigger}
 
@@ -674,7 +678,7 @@ Create a bulk ingest job representing an operation and its associated data for a
 | Object                 | The object type for the data being processed. Use only a single object type per job.                                                |         |
 | External ID Field Name | The external ID field in the object being updated. Only needed for upsert operations. Field values must also exist in CSV job data. |         |
 | Assignment Rule ID     | The ID of an assignment rule to run for a Case or a Lead. The assignment rule can be active or inactive.                            |         |
-| Column Delimiter       | The character delimiter used to separate column values in the bulk query results file.                                              | COMMA   |
+| Column Delimiter       | The character delimiter used to separate column values in the uploaded CSV job data.                                                | COMMA   |
 
 ### Create Bulk Query Job {#createbulkqueryjob}
 
@@ -886,8 +890,8 @@ Create a Salesforce user.
 | Version        | The Salesforce API version number to use for requests.                                                        | 63.0            |
 | Dynamic Fields | A field for dynamic inputs that can be configured at deploy time with the use of a key value config variable. |                 |
 | Field Values   | Key-value pairs mapping Salesforce field API names to the values to set on the record.                        | <code>[]</code> |
-| First Name     | The first name of the contact at the company                                                                  |                 |
-| Last Name      | The last name of the contact at the company                                                                   |                 |
+| First Name     | The first name of the user                                                                                    |                 |
+| Last Name      | The last name of the user                                                                                     |                 |
 | Connection     | The Salesforce connection to use.                                                                             |                 |
 
 ### Create Workflow Rule {#createworkflowrule}
@@ -1517,18 +1521,18 @@ Create a Workflow Rule to subscribe to record changes in Salesforce. Workflow Ru
 
 Subscribe to Record Changes in Salesforce using an outbound message action.
 
-| Input               | Comments                                                                                                                                                         | Default         |
-| ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------- |
-| Version             | The Salesforce API version number to use for requests.                                                                                                           | 63.0            |
-| Prefix              | Sets a prefix to the Flow Name and Outbound Messages created. Must start with a letter, can contain letters, numbers, underscores, and be at most 15 characters. |                 |
-| Endpoint URL        | The endpoint URL to send the outbound message / webhook to                                                                                                       |                 |
-| Trigger Record Type | The Salesforce object API name (e.g., Account, Contact) whose record changes will trigger this flow.                                                             |                 |
-| Trigger On          | When to trigger the flow (record creation, update, or both).                                                                                                     | CreateAndUpdate |
-| Fields              | Fields to include in the Outbound Message.                                                                                                                       | <code>[]</code> |
-| Dynamic Fields      | Dynamic Fields, provided by value collection config variable, to include in the Outbound Message                                                                 |                 |
-| Flow Metadata       | Additional Flow metadata in JSON format. This will be merged with other inputs.                                                                                  |                 |
-| Filter Formula      | Optional formula to filter which records trigger the flow.                                                                                                       |                 |
-| Connection          | The Salesforce connection to use.                                                                                                                                |                 |
+| Input               | Comments                                                                                                                                                             | Default         |
+| ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------- |
+| Version             | The Salesforce API version number to use for requests.                                                                                                               | 63.0            |
+| Prefix              | Sets a prefix to the Flow Name and Outbound Messages created. Must start with a letter, can contain letters, numbers, and underscores, and be at most 15 characters. |                 |
+| Endpoint URL        | The endpoint URL to send the outbound message / webhook to                                                                                                           |                 |
+| Trigger Record Type | The Salesforce object API name (e.g., Account, Contact) whose record changes will trigger this flow.                                                                 |                 |
+| Trigger On          | When to trigger the flow (record creation, update, or both).                                                                                                         | CreateAndUpdate |
+| Fields              | Fields to include in the Outbound Message.                                                                                                                           | <code>[]</code> |
+| Dynamic Fields      | Dynamic Fields, provided by value collection config variable, to include in the Outbound Message                                                                     |                 |
+| Flow Metadata       | Additional Flow metadata in JSON format. This will be merged with other inputs.                                                                                      |                 |
+| Filter Formula      | Optional formula to filter which records trigger the flow.                                                                                                           |                 |
+| Connection          | The Salesforce connection to use.                                                                                                                                    |                 |
 
 ### Update Account {#updateaccount}
 

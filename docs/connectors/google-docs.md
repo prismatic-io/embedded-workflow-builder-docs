@@ -16,7 +16,11 @@ This component was built using the [Google Docs API Documentation](https://devel
 
 ### OAuth 2.0 {#googledocsoauth2}
 
-Authenticate using OAuth 2.0
+Authenticate using OAuth 2.0.
+
+:::note[Build-Only Connection Available]
+If **Components** > **Google Docs** > **Connections** lists a **Build Only** connection, it can be used for development, testing and proofs of concept without creating an OAuth app. It cannot be used in production or by customers, so complete the steps below before deploying.
+:::
 
 All requests to the Google Docs API must be authorized by an authenticated user.
 
@@ -73,19 +77,19 @@ The `https://www.googleapis.com/auth/documents` scope is a **sensitive scope** a
 
 1. On the **OAuth consent screen**, click **Prepare for verification**.
 2. Provide a privacy policy URL, authorized domain, and app logo.
-3. For restricted scopes, arrange a **security assessment** with a [Google-approved assessor](https://support.google.com/cloud/answer/10311615).
+3. For restricted scopes, arrange a **security assessment** with a [Google-approved assessor](https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification).
 4. Submit for review. Restricted scope reviews can take longer than sensitive scope reviews.
 
-Refer to [Google's OAuth consent screen documentation](https://support.google.com/cloud/answer/10311615) for the full verification requirements.
+Refer to [Google's OAuth app verification requirements](https://support.google.com/cloud/answer/13464321) for the full verification requirements.
 
 This connection uses OAuth 2.0, a common authentication mechanism for integrations.
 Read about how OAuth 2.0 works [here](../oauth2.md).
 
-| Input         | Comments                                                                                                                                         | Default                                   |
-| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------- |
-| Scopes        | Space delimited listing of scopes. See [Google Docs API documentation](https://developers.google.com/docs/api/auth#scopes) for available scopes. | https://www.googleapis.com/auth/documents |
-| Client ID     | The Client ID for the Google Docs OAuth 2.0 application.                                                                                         |                                           |
-| Client Secret | The Client Secret for the Google Docs OAuth 2.0 application.                                                                                     |                                           |
+| Input         | Comments                                                                                                                                                                                                                     | Default                                   |
+| ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------- |
+| Scopes        | Space delimited listing of scopes. See [Google Docs API documentation](https://developers.google.com/workspace/docs/api/auth) for available scopes.                                                                          | https://www.googleapis.com/auth/documents |
+| Client ID     | The Client ID for the Google Docs OAuth 2.0 application. Create one in the Google Cloud Console by following [Create access credentials](https://developers.google.com/workspace/guides/create-credentials).                 |                                           |
+| Client Secret | The Client Secret for the Google Docs OAuth 2.0 application. It is shown with the Client ID in the Google Cloud Console. See [Create access credentials](https://developers.google.com/workspace/guides/create-credentials). |                                           |
 
 ## Actions
 
@@ -93,13 +97,13 @@ Read about how OAuth 2.0 works [here](../oauth2.md).
 
 Applies one or more updates to the document.
 
-| Input                | Comments                                                                                                                                                                                                                                                                                              | Default                                                                      |
-| -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
-| Connection           | The Google Docs connection to use.                                                                                                                                                                                                                                                                    |                                                                              |
-| Document ID          | The unique identifier for the document to update.                                                                                                                                                                                                                                                     |                                                                              |
-| Requests             | A JSON array of updates to apply to the document. See the [Request object reference](https://developers.google.com/docs/api/reference/rest/v1/documents/request#request) for available request types.                                                                                                 | <code>[{"insertText":{"location":{"index":1},"text":"Example text"}}]</code> |
-| Required Revision ID | The revision ID the write request is applied to. If this is not the latest revision of the document, the request is not processed and returns a 400 bad request error. See the [WriteControl reference](https://developers.google.com/docs/api/reference/rest/v1/documents/batchUpdate#writecontrol). |                                                                              |
-| Target Revision ID   | The target revision ID the write request is applied to, merging changes against any collaborator edits made after the document was read. See the [WriteControl reference](https://developers.google.com/docs/api/reference/rest/v1/documents/batchUpdate#writecontrol).                               |                                                                              |
+| Input                | Comments                                                                                                                                                                                                                                                                                                        | Default                                                                      |
+| -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| Connection           | The Google Docs connection to use.                                                                                                                                                                                                                                                                              |                                                                              |
+| Document ID          | The unique identifier for the document to update.                                                                                                                                                                                                                                                               |                                                                              |
+| Requests             | A JSON array of updates to apply to the document. See the [Request object reference](https://developers.google.com/workspace/docs/api/reference/rest/v1/documents/request#request) for available request types.                                                                                                 | <code>[{"insertText":{"location":{"index":1},"text":"Example text"}}]</code> |
+| Required Revision ID | The revision ID the write request is applied to. If this is not the latest revision of the document, the request is not processed and returns a 400 bad request error. See the [WriteControl reference](https://developers.google.com/workspace/docs/api/reference/rest/v1/documents/batchUpdate#writecontrol). |                                                                              |
+| Target Revision ID   | The target revision ID the write request is applied to, merging changes against any collaborator edits made after the document was read. See the [WriteControl reference](https://developers.google.com/workspace/docs/api/reference/rest/v1/documents/batchUpdate#writecontrol).                               |                                                                              |
 
 ### Create Document {#createdocument}
 

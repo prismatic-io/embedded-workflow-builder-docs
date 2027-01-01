@@ -7,7 +7,7 @@ description: Manage ServiceDesk Plus requests, problems, tasks, notes, assets, p
 ![ServiceDesk Plus](./assets/servicedesk-plus.png#connector-icon)
 ServiceDesk Plus is a comprehensive service desk software that offers a suite of IT Service management, IT asset management, CMDB, and more.
 
-Use the ServiceDesk Plus to efficiently manage Assets and Configuration Items for integrations.
+Use the ServiceDesk Plus component to efficiently manage Assets and Configuration Items for integrations.
 
 ## API Documentation
 
@@ -182,7 +182,7 @@ Create a new request
 | Request Subject           | Subject of this request.                                                                                                                                                                                         |                 |
 | Request Description       | Description of this request.                                                                                                                                                                                     |                 |
 | Impact Details            | Description about the impact of this request.                                                                                                                                                                    |                 |
-| Email IDs To Notify       | Email ids, which needs to be notified about the happenings of this request.                                                                                                                                      | <code>[]</code> |
+| Email IDs To Notify       | Email IDs that need to be notified about the happenings of this request.                                                                                                                                         | <code>[]</code> |
 | Delete Pre Template Tasks | Boolean value indicating whether the pre template tasks need to be deleted.                                                                                                                                      | false           |
 | Additional Fields         | Additional fields that might not be covered by the standard inputs. See [ServiceDesk Plus API documentation](https://www.manageengine.com/products/service-desk/sdpod-v3-api/requests/request.html) for details. |                 |
 
@@ -646,7 +646,7 @@ Update a request
 | Request Subject           | Subject of this request.                                                                                                                                                                                         |                 |
 | Request Description       | Description of this request.                                                                                                                                                                                     |                 |
 | Impact Details            | Description about the impact of this request.                                                                                                                                                                    |                 |
-| Email IDs To Notify       | Email ids, which needs to be notified about the happenings of this request.                                                                                                                                      | <code>[]</code> |
+| Email IDs To Notify       | Email IDs that need to be notified about the happenings of this request.                                                                                                                                         | <code>[]</code> |
 | Delete Pre Template Tasks | Boolean value indicating whether the pre template tasks need to be deleted.                                                                                                                                      | false           |
 | Additional Fields         | Additional fields that might not be covered by the standard inputs. See [ServiceDesk Plus API documentation](https://www.manageengine.com/products/service-desk/sdpod-v3-api/requests/request.html) for details. |                 |
 

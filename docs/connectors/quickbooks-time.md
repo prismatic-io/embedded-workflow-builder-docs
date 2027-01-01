@@ -42,8 +42,8 @@ Read about how OAuth 2.0 works [here](../oauth2.md).
 
 | Input         | Comments                                          | Default |
 | ------------- | ------------------------------------------------- | ------- |
-| Client ID     | Client Identifier of your app for Quickbooks Time |         |
-| Client Secret | Client Secret of your app for Quickbooks Time     |         |
+| Client ID     | Client Identifier of your app for QuickBooks Time |         |
+| Client Secret | Client Secret of your app for QuickBooks Time     |         |
 
 ## Triggers
 

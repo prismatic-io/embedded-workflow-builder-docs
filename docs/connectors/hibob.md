@@ -237,7 +237,7 @@ Retrieves all tasks assigned to a specific employee.
 | Input       | Comments                                                                                       | Default |
 | ----------- | ---------------------------------------------------------------------------------------------- | ------- |
 | Connection  | The HiBob connection to use.                                                                   |         |
-| Employee ID | The Employee ID as pulled from the database, or from the URL In Bob when viewing the employee. |         |
+| Employee ID | The Employee ID as pulled from the database, or from the URL in Bob when viewing the employee. |         |
 | Task Status | Filter tasks by open / closed status. Not sending any value will return all tasks.             |         |
 
 ### List Company Lists {#listcompanylists}

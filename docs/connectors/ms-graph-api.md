@@ -19,6 +19,10 @@ This component was built using [Microsoft Graph REST API v1.0](https://learn.mic
 
 OAuth 2.0 Authorization Code Connectivity for Microsoft Graph API
 
+:::note[Build-Only Connection Available]
+If **Components** > **Microsoft Graph API** > **Connections** lists a **Build Only** connection, it can be used for development, testing and proofs of concept without creating an OAuth app. It cannot be used in production or by customers, so complete the steps below before deploying.
+:::
+
 <Vimeo video="907604023" />
 
 #### Prerequisites
@@ -183,7 +187,7 @@ Send raw HTTP request to Microsoft Graph API.
 | Input                   | Comments                                                                                                                                                                                                                               | Default         |
 | ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------- |
 | Connection              | The Microsoft Graph API connection to use.                                                                                                                                                                                             |                 |
-| URL                     | Input the path only (/me/joinedTeams), The base URL is already included (https://graph.microsoft.com/v1.0). For example, to connect to https://graph.microsoft.com/v1.0/me/joinedTeams, only /me/joinedTeams is entered in this field. |                 |
+| URL                     | Input the path only (/me/joinedTeams). The base URL is already included (https://graph.microsoft.com/v1.0). For example, to connect to https://graph.microsoft.com/v1.0/me/joinedTeams, only /me/joinedTeams is entered in this field. |                 |
 | Method                  | The HTTP method to use.                                                                                                                                                                                                                |                 |
 | Data                    | The HTTP body payload to send to the URL.                                                                                                                                                                                              |                 |
 | Form Data               | The Form Data to be sent as a multipart form upload.                                                                                                                                                                                   | <code>[]</code> |

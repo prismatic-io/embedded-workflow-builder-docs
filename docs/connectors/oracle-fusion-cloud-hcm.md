@@ -19,7 +19,7 @@ This component was built using the [Oracle Fusion Cloud HCM REST API](https://do
 
 Authenticate using username and password.
 
-To authenticate with Oracle Fusion Cloud HCM using Basic Authentication, an integration user account with REST API access is required. This connection type is suitable for development and testing. For production use, OAuth 2.0 Client Credentials is recommended.
+To authenticate with Oracle Fusion Cloud HCM using Basic Authentication, an integration user account with REST API access is required. Oracle documents Basic Authentication over SSL for the HCM REST API.
 
 #### Prerequisites
 
@@ -44,10 +44,6 @@ To authenticate with Oracle Fusion Cloud HCM using Basic Authentication, an inte
 - For **Username**, enter the Oracle HCM Cloud username of the integration user
 - For **Password**, enter the password for the integration user account
 
-:::warning[Security Note]
-Basic Authentication transmits credentials with every request. Use Basic Authentication only for development or testing. For production, configure the **OAuth 2.0 Client Credentials** connection instead.
-:::
-
 | Input      | Comments                                                                           | Default |
 | ---------- | ---------------------------------------------------------------------------------- | ------- |
 | Server URL | The Oracle HCM Cloud instance URL.                                                 |         |
@@ -56,12 +52,15 @@ Basic Authentication transmits credentials with every request. Use Basic Authent
 
 ### OAuth 2.0 Client Credentials {#oauth2clientcredentials}
 
-Authenticate using OAuth 2.0 Client Credentials via Oracle Identity Domains. Recommended for production use.
+Authenticate using OAuth 2.0 Client Credentials via Oracle Identity Domains. Oracle documents this grant only for Spectra services.
 
-To authenticate with Oracle Fusion Cloud HCM using OAuth 2.0 Client Credentials, a confidential application must be registered in Oracle Identity Domains (also known as Oracle Identity Cloud Service / IDCS). This connection type is recommended for production use because it issues short-lived access tokens and does not transmit user credentials on every request.
+To authenticate with Oracle Fusion Cloud HCM using OAuth 2.0 Client Credentials, a confidential application must be registered in Oracle Identity Domains (also known as Oracle Identity Cloud Service / IDCS).
+
+Oracle documents the Client Credentials grant [only for Spectra services](https://docs.oracle.com/en/cloud/saas/human-resources/farws/configure_oauth.html), whose paths begin with `/api/`. This component calls `/hcmRestApi/` paths, so Oracle may reject tokens issued to this connection. Use the [Basic Authentication](#basicauth) connection unless Oracle has confirmed that the instance accepts this grant.
 
 #### Prerequisites
 
+- Confirmation from Oracle that the instance accepts the Client Credentials grant for `/hcmRestApi/` paths
 - An Oracle Fusion Cloud HCM instance
 - Administrator access to the associated **Oracle Identity Domain** (IDCS)
 - The Oracle HCM Cloud instance URL (e.g., `https://acme.fa.us2.oraclecloud.com`)
@@ -76,33 +75,32 @@ To authenticate with Oracle Fusion Cloud HCM using OAuth 2.0 Client Credentials,
 5. Under **Allowed Grant Types**, select **Client Credentials**
 6. Under **Token Issuance Policy**, configure access to the Oracle HCM Cloud resource:
    - Select **Add Resources**, then add the Oracle HCM Cloud application as the protected resource
-   - Add the scope required for HCM REST API access (typically `urn:opc:resource:fa:instanceid=<id>urn:opc:resource:consumer::all` or a similar service-specific scope)
+   - Add the scope required for HCM REST API access (for example, `urn:opc:resource:fa:instanceid=<id>urn:opc:resource:consumer::all`). The exact value differs by instance and is defined on the Oracle Applications Cloud (Fusion) service in the Identity Domain
 7. Click **Next** through the remaining tabs and click **Finish**
 8. Copy the generated **Client ID** and **Client Secret** values (the secret is only shown once)
 9. Click **Activate** to enable the application
 10. Construct the token URL using the Identity Domain base URL: `https://<identity-domain>.identity.oraclecloud.com/oauth2/v1/token`
-11. In Oracle Fusion Cloud HCM, ensure the integration user backing the application is granted the **Integration Specialist** or **HCM Integration** role so that issued tokens can access HCM REST resources
 
-For more information on creating a confidential application, refer to the [Oracle documentation on adding a confidential application](https://docs.oracle.com/en/cloud/paas/identity-cloud/uaids/add-confidential-application.html). For details on the token endpoint, refer to the [OAuth 2.0 token endpoint reference](https://docs.oracle.com/en/cloud/paas/identity-cloud/rest-api/op-oauth2-v1-token-post.html).
+For the grant types and scopes that Oracle supports for each API, refer to [Configure OAuth](https://docs.oracle.com/en/cloud/saas/human-resources/farws/configure_oauth.html). For more information on creating a confidential application, refer to the [Oracle documentation on adding a confidential application](https://docs.oracle.com/en/cloud/paas/identity-cloud/uaids/add-confidential-application.html). For details on the token endpoint, refer to the [OAuth 2.0 token endpoint reference](https://docs.oracle.com/en/cloud/paas/identity-cloud/rest-api/op-oauth2-v1-token-post.html).
 
 #### Configure the Connection
 
 - For **Token URL**, enter the Identity Domain token endpoint (e.g., `https://idcs-abc123.identity.oraclecloud.com/oauth2/v1/token`)
 - For **Client ID**, enter the Client ID from the confidential application
 - For **Client Secret**, enter the Client Secret from the confidential application
-- For **Scopes**, leave the default value `urn:opc:idm:__myscopes__` to grant access to all assigned Oracle HCM REST API resources, or enter a more restrictive scope that matches the resource configured on the confidential application
+- For **Scopes**, replace the default value with the scope added to the confidential application in step 6. Oracle [describes the default](https://docs.oracle.com/en/cloud/paas/identity-cloud/rest-api/OATOAuthClientWebApp.html), `urn:opc:idm:__myscopes__`, only in terms of Identity Cloud Service scopes
 - For **Server URL**, enter the Oracle HCM Cloud instance URL (e.g., `https://acme.fa.us2.oraclecloud.com`)
 
 This connection uses OAuth 2.0, a common authentication mechanism for integrations.
 Read about how OAuth 2.0 works [here](../oauth2.md).
 
-| Input         | Comments                                                                              | Default                  |
-| ------------- | ------------------------------------------------------------------------------------- | ------------------------ |
-| Token URL     | The OAuth 2.0 token URL from the Oracle Identity Domain.                              |                          |
-| Client ID     | The Client ID from the confidential application in Oracle Identity Domains.           |                          |
-| Client Secret | The Client Secret from the confidential application in Oracle Identity Domains.       |                          |
-| Scopes        | The OAuth 2.0 scopes. The default grants access to all Oracle HCM REST API resources. | urn:opc:idm:**myscopes** |
-| Server URL    | The Oracle HCM Cloud instance URL.                                                    |                          |
+| Input         | Comments                                                                                                                       | Default                  |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------ | ------------------------ |
+| Token URL     | The OAuth 2.0 token URL from the Oracle Identity Domain.                                                                       |                          |
+| Client ID     | The Client ID from the confidential application in Oracle Identity Domains.                                                    |                          |
+| Client Secret | The Client Secret from the confidential application in Oracle Identity Domains.                                                |                          |
+| Scopes        | The OAuth 2.0 scopes. Enter the scope configured on the confidential application. The default requests Identity Domain scopes. | urn:opc:idm:**myscopes** |
+| Server URL    | The Oracle HCM Cloud instance URL.                                                                                             |                          |
 
 ## Triggers
 
@@ -134,48 +132,48 @@ Retrieves existing and ongoing records in a selected Oracle HCM resource type. L
 
 Create a new absence entry in Oracle Fusion Cloud HCM.
 
-| Input               | Comments                                                                                                                                                             | Default |
-| ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
-| Connection          | The Oracle Fusion Cloud HCM connection to use.                                                                                                                       |         |
-| Person ID           | The person the absence belongs to (personId).                                                                                                                        |         |
-| Absence Type ID     | The identifier of the absence type (absenceTypeId).                                                                                                                  |         |
-| Legal Entity ID     | The employer/legal entity the absence is recorded against (legalEntityId).                                                                                           |         |
-| Absence Details     | Optional absence fields: includes Start Date, End Date, Duration, Unit of Measure, Absence Reason, Absence Status Code, and Comments.                                |         |
-| Start Date          | The absence start date, in YYYY-MM-DD format.                                                                                                                        |         |
-| End Date            | The absence end date, in YYYY-MM-DD format.                                                                                                                          |         |
-| Duration            | The total duration of the absence, in the specified unit of measure.                                                                                                 |         |
-| Unit of Measure     | The unit the duration is expressed in (e.g. DAYS or HOURS).                                                                                                          |         |
-| Absence Reason      | The reason for the absence.                                                                                                                                          |         |
-| Absence Status Code | The status of the absence entry. Defaults to SUBMITTED on the API.                                                                                                   |         |
-| Comments            | Free-text comments about the absence.                                                                                                                                |         |
-| Additional Fields   | Any additional request-body fields not covered above, including nested collections (e.g. addresses, attachments). Provided as JSON and merged into the request body. |         |
+| Input               | Comments                                                                                                                              | Default |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------- | ------- |
+| Connection          | The Oracle Fusion Cloud HCM connection to use.                                                                                        |         |
+| Person ID           | The person the absence belongs to (personId).                                                                                         |         |
+| Absence Type ID     | The identifier of the absence type (absenceTypeId).                                                                                   |         |
+| Legal Entity ID     | The employer/legal entity the absence is recorded against (legalEntityId).                                                            |         |
+| Absence Details     | Optional absence fields: includes Start Date, End Date, Duration, Unit of Measure, Absence Reason, Absence Status Code, and Comments. |         |
+| Start Date          | The absence start date, in YYYY-MM-DD format.                                                                                         |         |
+| End Date            | The absence end date, in YYYY-MM-DD format.                                                                                           |         |
+| Duration            | The total duration of the absence, in the specified unit of measure.                                                                  |         |
+| Unit of Measure     | The unit the duration is expressed in (e.g. DAYS or HOURS).                                                                           |         |
+| Absence Reason      | The reason for the absence.                                                                                                           |         |
+| Absence Status Code | The status of the absence entry. Defaults to SUBMITTED on the API.                                                                    |         |
+| Comments            | Free-text comments about the absence.                                                                                                 |         |
+| Additional Fields   | Any additional request-body fields not covered above. Provided as JSON and merged into the request body.                              |         |
 
 ### Create Location {#createlocation}
 
 Create a new work location in Oracle Fusion Cloud HCM.
 
-| Input                        | Comments                                                                                                                                                             | Default |
-| ---------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
-| Connection                   | The Oracle Fusion Cloud HCM connection to use.                                                                                                                       |         |
-| Location Code                | Unique code identifying the location within its set.                                                                                                                 |         |
-| Location Name                | The display name of the location shown to users.                                                                                                                     |         |
-| Effective Start Date         | The date the location becomes effective, in YYYY-MM-DD format.                                                                                                       |         |
-| Effective End Date           | The date the location stops being effective, in YYYY-MM-DD format.                                                                                                   |         |
-| Set Code                     | The code of the set the location belongs to.                                                                                                                         |         |
-| Set ID                       | The identifier of the set the location belongs to.                                                                                                                   |         |
-| Description                  | A description of the location.                                                                                                                                       |         |
-| Email Address                | The email address for the location.                                                                                                                                  |         |
-| Primary Address              | Street, city, state, postal code, country, address usage type, effective start and end dates, and location address usage ID.                                         |         |
-| Street Address               | The first line of the address.                                                                                                                                       |         |
-| City                         | The city of the address.                                                                                                                                             |         |
-| State/Province               | The state or region of the address.                                                                                                                                  |         |
-| Zip/Postal Code              | The postal code of the address.                                                                                                                                      |         |
-| Country                      | The country code of the address. Required by Oracle when adding an address.                                                                                          |         |
-| Address Usage Type           | The usage type of the address (e.g. MAIN). Required by Oracle when adding an address.                                                                                |         |
-| Address Effective Start Date | The date the address becomes effective, in YYYY-MM-DD format.                                                                                                        |         |
-| Address Effective End Date   | The date the address stops being effective, in YYYY-MM-DD format.                                                                                                    |         |
-| Location Address Usage ID    | The identifier of the location address usage. Required by Oracle when adding an address.                                                                             |         |
-| Additional Fields            | Any additional request-body fields not covered above, including nested collections (e.g. addresses, attachments). Provided as JSON and merged into the request body. |         |
+| Input                        | Comments                                                                                                                     | Default |
+| ---------------------------- | ---------------------------------------------------------------------------------------------------------------------------- | ------- |
+| Connection                   | The Oracle Fusion Cloud HCM connection to use.                                                                               |         |
+| Location Code                | Unique code identifying the location within its set.                                                                         |         |
+| Location Name                | The display name of the location shown to users.                                                                             |         |
+| Effective Start Date         | The date the location becomes effective, in YYYY-MM-DD format.                                                               |         |
+| Effective End Date           | The date the location stops being effective, in YYYY-MM-DD format.                                                           |         |
+| Set Code                     | The code of the set the location belongs to.                                                                                 |         |
+| Set ID                       | The identifier of the set the location belongs to.                                                                           |         |
+| Description                  | A description of the location.                                                                                               |         |
+| Email Address                | The email address for the location.                                                                                          |         |
+| Primary Address              | Street, city, state, postal code, country, address usage type, effective start and end dates, and location address usage ID. |         |
+| Street Address               | The first line of the address.                                                                                               |         |
+| City                         | The city of the address.                                                                                                     |         |
+| State/Province               | The state or region of the address.                                                                                          |         |
+| Zip/Postal Code              | The postal code of the address.                                                                                              |         |
+| Country                      | The country code of the address. Required by Oracle when adding an address.                                                  |         |
+| Address Usage Type           | The usage type of the address (e.g. MAIN). Required by Oracle when adding an address.                                        |         |
+| Address Effective Start Date | The date the address becomes effective, in YYYY-MM-DD format.                                                                |         |
+| Address Effective End Date   | The date the address stops being effective, in YYYY-MM-DD format.                                                            |         |
+| Location Address Usage ID    | The identifier of the location address usage. Required by Oracle when adding an address.                                     |         |
+| Additional Fields            | Any additional request-body fields not covered above. Provided as JSON and merged into the request body.                     |         |
 
 ### Create Worker {#createworker}
 
@@ -505,50 +503,50 @@ Send a raw HTTP request to Oracle Fusion Cloud HCM REST API.
 
 Update an existing absence entry in Oracle Fusion Cloud HCM.
 
-| Input               | Comments                                                                                                                                                             | Default |
-| ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
-| Connection          | The Oracle Fusion Cloud HCM connection to use.                                                                                                                       |         |
-| Absence Entry ID    | The unique numeric identifier for the Oracle HCM absence entry (AbsenceEntryId).                                                                                     |         |
-| Person ID           | The person the absence belongs to (personId).                                                                                                                        |         |
-| Absence Type ID     | The identifier of the absence type (absenceTypeId).                                                                                                                  |         |
-| Legal Entity ID     | The employer/legal entity the absence is recorded against (legalEntityId).                                                                                           |         |
-| Absence Details     | Optional absence fields: includes Start Date, End Date, Duration, Unit of Measure, Absence Reason, Absence Status Code, and Comments.                                |         |
-| Start Date          | The absence start date, in YYYY-MM-DD format.                                                                                                                        |         |
-| End Date            | The absence end date, in YYYY-MM-DD format.                                                                                                                          |         |
-| Duration            | The total duration of the absence, in the specified unit of measure.                                                                                                 |         |
-| Unit of Measure     | The unit the duration is expressed in (e.g. DAYS or HOURS).                                                                                                          |         |
-| Absence Reason      | The reason for the absence.                                                                                                                                          |         |
-| Absence Status Code | The status of the absence entry. Defaults to SUBMITTED on the API.                                                                                                   |         |
-| Comments            | Free-text comments about the absence.                                                                                                                                |         |
-| Additional Fields   | Any additional request-body fields not covered above, including nested collections (e.g. addresses, attachments). Provided as JSON and merged into the request body. |         |
+| Input               | Comments                                                                                                                              | Default |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------- | ------- |
+| Connection          | The Oracle Fusion Cloud HCM connection to use.                                                                                        |         |
+| Absence Entry ID    | The unique numeric identifier for the Oracle HCM absence entry (AbsenceEntryId).                                                      |         |
+| Person ID           | The person the absence belongs to (personId).                                                                                         |         |
+| Absence Type ID     | The identifier of the absence type (absenceTypeId).                                                                                   |         |
+| Legal Entity ID     | The employer/legal entity the absence is recorded against (legalEntityId).                                                            |         |
+| Absence Details     | Optional absence fields: includes Start Date, End Date, Duration, Unit of Measure, Absence Reason, Absence Status Code, and Comments. |         |
+| Start Date          | The absence start date, in YYYY-MM-DD format.                                                                                         |         |
+| End Date            | The absence end date, in YYYY-MM-DD format.                                                                                           |         |
+| Duration            | The total duration of the absence, in the specified unit of measure.                                                                  |         |
+| Unit of Measure     | The unit the duration is expressed in (e.g. DAYS or HOURS).                                                                           |         |
+| Absence Reason      | The reason for the absence.                                                                                                           |         |
+| Absence Status Code | The status of the absence entry. Defaults to SUBMITTED on the API.                                                                    |         |
+| Comments            | Free-text comments about the absence.                                                                                                 |         |
+| Additional Fields   | Any additional request-body fields not covered above. Provided as JSON and merged into the request body.                              |         |
 
 ### Update Location {#updatelocation}
 
 Update an existing work location in Oracle Fusion Cloud HCM.
 
-| Input                        | Comments                                                                                                                                                             | Default |
-| ---------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
-| Connection                   | The Oracle Fusion Cloud HCM connection to use.                                                                                                                       |         |
-| Location ID                  | The unique numeric identifier for the Oracle HCM location (LocationId).                                                                                              |         |
-| Location Code                | Unique code identifying the location within its set.                                                                                                                 |         |
-| Location Name                | The display name of the location shown to users.                                                                                                                     |         |
-| Effective Start Date         | The date the location becomes effective, in YYYY-MM-DD format.                                                                                                       |         |
-| Effective End Date           | The date the location stops being effective, in YYYY-MM-DD format.                                                                                                   |         |
-| Set Code                     | The code of the set the location belongs to.                                                                                                                         |         |
-| Set ID                       | The identifier of the set the location belongs to.                                                                                                                   |         |
-| Description                  | A description of the location.                                                                                                                                       |         |
-| Email Address                | The email address for the location.                                                                                                                                  |         |
-| Primary Address              | Street, city, state, postal code, country, address usage type, effective start and end dates, and location address usage ID.                                         |         |
-| Street Address               | The first line of the address.                                                                                                                                       |         |
-| City                         | The city of the address.                                                                                                                                             |         |
-| State/Province               | The state or region of the address.                                                                                                                                  |         |
-| Zip/Postal Code              | The postal code of the address.                                                                                                                                      |         |
-| Country                      | The country code of the address. Required by Oracle when adding an address.                                                                                          |         |
-| Address Usage Type           | The usage type of the address (e.g. MAIN). Required by Oracle when adding an address.                                                                                |         |
-| Address Effective Start Date | The date the address becomes effective, in YYYY-MM-DD format.                                                                                                        |         |
-| Address Effective End Date   | The date the address stops being effective, in YYYY-MM-DD format.                                                                                                    |         |
-| Location Address Usage ID    | The identifier of the location address usage. Required by Oracle when adding an address.                                                                             |         |
-| Additional Fields            | Any additional request-body fields not covered above, including nested collections (e.g. addresses, attachments). Provided as JSON and merged into the request body. |         |
+| Input                        | Comments                                                                                                                     | Default |
+| ---------------------------- | ---------------------------------------------------------------------------------------------------------------------------- | ------- |
+| Connection                   | The Oracle Fusion Cloud HCM connection to use.                                                                               |         |
+| Location ID                  | The unique numeric identifier for the Oracle HCM location (LocationId).                                                      |         |
+| Location Code                | Unique code identifying the location within its set.                                                                         |         |
+| Location Name                | The display name of the location shown to users.                                                                             |         |
+| Effective Start Date         | The date the location becomes effective, in YYYY-MM-DD format.                                                               |         |
+| Effective End Date           | The date the location stops being effective, in YYYY-MM-DD format.                                                           |         |
+| Set Code                     | The code of the set the location belongs to.                                                                                 |         |
+| Set ID                       | The identifier of the set the location belongs to.                                                                           |         |
+| Description                  | A description of the location.                                                                                               |         |
+| Email Address                | The email address for the location.                                                                                          |         |
+| Primary Address              | Street, city, state, postal code, country, address usage type, effective start and end dates, and location address usage ID. |         |
+| Street Address               | The first line of the address.                                                                                               |         |
+| City                         | The city of the address.                                                                                                     |         |
+| State/Province               | The state or region of the address.                                                                                          |         |
+| Zip/Postal Code              | The postal code of the address.                                                                                              |         |
+| Country                      | The country code of the address. Required by Oracle when adding an address.                                                  |         |
+| Address Usage Type           | The usage type of the address (e.g. MAIN). Required by Oracle when adding an address.                                        |         |
+| Address Effective Start Date | The date the address becomes effective, in YYYY-MM-DD format.                                                                |         |
+| Address Effective End Date   | The date the address stops being effective, in YYYY-MM-DD format.                                                            |         |
+| Location Address Usage ID    | The identifier of the location address usage. Required by Oracle when adding an address.                                     |         |
+| Additional Fields            | Any additional request-body fields not covered above. Provided as JSON and merged into the request body.                     |         |
 
 ### Update Worker {#updateworker}
 

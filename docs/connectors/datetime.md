@@ -50,7 +50,7 @@ Convert the given Date to a seconds/milliseconds Epoch.
 
 ### Convert Epoch Timestamp To Date {#convertfromepoch}
 
-Convert the given Epoch timestamp to a ISO String Date.
+Convert the given Epoch timestamp to an ISO String Date.
 
 | Input                      | Comments                                                                  | Default |
 | -------------------------- | ------------------------------------------------------------------------- | ------- |

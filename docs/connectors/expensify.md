@@ -65,7 +65,7 @@ Create expenses in a user’s account.
 | Connection       |                                                                             |          |
 | Type             | Specifies to the job that it has to create expenses.                        | expenses |
 | Employee Email   | The email address of the Expensify user whose account the job runs against. |          |
-| Transaction List | The transactions to add to the report.                                      |          |
+| Transaction List | The expenses to create.                                                     |          |
 
 ### Create Expense Rule {#createexpenserule}
 

@@ -270,14 +270,14 @@ Adds a follower to a product.
 
 Adds a new stage.
 
-| Input            | Comments                                                                    | Default |
-| ---------------- | --------------------------------------------------------------------------- | ------- |
-| Connection       | The Pipedrive connection to use.                                            |         |
-| Name             | A human-readable label that identifies the stage within a pipeline.         |         |
-| Pipeline ID      | The ID of the pipeline to add stage to.                                     |         |
-| Deal Probability | The success probability percentage of the deal.                             |         |
-| Rotten Flag      | Whether deals in this stage can become rotten                               | false   |
-| Rotten Days      | The number of days the deals not updated in this stage would become rotten. |         |
+| Input            | Comments                                                                      | Default |
+| ---------------- | ----------------------------------------------------------------------------- | ------- |
+| Connection       | The Pipedrive connection to use.                                              |         |
+| Name             | A human-readable label that identifies the stage within a pipeline.           |         |
+| Pipeline ID      | The ID of the pipeline to add the stage to.                                   |         |
+| Deal Probability | The success probability percentage of the deal.                               |         |
+| Rotten Flag      | Whether deals in this stage can become rotten                                 | false   |
+| Rotten Days      | The number of days after which deals not updated in this stage become rotten. |         |
 
 ### Create Webhook {#createwebhook}
 

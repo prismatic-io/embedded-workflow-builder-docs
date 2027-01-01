@@ -114,6 +114,10 @@ Or for RSA keys:
 
 Authenticates requests to Microsoft Graph API services.
 
+:::note[Build-Only Connection Available]
+If **Components** > **Microsoft SharePoint** > **Connections** lists a **Build Only** connection, it can be used for development, testing and proofs of concept without creating an OAuth app. It cannot be used in production or by customers, so complete the steps below before deploying.
+:::
+
 <Vimeo video="907604023" />
 
 The templated OAuth flow enables user authentication with SharePoint to access data on their behalf.
@@ -749,24 +753,24 @@ Move a File in a Drive.
 
 Send raw HTTP request to Microsoft SharePoint.
 
-| Input                   | Comments                                                                                                                                                                                                                                     | Default         |
-| ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------- |
-| Connection              | The Microsoft SharePoint connection to use.                                                                                                                                                                                                  |                 |
-| URL                     | Input the path only (/me/followedSites), The base URL is already included (https://graph.microsoft.com/v1.0). For example, to connect to https://graph.microsoft.com/v1.0/me/followedSites, only /me/followedSites is entered in this field. |                 |
-| Method                  | The HTTP method to use.                                                                                                                                                                                                                      |                 |
-| Data                    | The HTTP body payload to send to the URL.                                                                                                                                                                                                    |                 |
-| Form Data               | The Form Data to be sent as a multipart form upload.                                                                                                                                                                                         | <code>[]</code> |
-| File Data               | File Data to be sent as a multipart form upload.                                                                                                                                                                                             | <code>[]</code> |
-| File Data File Names    | File names to apply to the file data inputs. Keys must match the file data keys above.                                                                                                                                                       | <code>[]</code> |
-| Query Parameter         | A list of query parameters to send with the request. This is the portion at the end of the URL similar to ?key1=value1&key2=value2.                                                                                                          | <code>[]</code> |
-| Header                  | A list of headers to send with the request.                                                                                                                                                                                                  | <code>[]</code> |
-| Response Type           | The type of data you expect in the response. You can request json, text, or binary data.                                                                                                                                                     | json            |
-| Timeout                 | The maximum time that a client will await a response to its request                                                                                                                                                                          |                 |
-| Retry Delay (ms)        | The delay in milliseconds between retries. This is used when 'Use Exponential Backoff' is disabled.                                                                                                                                          | 0               |
-| Retry On All Errors     | If true, retries on all erroneous responses regardless of type. This is helpful when retrying after HTTP 429 or other 3xx or 4xx errors. Otherwise, only retries on HTTP 5xx and network errors.                                             | false           |
-| Max Retry Count         | The maximum number of retries to attempt. Specify 0 for no retries.                                                                                                                                                                          | 0               |
-| Use Exponential Backoff | Specifies whether to use a pre-defined exponential backoff strategy for retries. When enabled, 'Retry Delay (ms)' is ignored.                                                                                                                | false           |
-| Include Full Response   | When true, returns the response status and headers alongside the data, and the response body moves to data.data.                                                                                                                             | false           |
+| Input                   | Comments                                                                                                                                                                                                                                             | Default         |
+| ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------- |
+| Connection              | The Microsoft SharePoint connection to use.                                                                                                                                                                                                          |                 |
+| URL                     | Input the path only (`/me/followedSites`). The base URL is already included (`https://graph.microsoft.com/v1.0`). For example, to connect to `https://graph.microsoft.com/v1.0/me/followedSites`, only `/me/followedSites` is entered in this field. |                 |
+| Method                  | The HTTP method to use.                                                                                                                                                                                                                              |                 |
+| Data                    | The HTTP body payload to send to the URL.                                                                                                                                                                                                            |                 |
+| Form Data               | The Form Data to be sent as a multipart form upload.                                                                                                                                                                                                 | <code>[]</code> |
+| File Data               | File Data to be sent as a multipart form upload.                                                                                                                                                                                                     | <code>[]</code> |
+| File Data File Names    | File names to apply to the file data inputs. Keys must match the file data keys above.                                                                                                                                                               | <code>[]</code> |
+| Query Parameter         | A list of query parameters to send with the request. This is the portion at the end of the URL similar to ?key1=value1&key2=value2.                                                                                                                  | <code>[]</code> |
+| Header                  | A list of headers to send with the request.                                                                                                                                                                                                          | <code>[]</code> |
+| Response Type           | The type of data you expect in the response. You can request json, text, or binary data.                                                                                                                                                             | json            |
+| Timeout                 | The maximum time that a client will await a response to its request                                                                                                                                                                                  |                 |
+| Retry Delay (ms)        | The delay in milliseconds between retries. This is used when 'Use Exponential Backoff' is disabled.                                                                                                                                                  | 0               |
+| Retry On All Errors     | If true, retries on all erroneous responses regardless of type. This is helpful when retrying after HTTP 429 or other 3xx or 4xx errors. Otherwise, only retries on HTTP 5xx and network errors.                                                     | false           |
+| Max Retry Count         | The maximum number of retries to attempt. Specify 0 for no retries.                                                                                                                                                                                  | 0               |
+| Use Exponential Backoff | Specifies whether to use a pre-defined exponential backoff strategy for retries. When enabled, 'Retry Delay (ms)' is ignored.                                                                                                                        | false           |
+| Include Full Response   | When true, returns the response status and headers alongside the data, and the response body moves to data.data.                                                                                                                                     | false           |
 
 ### Rename Folder {#renamefolder}
 
@@ -790,6 +794,21 @@ Extend the expiration date of an existing SharePoint subscription.
 | Subscription ID | The unique identifier of the subscription to manage.                                                                                               |         |
 | Expiration Days | Number of days to extend the subscription (1-30). Renewals are capped at the Microsoft Graph maximum for SharePoint resources, just under 30 days. | 3       |
 
+### Search Files (Microsoft Search) {#searchfilesmicrosoftsearch}
+
+Search files by name and content with Microsoft Search, optionally limited to one SharePoint site. Unlike Search Items, it also matches names such as O'Brien. The returned total is an estimate and can change between requests.
+
+| Input      | Comments                                                                                                                                                                                                                                             | Default |
+| ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
+| Connection | The Microsoft SharePoint connection to use.                                                                                                                                                                                                          |         |
+| Query      | The KQL query string to search with. Matches file names and file content.                                                                                                                                                                            |         |
+| Fetch All  | When true, automatically fetches all pages of results using pagination.                                                                                                                                                                              | false   |
+| Pagination | Page-size and offset controls for paging through results.                                                                                                                                                                                            |         |
+| Size       | The number of results to return per page, up to 500. Leave empty for the Microsoft default of 25 (500 with Fetch All).                                                                                                                               |         |
+| From       | The zero-based index of the first result to return. With Fetch All, the search starts here.                                                                                                                                                          |         |
+| Site ID    | Provide the id of the site to limit the search to. Leave empty to search everything the connected user can access: with a delegated connection, that also includes the user's personal OneDrive items.                                               |         |
+| Region     | The geographic region of the data to search, such as NAM, EUR or APC. Required when the connection uses application permissions (client credentials or certificate); Microsoft rejects the request without it. Not needed for delegated connections. |         |
+
 ### Search Items {#searchitems}
 
 Search for items across all drives in a SharePoint site.
@@ -812,7 +831,7 @@ Search for items across all drives in a SharePoint site, returning each drive's 
 
 ### Update File {#updatefile}
 
-Update a file to the specified drive.
+Update a file in the specified drive.
 
 | Input      | Comments                                                                                              | Default |
 | ---------- | ----------------------------------------------------------------------------------------------------- | ------- |

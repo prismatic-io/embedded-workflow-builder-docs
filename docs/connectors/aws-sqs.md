@@ -89,7 +89,7 @@ Retrieves existing and ongoing messages for a specified Amazon SQS queue. Load h
 | AWS Region                | AWS provides services in multiple regions, like us-west-2 or eu-west-1.                                                                                                                                                                                               |            |
 | Dynamic Access Key ID     | Use this input to authenticate with AWS if you are using a dynamically-generated access key. Otherwise, use the connection to enter a static access key ID.                                                                                                           |            |
 | Dynamic Secret Access Key | Use this input to authenticate with AWS if you are using a dynamically-generated secret access key. Otherwise, use the connection to enter a static secret access key.                                                                                                |            |
-| Dynamic Session Token     | Use this input to authenticate with AWS if you are using a OPTIONAL dynamically-generated session token.                                                                                                                                                              |            |
+| Dynamic Session Token     | Use this input to authenticate with AWS if you are using a dynamically-generated session token.                                                                                                                                                                       |            |
 
 ## Actions
 
@@ -109,7 +109,7 @@ Create an Amazon SQS Dead Letter Queue
 | AWS Region                  | AWS provides services in multiple regions, like us-west-2 or eu-west-1.                                                                                                                                                                                                                         |                 |
 | Dynamic Access Key ID       | Use this input to authenticate with AWS if you are using a dynamically-generated access key. Otherwise, use the connection to enter a static access key ID.                                                                                                                                     |                 |
 | Dynamic Secret Access Key   | Use this input to authenticate with AWS if you are using a dynamically-generated secret access key. Otherwise, use the connection to enter a static secret access key.                                                                                                                          |                 |
-| Dynamic Session Token       | Use this input to authenticate with AWS if you are using a OPTIONAL dynamically-generated session token.                                                                                                                                                                                        |                 |
+| Dynamic Session Token       | Use this input to authenticate with AWS if you are using a dynamically-generated session token.                                                                                                                                                                                                 |                 |
 
 ### Create Queue {#createqueue}
 
@@ -125,7 +125,7 @@ Create an Amazon SQS Queue
 | AWS Region                  | AWS provides services in multiple regions, like us-west-2 or eu-west-1.                                                                                                          |                 |
 | Dynamic Access Key ID       | Use this input to authenticate with AWS if you are using a dynamically-generated access key. Otherwise, use the connection to enter a static access key ID.                      |                 |
 | Dynamic Secret Access Key   | Use this input to authenticate with AWS if you are using a dynamically-generated secret access key. Otherwise, use the connection to enter a static secret access key.           |                 |
-| Dynamic Session Token       | Use this input to authenticate with AWS if you are using a OPTIONAL dynamically-generated session token.                                                                         |                 |
+| Dynamic Session Token       | Use this input to authenticate with AWS if you are using a dynamically-generated session token.                                                                                  |                 |
 
 ### Delete Message {#deletemessage}
 
@@ -139,7 +139,7 @@ Delete a message from an Amazon SQS Queue
 | AWS Region                | AWS provides services in multiple regions, like us-west-2 or eu-west-1.                                                                                                                        |            |
 | Dynamic Access Key ID     | Use this input to authenticate with AWS if you are using a dynamically-generated access key. Otherwise, use the connection to enter a static access key ID.                                    |            |
 | Dynamic Secret Access Key | Use this input to authenticate with AWS if you are using a dynamically-generated secret access key. Otherwise, use the connection to enter a static secret access key.                         |            |
-| Dynamic Session Token     | Use this input to authenticate with AWS if you are using a OPTIONAL dynamically-generated session token.                                                                                       |            |
+| Dynamic Session Token     | Use this input to authenticate with AWS if you are using a dynamically-generated session token.                                                                                                |            |
 
 ### Delete Queue {#deletequeue}
 
@@ -152,7 +152,7 @@ Delete an Amazon SQS Queue
 | AWS Region                | AWS provides services in multiple regions, like us-west-2 or eu-west-1.                                                                                                |            |
 | Dynamic Access Key ID     | Use this input to authenticate with AWS if you are using a dynamically-generated access key. Otherwise, use the connection to enter a static access key ID.            |            |
 | Dynamic Secret Access Key | Use this input to authenticate with AWS if you are using a dynamically-generated secret access key. Otherwise, use the connection to enter a static secret access key. |            |
-| Dynamic Session Token     | Use this input to authenticate with AWS if you are using a OPTIONAL dynamically-generated session token.                                                               |            |
+| Dynamic Session Token     | Use this input to authenticate with AWS if you are using a dynamically-generated session token.                                                                        |            |
 
 ### Get a Queue's URL {#getqueueurl}
 
@@ -165,7 +165,7 @@ Get the URL of an Amazon SQS Queue given its name
 | AWS Region                | AWS provides services in multiple regions, like us-west-2 or eu-west-1.                                                                                                          |         |
 | Dynamic Access Key ID     | Use this input to authenticate with AWS if you are using a dynamically-generated access key. Otherwise, use the connection to enter a static access key ID.                      |         |
 | Dynamic Secret Access Key | Use this input to authenticate with AWS if you are using a dynamically-generated secret access key. Otherwise, use the connection to enter a static secret access key.           |         |
-| Dynamic Session Token     | Use this input to authenticate with AWS if you are using a OPTIONAL dynamically-generated session token.                                                                         |         |
+| Dynamic Session Token     | Use this input to authenticate with AWS if you are using a dynamically-generated session token.                                                                                  |         |
 
 ### List Queues {#listqueues}
 
@@ -173,15 +173,15 @@ Fetch a list of Amazon SQS Queues
 
 | Input                     | Comments                                                                                                                                                               | Default |
 | ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
-| Queue Prefix              | A string to use for filtering the list results. Only those queues whose name begins with the specified string are returned. <strong>Case-sensitive</strong>.           |         |
-| Max Results               | The maximum number of results to return. <strong>Must be between 1 and 1000</strong>.                                                                                  |         |
+| Queue Prefix              | A string to use for filtering the list results. Only those queues whose name begins with the specified string are returned. **Case-sensitive**.                        |         |
+| Max Results               | The maximum number of results to return. **Must be between 1 and 1000**.                                                                                               |         |
 | Next Token                | The next token to return.                                                                                                                                              |         |
 | Fetch All                 | Turn this On to fetch all results. It will ignore the Max Results and Next Token inputs.                                                                               | false   |
 | Connection                |                                                                                                                                                                        |         |
 | AWS Region                | AWS provides services in multiple regions, like us-west-2 or eu-west-1.                                                                                                |         |
 | Dynamic Access Key ID     | Use this input to authenticate with AWS if you are using a dynamically-generated access key. Otherwise, use the connection to enter a static access key ID.            |         |
 | Dynamic Secret Access Key | Use this input to authenticate with AWS if you are using a dynamically-generated secret access key. Otherwise, use the connection to enter a static secret access key. |         |
-| Dynamic Session Token     | Use this input to authenticate with AWS if you are using a OPTIONAL dynamically-generated session token.                                                               |         |
+| Dynamic Session Token     | Use this input to authenticate with AWS if you are using a dynamically-generated session token.                                                                        |         |
 
 ### Receive Messages {#receivemessages}
 
@@ -196,7 +196,7 @@ Receive messages from an Amazon SQS Queue
 | AWS Region                | AWS provides services in multiple regions, like us-west-2 or eu-west-1.                                                                                                                                                                                                                                  |            |
 | Dynamic Access Key ID     | Use this input to authenticate with AWS if you are using a dynamically-generated access key. Otherwise, use the connection to enter a static access key ID.                                                                                                                                              |            |
 | Dynamic Secret Access Key | Use this input to authenticate with AWS if you are using a dynamically-generated secret access key. Otherwise, use the connection to enter a static secret access key.                                                                                                                                   |            |
-| Dynamic Session Token     | Use this input to authenticate with AWS if you are using a OPTIONAL dynamically-generated session token.                                                                                                                                                                                                 |            |
+| Dynamic Session Token     | Use this input to authenticate with AWS if you are using a dynamically-generated session token.                                                                                                                                                                                                          |            |
 
 ### Send Message {#sendmessage}
 
@@ -214,4 +214,4 @@ Send a message to an Amazon SQS Queue
 | AWS Region                | AWS provides services in multiple regions, like us-west-2 or eu-west-1.                                                                                                                                                                                                                                                         |                 |
 | Dynamic Access Key ID     | Use this input to authenticate with AWS if you are using a dynamically-generated access key. Otherwise, use the connection to enter a static access key ID.                                                                                                                                                                     |                 |
 | Dynamic Secret Access Key | Use this input to authenticate with AWS if you are using a dynamically-generated secret access key. Otherwise, use the connection to enter a static secret access key.                                                                                                                                                          |                 |
-| Dynamic Session Token     | Use this input to authenticate with AWS if you are using a OPTIONAL dynamically-generated session token.                                                                                                                                                                                                                        |                 |
+| Dynamic Session Token     | Use this input to authenticate with AWS if you are using a dynamically-generated session token.                                                                                                                                                                                                                                 |                 |

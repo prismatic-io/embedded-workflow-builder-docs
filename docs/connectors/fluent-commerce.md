@@ -96,7 +96,7 @@ Create a new standard product
 | Product Type                    | The type of the product                                              | STANDARD |
 | Product Name                    | The name of the product (not required to be unique)                  |          |
 | Product Summary / Description   | A short description of the product, stored as the product's summary. |          |
-| Global Trade Item Number (GTIN) | The global trade number of the product                               |          |
+| Global Trade Item Number (GTIN) | The global trade item number of the product                          |          |
 | Price Currency                  | Type of currency the price is in (USD, YEN, GBP, etc)                |          |
 | Price Value                     | The price of the product (must be a floating-point number)           |          |
 

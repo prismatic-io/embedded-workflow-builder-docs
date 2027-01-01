@@ -18,7 +18,7 @@ Authenticate requests to Segment using an API Key.
 1. Log in to the Segment App, and choose the Workspace you want to generate a token for. Each Segment Workspace requires a separate token.
 2. Click **Settings** in the left menu to access Workspace Settings. Navigate to the **Access Management** tab, and click **Tokens**. This tab lists any existing tokens created for the Workspace.
 3. Click **+Create Token** , and follow the prompts to generate a new token. Be sure to select a Public API token.
-4. Enter the API key into the connection's configuration. the Subdomain will be the name of the Workspace.
+4. Enter the API key into the connection's configuration. The subdomain will be the name of the Workspace.
 
 | Input     | Comments                                   | Default |
 | --------- | ------------------------------------------ | ------- |
@@ -35,22 +35,22 @@ Connects a Source to a Warehouse.
 | ------------ | ------------------------------------- | ------- |
 | Connection   |                                       |         |
 | Region       | The region of the Segment API to use. | api     |
-| Warehouse ID | The id of the warehouse to retrieve.  |         |
+| Warehouse ID | The id of the warehouse to connect.   |         |
 | Source ID    | The Source ID to use.                 |         |
 
 ### Create Destination {#createdestination}
 
 Creates a new Destination.
 
-| Input       | Comments                                                                                                                                           | Default         |
-| ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------- | --------------- |
-| Connection  |                                                                                                                                                    |                 |
-| Region      | The region of the Segment API to use.                                                                                                              | api             |
-| Source ID   | The Source ID to use.                                                                                                                              |                 |
-| Metadata ID | The Warehouse metadata to use.                                                                                                                     |                 |
-| Name        | Defines the display name of the Destination.                                                                                                       |                 |
-| Enabled     | Whether this Destination should receive data.                                                                                                      |                 |
-| Settings    | An optional object that contains settings for the Destination based on the 'required' and 'advanced' settings present in the Destination metadata. | <code>[]</code> |
+| Input       | Comments                                                                                                                                                                                                   | Default         |
+| ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------- |
+| Connection  |                                                                                                                                                                                                            |                 |
+| Region      | The region of the Segment API to use.                                                                                                                                                                      | api             |
+| Source ID   | The Source ID to use.                                                                                                                                                                                      |                 |
+| Metadata ID | The Destination metadata to use.                                                                                                                                                                           |                 |
+| Name        | Defines the display name of the Destination.                                                                                                                                                               |                 |
+| Enabled     | Whether this Destination should receive data.                                                                                                                                                              |                 |
+| Settings    | An optional object that contains settings for the Destination based on the 'required' and 'advanced' settings present in the Destination metadata. Leave empty to create the Destination with no settings. | <code>[]</code> |
 
 ### Create Destination Subscription {#createdestinationsubscription}
 
@@ -93,7 +93,7 @@ Creates a new Source.
 | Region      | The region of the Segment API to use.                                                                                                                                                               | api             |
 | Slug        | The slug by which to identify the Source in the Segment app.                                                                                                                                        |                 |
 | Enabled     | Enable to allow this Source to send data. Defaults to true.                                                                                                                                         | true            |
-| Metadata ID | The Warehouse metadata to use.                                                                                                                                                                      |                 |
+| Metadata ID | The Source metadata to use.                                                                                                                                                                         |                 |
 | Settings    | A key-value object that contains instance-specific settings for a Warehouse. You can find the full list of Warehouse metadata and related settings information in the /catalog/warehouses endpoint. | <code>[]</code> |
 
 ### Create Transformation {#createtransformation}
@@ -169,11 +169,11 @@ Deletes an existing Source.
 
 Deletes a Transformation.
 
-| Input             | Comments                                  | Default |
-| ----------------- | ----------------------------------------- | ------- |
-| Connection        |                                           |         |
-| Region            | The region of the Segment API to use.     | api     |
-| Transformation ID | The id of the transformation to retrieve. |         |
+| Input             | Comments                                | Default |
+| ----------------- | --------------------------------------- | ------- |
+| Connection        |                                         |         |
+| Region            | The region of the Segment API to use.   | api     |
+| Transformation ID | The id of the transformation to delete. |         |
 
 ### Delete Users {#deleteuser}
 
@@ -193,7 +193,7 @@ Deletes an existing Warehouse.
 | ------------ | ------------------------------------- | ------- |
 | Connection   |                                       |         |
 | Region       | The region of the Segment API to use. | api     |
-| Warehouse ID | The id of the warehouse to retrieve.  |         |
+| Warehouse ID | The id of the warehouse to delete.    |         |
 
 ### Get Destination {#getdestination}
 
@@ -456,7 +456,7 @@ Send raw HTTP request to Segment
 | ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------- |
 | Connection              |                                                                                                                                                                                                                |                 |
 | Region                  | The region of the Segment API to use.                                                                                                                                                                          | api             |
-| URL                     | Input the path only (/employees), The base URL is already included (https://apí.segmentapis.com/). For example, to connect to https://apí.segmentapis.com/employees, only /employees is entered in this field. |                 |
+| URL                     | Input the path only (/employees). The base URL is already included (https://api.segmentapis.com/). For example, to connect to https://api.segmentapis.com/employees, only /employees is entered in this field. |                 |
 | Method                  | The HTTP method to use.                                                                                                                                                                                        |                 |
 | Data                    | The HTTP body payload to send to the URL.                                                                                                                                                                      |                 |
 | Form Data               | The Form Data to be sent as a multipart form upload.                                                                                                                                                           | <code>[]</code> |
@@ -475,25 +475,25 @@ Send raw HTTP request to Segment
 
 Disconnects a Source from a Warehouse.
 
-| Input        | Comments                              | Default |
-| ------------ | ------------------------------------- | ------- |
-| Connection   |                                       |         |
-| Region       | The region of the Segment API to use. | api     |
-| Warehouse ID | The id of the warehouse to retrieve.  |         |
-| Source ID    | The Source ID to use.                 |         |
+| Input        | Comments                                               | Default |
+| ------------ | ------------------------------------------------------ | ------- |
+| Connection   |                                                        |         |
+| Region       | The region of the Segment API to use.                  | api     |
+| Warehouse ID | The id of the warehouse to disconnect the source from. |         |
+| Source ID    | The Source ID to use.                                  |         |
 
 ### Update Destination {#updatedestination}
 
 Updates an existing Destination.
 
-| Input          | Comments                                                                                                                                           | Default         |
-| -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- | --------------- |
-| Connection     |                                                                                                                                                    |                 |
-| Region         | The region of the Segment API to use.                                                                                                              | api             |
-| Destination ID | The Destination ID to use.                                                                                                                         |                 |
-| Name           | Defines the display name of the Destination.                                                                                                       |                 |
-| Enabled        | Whether this Destination should receive data.                                                                                                      |                 |
-| Settings       | An optional object that contains settings for the Destination based on the 'required' and 'advanced' settings present in the Destination metadata. | <code>[]</code> |
+| Input          | Comments                                                                                                                                                                                     | Default         |
+| -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------- |
+| Connection     |                                                                                                                                                                                              |                 |
+| Region         | The region of the Segment API to use.                                                                                                                                                        | api             |
+| Destination ID | The Destination ID to use.                                                                                                                                                                   |                 |
+| Name           | Defines the display name of the Destination.                                                                                                                                                 |                 |
+| Enabled        | Whether this Destination should receive data.                                                                                                                                                |                 |
+| Settings       | An optional object that contains settings for the Destination based on the 'required' and 'advanced' settings present in the Destination metadata. Leave empty to keep the current settings. | <code>[]</code> |
 
 ### Update Destination Subscription {#updatedestinationsubscription}
 
@@ -547,7 +547,7 @@ Updates an existing Transformation.
 | ------------------------------ | ----------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Connection                     |                                                                                     |                                                                                                                                                             |
 | Region                         | The region of the Segment API to use.                                               | api                                                                                                                                                         |
-| Transformation ID              | The id of the transformation to retrieve.                                           |                                                                                                                                                             |
+| Transformation ID              | The id of the transformation to update.                                             |                                                                                                                                                             |
 | Name                           | The name of the Transformation.                                                     |                                                                                                                                                             |
 | Source ID                      | The Source ID to use.                                                               |                                                                                                                                                             |
 | Destination Metadata ID        | The Destination metadata ID to use.                                                 |                                                                                                                                                             |
@@ -566,7 +566,7 @@ Updates an existing Warehouse.
 | ------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------- |
 | Connection   |                                                                                                                                                                                                     |                 |
 | Region       | The region of the Segment API to use.                                                                                                                                                               | api             |
-| Warehouse ID | The id of the warehouse to retrieve.                                                                                                                                                                |                 |
+| Warehouse ID | The id of the warehouse to update.                                                                                                                                                                  |                 |
 | Settings     | A key-value object that contains instance-specific settings for a Warehouse. You can find the full list of Warehouse metadata and related settings information in the /catalog/warehouses endpoint. | <code>[]</code> |
 | Name         | An optional human-readable name to associate with this Warehouse.                                                                                                                                   |                 |
 | Enabled      | Enable to allow this Warehouse to receive data.                                                                                                                                                     |                 |

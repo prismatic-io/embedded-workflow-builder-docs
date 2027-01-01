@@ -6,18 +6,18 @@ description: Manage WooCommerce customers, orders, products, product categories,
 
 ![WooCommerce](./assets/woo-commerce.png#connector-icon)
 [WooCommerce](https://woocommerce.com/) is an open-source eCommerce plugin for WordPress.
-The **Woo Commerce** component allows you to interact with customers, products, and orders in your eCommerce wordpress site.
+The **WooCommerce** component allows you to interact with customers, products, and orders in your eCommerce WordPress site.
 
 ## Connections
 
 ### WooCommerce Basic Auth {#basic}
 
-Authenticate requests to Woo Commerce with values obtained from your wordpress site.
+Authenticate requests to WooCommerce with values obtained from your WordPress site.
 
-WooCommerce operates through your Wordpress site's built in API.
-To get started with WooCommerce, install the WooCommerce plugin on your Wordpress site.
+WooCommerce operates through your WordPress site's built-in API.
+To get started with WooCommerce, install the WooCommerce plugin on your WordPress site.
 
-Once installed, you will see a navigation item for the plugin in your [Wordpress Admin Dashboard](https://wordpress.com/log-in?redirect_to=https%3A%2F%2Fwordpress.com%2Fwp-admin%2F)
+Once installed, you will see a navigation item for the plugin in your [WordPress Admin Dashboard](https://wordpress.com/log-in?redirect_to=https%3A%2F%2Fwordpress.com%2Fwp-admin%2F).
 Under the settings tab, navigate to advanced and you will see a section on "page setup".
 Click into REST API, and you will be greeted with a screen to generate API keys.
 Add a new key and give it a description, make sure to take note of the **Consumer Key**, and the **Consumer Secret**.
@@ -32,7 +32,7 @@ For additional information regarding authentication, please refer to the [WooCom
 | --------------- | ------------------------------------------------------------- | ------- |
 | Consumer Key    |                                                               |         |
 | Consumer Secret |                                                               |         |
-| Domain          | Provide a string value for the domain of your wordpress site. |         |
+| Domain          | Provide a string value for the domain of your WordPress site. |         |
 
 ## Triggers
 
@@ -147,10 +147,10 @@ Create a refund on an existing order
 
 Delete the information and metadata of the given user
 
-| Input      | Comments                                                                         | Default |
-| ---------- | -------------------------------------------------------------------------------- | ------- |
-| Connection | The connection to be used.                                                       |         |
-| Customer   | Provide a unique identifier for the desired customer. This value should be an id |         |
+| Input      | Comments                                                                          | Default |
+| ---------- | --------------------------------------------------------------------------------- | ------- |
+| Connection | The connection to be used.                                                        |         |
+| Customer   | Provide a unique identifier for the desired customer. This value should be an ID. |         |
 
 ### Delete Order {#deleteorder}
 
@@ -193,32 +193,32 @@ Delete the information and metadata of a refund
 
 Returns the information and metadata of a Coupon Totals Report
 
-| Input      | Comments                                                                              | Default |
-| ---------- | ------------------------------------------------------------------------------------- | ------- |
-| Connection | The connection to be used.                                                            |         |
-| Period     | Provide a value for the sales period. Default is today's date.                        |         |
-| Start Date | Return sales for a specific start date, the date need to be in the YYYY-MM-DD format. |         |
-| End Date   | Return sales for a specific end date, the date need to be in the YYYY-MM-DD format.   |         |
+| Input      | Comments                                                                               | Default |
+| ---------- | -------------------------------------------------------------------------------------- | ------- |
+| Connection | The connection to be used.                                                             |         |
+| Period     | Provide a value for the sales period. Default is today's date.                         |         |
+| Start Date | Return sales for a specific start date, the date needs to be in the YYYY-MM-DD format. |         |
+| End Date   | Return sales for a specific end date, the date needs to be in the YYYY-MM-DD format.   |         |
 
 ### Get Customer {#getcustomer}
 
 Returns the information and metadata of the given user
 
-| Input      | Comments                                                                         | Default |
-| ---------- | -------------------------------------------------------------------------------- | ------- |
-| Connection | The connection to be used.                                                       |         |
-| Customer   | Provide a unique identifier for the desired customer. This value should be an id |         |
+| Input      | Comments                                                                          | Default |
+| ---------- | --------------------------------------------------------------------------------- | ------- |
+| Connection | The connection to be used.                                                        |         |
+| Customer   | Provide a unique identifier for the desired customer. This value should be an ID. |         |
 
 ### Get Customer Totals Report {#getcustomertotalsreport}
 
 Returns the information and metadata of a Customer Totals Report
 
-| Input      | Comments                                                                              | Default |
-| ---------- | ------------------------------------------------------------------------------------- | ------- |
-| Connection | The connection to be used.                                                            |         |
-| Period     | Provide a value for the sales period. Default is today's date.                        |         |
-| End Date   | Return sales for a specific end date, the date need to be in the YYYY-MM-DD format.   |         |
-| Start Date | Return sales for a specific start date, the date need to be in the YYYY-MM-DD format. |         |
+| Input      | Comments                                                                               | Default |
+| ---------- | -------------------------------------------------------------------------------------- | ------- |
+| Connection | The connection to be used.                                                             |         |
+| Period     | Provide a value for the sales period. Default is today's date.                         |         |
+| End Date   | Return sales for a specific end date, the date needs to be in the YYYY-MM-DD format.   |         |
+| Start Date | Return sales for a specific start date, the date needs to be in the YYYY-MM-DD format. |         |
 
 ### Get Order {#getorder}
 
@@ -231,7 +231,7 @@ Returns the information and metadata of an order
 
 ### Get Order Totals Report {#getordertotalsreport}
 
-Returns the information and metadata of a Order Totals Report
+Returns the information and metadata of an Order Totals Report
 
 | Input      | Comments                   | Default |
 | ---------- | -------------------------- | ------- |
@@ -285,23 +285,23 @@ Returns the information and metadata of a Review Totals Report
 
 Returns the information and metadata of a Sales Report
 
-| Input      | Comments                                                                              | Default |
-| ---------- | ------------------------------------------------------------------------------------- | ------- |
-| Connection | The connection to be used.                                                            |         |
-| Period     | Provide a value for the sales period. Default is today's date.                        |         |
-| Start Date | Return sales for a specific start date, the date need to be in the YYYY-MM-DD format. |         |
-| End Date   | Return sales for a specific end date, the date need to be in the YYYY-MM-DD format.   |         |
+| Input      | Comments                                                                               | Default |
+| ---------- | -------------------------------------------------------------------------------------- | ------- |
+| Connection | The connection to be used.                                                             |         |
+| Period     | Provide a value for the sales period. Default is today's date.                         |         |
+| Start Date | Return sales for a specific start date, the date needs to be in the YYYY-MM-DD format. |         |
+| End Date   | Return sales for a specific end date, the date needs to be in the YYYY-MM-DD format.   |         |
 
 ### Get Top Sellers Report {#gettopsellersreport}
 
 Returns the information and metadata of a Sales Report
 
-| Input      | Comments                                                                              | Default |
-| ---------- | ------------------------------------------------------------------------------------- | ------- |
-| Connection | The connection to be used.                                                            |         |
-| Period     | Provide a value for the sales period. Default is today's date.                        |         |
-| Start Date | Return sales for a specific start date, the date need to be in the YYYY-MM-DD format. |         |
-| End Date   | Return sales for a specific end date, the date need to be in the YYYY-MM-DD format.   |         |
+| Input      | Comments                                                                               | Default |
+| ---------- | -------------------------------------------------------------------------------------- | ------- |
+| Connection | The connection to be used.                                                             |         |
+| Period     | Provide a value for the sales period. Default is today's date.                         |         |
+| Start Date | Return sales for a specific start date, the date needs to be in the YYYY-MM-DD format. |         |
+| End Date   | Return sales for a specific end date, the date needs to be in the YYYY-MM-DD format.   |         |
 
 ### List Customers {#listcustomers}
 
@@ -407,7 +407,7 @@ Send raw HTTP request to WooCommerce
 | Input                   | Comments                                                                                                                                                                                                                  | Default         |
 | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------- |
 | Connection              | The connection to be used.                                                                                                                                                                                                |                 |
-| URL                     | Input the path only (/reports), The base URL is already included (https://{input_domain}/wp-json/wc/v3). For example, to connect to https://{input_domain}/wp-json/wc/v3/reports, only /reports is entered in this field. |                 |
+| URL                     | Input the path only (/reports). The base URL is already included (https://{input_domain}/wp-json/wc/v3). For example, to connect to https://{input_domain}/wp-json/wc/v3/reports, only /reports is entered in this field. |                 |
 | Method                  | The HTTP method to use.                                                                                                                                                                                                   |                 |
 | Data                    | The HTTP body payload to send to the URL.                                                                                                                                                                                 |                 |
 | Form Data               | The Form Data to be sent as a multipart form upload.                                                                                                                                                                      | <code>[]</code> |
@@ -426,28 +426,28 @@ Send raw HTTP request to WooCommerce
 
 Update an existing customer record
 
-| Input                | Comments                                                                         | Default |
-| -------------------- | -------------------------------------------------------------------------------- | ------- |
-| Connection           | The connection to be used.                                                       |         |
-| Customer             | Provide a unique identifier for the desired customer. This value should be an id |         |
-| Email Address        | Provide a valid email address.                                                   |         |
-| Phone                | Provide a string value for the phone number of the billing address.              |         |
-| Username             | Provide a string value for the username.                                         |         |
-| First Name           | Provide a string value for the first name.                                       |         |
-| Last Name            | Provide a string value for the last name.                                        |         |
-| Company              | Provide a string value for the company name.                                     |         |
-| Billing Address 1    | Provide a string value for the address 1 of the billing address.                 |         |
-| Billing Address 2    | Provide a string value for the address 2 of the billing address.                 |         |
-| Billing City         | Provide a string value for the city of the billing address.                      |         |
-| Billing State        | Provide a string value for the state of the billing address.                     |         |
-| Billing Postal Code  | Provide a string value for the postal code of the billing address.               |         |
-| Billing Country      | Provide a string value for the country of the billing address.                   |         |
-| Shipping Address 1   | Provide a string value for the address 1 of the shipping address.                |         |
-| Shipping Address 2   | Provide a string value for the address 2 of the shipping address.                |         |
-| Shipping City        | Provide a string value for the city of the billing address.                      |         |
-| Shipping State       | Provide a string value for the state of the billing address.                     |         |
-| Shipping Country     | Provide a string value for the country of the billing address.                   |         |
-| Shipping Postal Code | Provide a string value for the postal code of the billing address.               |         |
+| Input                | Comments                                                                          | Default |
+| -------------------- | --------------------------------------------------------------------------------- | ------- |
+| Connection           | The connection to be used.                                                        |         |
+| Customer             | Provide a unique identifier for the desired customer. This value should be an ID. |         |
+| Email Address        | Provide a valid email address.                                                    |         |
+| Phone                | Provide a string value for the phone number of the billing address.               |         |
+| Username             | Provide a string value for the username.                                          |         |
+| First Name           | Provide a string value for the first name.                                        |         |
+| Last Name            | Provide a string value for the last name.                                         |         |
+| Company              | Provide a string value for the company name.                                      |         |
+| Billing Address 1    | Provide a string value for the address 1 of the billing address.                  |         |
+| Billing Address 2    | Provide a string value for the address 2 of the billing address.                  |         |
+| Billing City         | Provide a string value for the city of the billing address.                       |         |
+| Billing State        | Provide a string value for the state of the billing address.                      |         |
+| Billing Postal Code  | Provide a string value for the postal code of the billing address.                |         |
+| Billing Country      | Provide a string value for the country of the billing address.                    |         |
+| Shipping Address 1   | Provide a string value for the address 1 of the shipping address.                 |         |
+| Shipping Address 2   | Provide a string value for the address 2 of the shipping address.                 |         |
+| Shipping City        | Provide a string value for the city of the billing address.                       |         |
+| Shipping State       | Provide a string value for the state of the billing address.                      |         |
+| Shipping Country     | Provide a string value for the country of the billing address.                    |         |
+| Shipping Postal Code | Provide a string value for the postal code of the billing address.                |         |
 
 ### Update Product {#updateproduct}
 

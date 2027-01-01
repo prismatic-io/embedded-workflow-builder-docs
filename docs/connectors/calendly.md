@@ -19,15 +19,15 @@ This component was built using the [Calendly API Documentation](https://develope
 
 Authenticate using OAuth 2.0.
 
-A Calendly Developer Account is required to create applications for OAuth. Refer to the following [guide](https://developer.calendly.com/create-a-developer-account) for more information.
+Use your Calendly account to [create an OAuth app](https://developer.calendly.com/docs/authentication/creating-an-oauth-app).
 
 #### Prerequisites
 
-- A Calendly Developer Account
+- A Calendly account
 
 #### Setup Steps
 
-1. Log in to the Calendly Developer Account and navigate to the [Apps Portal](https://developer.calendly.com/console/apps)
+1. Sign in to Calendly and select **Developer** from your profile menu. If that option is unavailable, open the [Apps Portal](https://developer.calendly.com/console/apps).
 2. Follow the steps and enter the following information:
    1. **Kind of app** - Web
    2. **Environment type** - Production or Sandbox. Separate apps will be needed for each environment.
@@ -449,7 +449,7 @@ Send raw HTTP request to Calendly.
 | Input                   | Comments                                                                                                                                                                                             | Default         |
 | ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------- |
 | Connection              | The Calendly connection to use.                                                                                                                                                                      |                 |
-| URL                     | Input the path only (/users/me), The base URL is already included (https://api.calendly.com). For example, to connect to https://api.calendly.com/users/me, only /users/me is entered in this field. |                 |
+| URL                     | Input the path only (/users/me). The base URL is already included (https://api.calendly.com). For example, to connect to https://api.calendly.com/users/me, only /users/me is entered in this field. |                 |
 | Method                  | The HTTP method to use.                                                                                                                                                                              |                 |
 | Data                    | The HTTP body payload to send to the URL.                                                                                                                                                            |                 |
 | Form Data               | The Form Data to be sent as a multipart form upload.                                                                                                                                                 | <code>[]</code> |

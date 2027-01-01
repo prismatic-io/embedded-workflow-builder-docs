@@ -16,7 +16,7 @@ API Key connection for Qlik
 
 [API keys](https://qlik.dev/authenticate/api-key/generate-your-first-api-key) must first be enabled by an Admin:
 
-1. Login to Qlik and navigate to Settings> API Keys and enable API keys
+1. Log in to Qlik and navigate to Settings> API Keys and enable API keys
 
 Developer privileges must be given to users to use API keys:
 
@@ -40,10 +40,10 @@ Allows a client application to use an OAuth flow to request user authorization.
 
 To set up [OAuth](https://qlik.dev/authenticate/oauth/) in Qlik:
 
-1. Login to Qlik and Navigate to Management Console > OAuth and select ‘Create New’
-2. Set ‘Web’ as the Client type and name the connection
-3. Enter `https://oauth2.%WHITE_LABEL_BASE_URL%/callback` to the ‘Add redirect URLs” field and select Add
-4. Select ‘Create’ Qlik will generate the client ID and client secret.
+1. Log in to Qlik and navigate to Management Console > OAuth and select `Create New`
+2. Set `Web` as the Client type and name the connection
+3. Enter `https://oauth2.%WHITE_LABEL_BASE_URL%/callback` to the `Add redirect URLs` field and select Add
+4. Select `Create`. Qlik will generate the client ID and client secret.
 5. Transfer these values to the connection's configuration.
 
 This connection uses OAuth 2.0, a common authentication mechanism for integrations.
@@ -52,10 +52,10 @@ Read about how OAuth 2.0 works [here](../oauth2.md).
 | Input         | Comments                                             | Default                                                |
 | ------------- | ---------------------------------------------------- | ------------------------------------------------------ |
 | Authorize URL | The OAuth 2.0 Authorization URL for Qlik             | https://<your-tenant>.us.qlikcloud.com/oauth/authorize |
-| Token URL     | The OAuth 2.0 Token URL for Sage                     | https://<your-tenant>.us.qlikcloud.com/oauth/token     |
-| Scopes        | Space separated OAuth 2.0 permission scopes for Sage | user_default online_access                             |
-| Client ID     | Client Identifier of your app for Sage               |                                                        |
-| Client Secret | Client Secret of your app for Sage                   |                                                        |
+| Token URL     | The OAuth 2.0 Token URL for Qlik                     | https://<your-tenant>.us.qlikcloud.com/oauth/token     |
+| Scopes        | Space separated OAuth 2.0 permission scopes for Qlik | user_default online_access                             |
+| Client ID     | Client Identifier of your app for Qlik               |                                                        |
+| Client Secret | Client Secret of your app for Qlik                   |                                                        |
 
 ## Triggers
 
@@ -77,13 +77,13 @@ Retrieves existing and ongoing records from Qlik. Load history once, check for c
 
 Save a new data asset.
 
-| Input          | Comments                                      | Default                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| -------------- | --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Connection     |                                               |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| App ID         | The ID of the app you would like to retrieve. |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| App Type       | Type of the application                       |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| Technical Name | Technical name of the application             |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| Data Asset     | The data asset to create or update.           | <code>{<br /> "name": "string",<br /> "tags": [],<br /> "appId": "string",<br /> "ownerId": "string",<br /> "spaceId": "string",<br /> "version": 0,<br /> "tenantId": "string",<br /> "createdBy": "string",<br /> "properties": {},<br /> "createdTime": "2023-10-12T17:32:07.820Z",<br /> "description": "string",<br /> "dataStoreInfo": {<br /> "id": "string",<br /> "name": "string",<br /> "type": "string"<br /> },<br /> "lastModifiedBy": "string",<br /> "lastModifiedTime": "2023-10-12T17:32:07.820Z",<br /> "technicalDescription": "string"<br />}</code> |
+| Input          | Comments                                            | Default                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| -------------- | --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Connection     |                                                     |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| App ID         | The ID of the app to associate with the data asset. |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| App Type       | Type of the application                             |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| Technical Name | Technical name of the application                   |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| Data Asset     | The data asset to create or update.                 | <code>{<br /> "name": "string",<br /> "tags": [],<br /> "appId": "string",<br /> "ownerId": "string",<br /> "spaceId": "string",<br /> "version": 0,<br /> "tenantId": "string",<br /> "createdBy": "string",<br /> "properties": {},<br /> "createdTime": "2023-10-12T17:32:07.820Z",<br /> "description": "string",<br /> "dataStoreInfo": {<br /> "id": "string",<br /> "name": "string",<br /> "type": "string"<br /> },<br /> "lastModifiedBy": "string",<br /> "lastModifiedTime": "2023-10-12T17:32:07.820Z",<br /> "technicalDescription": "string"<br />}</code> |
 
 ### Create Data Store {#createdatastore}
 
@@ -151,10 +151,10 @@ Batch delete data assets by IDs.
 
 Deletes a specific Data File.
 
-| Input        | Comments                                            | Default |
-| ------------ | --------------------------------------------------- | ------- |
-| Connection   |                                                     |         |
-| Data File ID | The id of the data file you would like to retrieve. |         |
+| Input        | Comments                                          | Default |
+| ------------ | ------------------------------------------------- | ------- |
+| Connection   |                                                   |         |
+| Data File ID | The id of the data file you would like to delete. |         |
 
 ### Delete Data Set {#deletedataset}
 
@@ -206,11 +206,11 @@ Retrieves information for a specific app.
 
 Get data asset by ID.
 
-| Input          | Comments                                           | Default         |
-| -------------- | -------------------------------------------------- | --------------- |
-| Connection     |                                                    |                 |
-| Data Assets ID | The ID of the data set you would like to retrieve. |                 |
-| Projections    | Fields name to return in the response.             | <code>[]</code> |
+| Input          | Comments                                             | Default         |
+| -------------- | ---------------------------------------------------- | --------------- |
+| Connection     |                                                      |                 |
+| Data Assets ID | The ID of the data asset you would like to retrieve. |                 |
+| Projections    | Field names to return in the response.               | <code>[]</code> |
 
 ### Get Data File {#getdatafile}
 
@@ -229,7 +229,7 @@ Get data set by ID.
 | ----------- | -------------------------------------------------- | --------------- |
 | Connection  |                                                    |                 |
 | Data Set ID | The ID of the data set you would like to retrieve. |                 |
-| Projections | Fields name to return in the response.             | <code>[]</code> |
+| Projections | Field names to return in the response.             | <code>[]</code> |
 
 ### Get Data Store {#getdatastore}
 
@@ -281,35 +281,35 @@ Get all data files.
 
 Get all data stores.
 
-| Input       | Comments                                                                                            | Default         |
-| ----------- | --------------------------------------------------------------------------------------------------- | --------------- |
-| Connection  |                                                                                                     |                 |
-| Limit       | If present, the maximum number of data files to return.                                             | 20              |
-| Page        | If present, the cursor that starts the page of data that is returned.                               |                 |
-| Projections | Fields name to return in the response.                                                              | <code>[]</code> |
-| Sort        | Comma-separated fields and field start with '-' character sorts the result set in descending order. | <code>[]</code> |
+| Input       | Comments                                                                                       | Default         |
+| ----------- | ---------------------------------------------------------------------------------------------- | --------------- |
+| Connection  |                                                                                                |                 |
+| Limit       | If present, the maximum number of data files to return.                                        | 20              |
+| Page        | If present, the cursor that starts the page of data that is returned.                          |                 |
+| Projections | Field names to return in the response.                                                         | <code>[]</code> |
+| Sort        | Comma-separated fields; a field that starts with '-' sorts the result set in descending order. | <code>[]</code> |
 
 ### List Spaces {#listspaces}
 
 Get all Spaces.
 
-| Input        | Comments                                                                                            | Default         |
-| ------------ | --------------------------------------------------------------------------------------------------- | --------------- |
-| Connection   |                                                                                                     |                 |
-| Limit        | If present, the maximum number of data files to return.                                             | 20              |
-| Sort         | Comma-separated fields and field start with '-' character sorts the result set in descending order. | <code>[]</code> |
-| Query Params | A list of params to send with the request.                                                          | <code>[]</code> |
+| Input        | Comments                                                                                       | Default         |
+| ------------ | ---------------------------------------------------------------------------------------------- | --------------- |
+| Connection   |                                                                                                |                 |
+| Limit        | If present, the maximum number of data files to return.                                        | 20              |
+| Sort         | Comma-separated fields; a field that starts with '-' sorts the result set in descending order. | <code>[]</code> |
+| Query Params | A list of params to send with the request.                                                     | <code>[]</code> |
 
 ### List Users {#listusers}
 
 Get all Users.
 
-| Input        | Comments                                                                                            | Default         |
-| ------------ | --------------------------------------------------------------------------------------------------- | --------------- |
-| Connection   |                                                                                                     |                 |
-| Limit        | If present, the maximum number of data files to return.                                             | 20              |
-| Sort         | Comma-separated fields and field start with '-' character sorts the result set in descending order. | <code>[]</code> |
-| Query Params | A list of params to send with the request.                                                          | <code>[]</code> |
+| Input        | Comments                                                                                       | Default         |
+| ------------ | ---------------------------------------------------------------------------------------------- | --------------- |
+| Connection   |                                                                                                |                 |
+| Limit        | If present, the maximum number of data files to return.                                        | 20              |
+| Sort         | Comma-separated fields; a field that starts with '-' sorts the result set in descending order. | <code>[]</code> |
+| Query Params | A list of params to send with the request.                                                     | <code>[]</code> |
 
 ### Raw Request {#rawrequest}
 
@@ -318,7 +318,7 @@ Send raw HTTP request to Qlik
 | Input                   | Comments                                                                                                                                                                                                                                | Default         |
 | ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------- |
 | Connection              |                                                                                                                                                                                                                                         |                 |
-| URL                     | Input the path only (/employees), The base URL is already included (https://{tenant}.us.qlikcloud.com/api/v1). For example, to connect to https://{tenant}.us.qlikcloud.com/api/v1/employees, only /employees is entered in this field. |                 |
+| URL                     | Input the path only (/employees). The base URL is already included (https://{tenant}.us.qlikcloud.com/api/v1). For example, to connect to https://{tenant}.us.qlikcloud.com/api/v1/employees, only /employees is entered in this field. |                 |
 | Method                  | The HTTP method to use.                                                                                                                                                                                                                 |                 |
 | Data                    | The HTTP body payload to send to the URL.                                                                                                                                                                                               |                 |
 | Form Data               | The Form Data to be sent as a multipart form upload.                                                                                                                                                                                    | <code>[]</code> |
@@ -337,14 +337,14 @@ Send raw HTTP request to Qlik
 
 Update data asset by ID.
 
-| Input          | Comments                                           | Default                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| -------------- | -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Connection     |                                                    |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| Data Assets ID | The ID of the data set you would like to retrieve. |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| App ID         | The ID of the app you would like to retrieve.      |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| App Type       | Type of the application                            |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| Technical Name | Technical name of the application                  |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| Data Asset     | The data asset to create or update.                | <code>{<br /> "name": "string",<br /> "tags": [],<br /> "appId": "string",<br /> "ownerId": "string",<br /> "spaceId": "string",<br /> "version": 0,<br /> "tenantId": "string",<br /> "createdBy": "string",<br /> "properties": {},<br /> "createdTime": "2023-10-12T17:32:07.820Z",<br /> "description": "string",<br /> "dataStoreInfo": {<br /> "id": "string",<br /> "name": "string",<br /> "type": "string"<br /> },<br /> "lastModifiedBy": "string",<br /> "lastModifiedTime": "2023-10-12T17:32:07.820Z",<br /> "technicalDescription": "string"<br />}</code> |
+| Input          | Comments                                             | Default                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| -------------- | ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Connection     |                                                      |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| Data Assets ID | The ID of the data asset you would like to retrieve. |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| App ID         | The ID of the app you would like to retrieve.        |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| App Type       | Type of the application                              |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| Technical Name | Technical name of the application                    |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| Data Asset     | The data asset to create or update.                  | <code>{<br /> "name": "string",<br /> "tags": [],<br /> "appId": "string",<br /> "ownerId": "string",<br /> "spaceId": "string",<br /> "version": 0,<br /> "tenantId": "string",<br /> "createdBy": "string",<br /> "properties": {},<br /> "createdTime": "2023-10-12T17:32:07.820Z",<br /> "description": "string",<br /> "dataStoreInfo": {<br /> "id": "string",<br /> "name": "string",<br /> "type": "string"<br /> },<br /> "lastModifiedBy": "string",<br /> "lastModifiedTime": "2023-10-12T17:32:07.820Z",<br /> "technicalDescription": "string"<br />}</code> |
 
 ### Update Data Set {#updatedataset}
 
@@ -372,7 +372,7 @@ Updates the information for a specific Data Store.
 | Technical Name | Technical name of the data store                     |                                                                                                                                                                                                                                                                                                                                                                                                                                           |
 | Data Store     | The data store to create or update.                  | <code>{<br /> "name": "string",<br /> "tags": [],<br /> "ownerId": "string",<br /> "spaceId": "string",<br /> "version": 0,<br /> "tenantId": "string",<br /> "createdBy": "string",<br /> "properties": {},<br /> "createdTime": "2023-10-12T19:55:20.881Z",<br /> "description": "string",<br /> "lastModifiedBy": "string",<br /> "lastModifiedTime": "2023-10-12T19:55:20.881Z",<br /> "technicalDescription": "string"<br />}</code> |
 
-### Updates Space {#updatespace}
+### Update Space {#updatespace}
 
 Updates a space.
 

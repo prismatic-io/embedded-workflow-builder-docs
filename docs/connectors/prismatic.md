@@ -115,7 +115,7 @@ List all customers in an organization
 | Description Contains | Filter for objects where description contains the specified value (case insensitive).        |         |
 | Label Contains       | Filter for objects where labels contains the specified value (case insensitive).             |         |
 | Last                 | A non-negative integer that specifies to return at most last edges before the before cursor. |         |
-| Name Contains        | A non-negative integer that specifies to return at most last edges before the before cursor. |         |
+| Name Contains        | Filter for objects where name contains the specified value (case insensitive).               |         |
 | Name Starts With     | Provide a value for the start of the customer name                                           |         |
 
 ### List Flows {#listflows}
@@ -143,12 +143,12 @@ List all instances
 | Customer External Id | Provide the customer external Id.                                                            |         |
 | Description          | Provide a string value for the description.                                                  |         |
 | Description Contains | Filter for objects where description contains the specified value (case insensitive).        |         |
-| Enabled              | Filter for objects where description contains the specified value (case insensitive).        | true    |
+| Enabled              | Filter for objects where enabled matches the specified value.                                | true    |
 | First                | A non-negative integer that specifies to return at most first edges after the after cursor.  |         |
 | Integration          | Provide an identifier for the integration. This value should be an id.                       |         |
 | Label Contains       | Filter for objects where labels contains the specified value (case insensitive).             |         |
 | Last                 | A non-negative integer that specifies to return at most last edges before the before cursor. |         |
-| Name Contains        | A non-negative integer that specifies to return at most last edges before the before cursor. |         |
+| Name Contains        | Filter for objects where name contains the specified value (case insensitive).               |         |
 | Needs Deploy         | Filter for objects where needsDeploy matches the specified value.                            | false   |
 
 ### List Integrations {#listintegrations}
@@ -174,7 +174,7 @@ List all available integrations
 | Last                    | A non-negative integer that specifies to return at most last edges before the before cursor. |         |
 | Marketplace             | Returns only the version of Integrations either deployed or available in the Marketplace     | false   |
 | Marketplace Config      | Return only integrations sharing the provided marketplace config                             |         |
-| Name Contains           | A non-negative integer that specifies to return at most last edges before the before cursor. |         |
+| Name Contains           | Filter for objects where name contains the specified value (case insensitive).               |         |
 | Version Is Available    | Filter for objects where versionIsAvailable matches the specified value.                     | true    |
 | Version Number          | Provide an integer value to filter by version number.                                        |         |
 | Version Sequence Id     | Return only integrations sharing the provided version sequence id.                           |         |

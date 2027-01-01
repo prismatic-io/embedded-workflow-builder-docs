@@ -10,7 +10,7 @@ This component allows you to publish messages to topics, manage subscriptions, c
 
 ## API Documentation
 
-This component is built using the [AWS SNS API](https://docs.aws.amazon.com/sns/latest/api/welcome.html).
+This component is built using the [AWS SNS API](https://docs.aws.amazon.com/sns/latest/api/Welcome.html).
 
 ## Connections
 

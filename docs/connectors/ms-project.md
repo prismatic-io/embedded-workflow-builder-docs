@@ -39,8 +39,8 @@ To move an integration from this component to the **Microsoft Planner** componen
 | **Delete Draft Task**                                                                                                      | **Delete Task**                                                                      |
 | **Create Draft Assignment**, **List Assignments**, **Get Assignment**, **List Draft Assignments**                          | **Assign Task**, **List Tasks for User**                                             |
 | **Checkout Project**, **Verify Draft**, **Publish Draft Project**, **Check In Draft Project**                              | No equivalent; Planner applies changes immediately                                   |
-| **Submit Product To Workflow**                                                                                             | No equivalent                                                                        |
-| **list Project Resources**, **Get Project Resource**, **list Draft Project Resources**, **Create Draft Project Resources** | No equivalent; Planner assigns tasks to Microsoft 365 users                          |
+| **Submit Project To Workflow**                                                                                             | No equivalent                                                                        |
+| **List Project Resources**, **Get Project Resource**, **List Draft Project Resources**, **Create Draft Project Resources** | No equivalent; Planner assigns tasks to Microsoft 365 users                          |
 | **New and Updated Projects**                                                                                               | **New Tasks**                                                                        |
 | **Raw Request**                                                                                                            | **Raw Request**, against the Microsoft Graph API                                     |
 
@@ -62,13 +62,13 @@ To create an new Microsoft Project App Registration:
 
 2. From the App menu navigate to **Certificates & Secrets** for the app and add a new **Client Secret**. Save the **Value** for the **Client Secret** in the connection configuration.
 
-3. Navigate to the **Overview** page save the value listed as the **Application (client) ID**. This will be your **Client ID** for the connection configuration.
+3. Navigate to the **Overview** page and save the value listed as the **Application (client) ID**. This will be your **Client ID** for the connection configuration.
 
-4. Navigate to **API Permissions** and select **Add Permission**, select the square labeled **Sharepoint**, and then **Delegated permissions**. Under the **Project** section select **Project.Read, Project.Write** in addition to any other permissions that will be required by your integration. You can use `ProjectWebApp.FullControl` to get started building and choose a more refined set at a later time.
+4. Navigate to **API Permissions** and select **Add Permission**, select the square labeled **SharePoint**, and then **Delegated permissions**. Under the **Project** section select **Project.Read, Project.Write** in addition to any other permissions that will be required by your integration. You can use `ProjectWebApp.FullControl` to get started building and choose a more refined set at a later time.
 
-5. Finally, to retrieve the **Project Web App Site** value (also referred to as the **PWA site**). This can be found by navigating to [Microsoft Project 365](https://project.microsoft.com/), clicking the gear settings icon in the top right, and clicking on "PWA Site". You will need to copy the value from the `https://` protocol through to the first slash (do _not_ include the trailing slash or the path portion).
+5. Finally, retrieve the **Project Web App Site** value (also referred to as the **PWA site**). This can be found by navigating to [Microsoft Project 365](https://project.microsoft.com/), clicking the gear settings icon in the top right, and clicking on "PWA Site". You will need to copy the value from the `https://` protocol through to the first slash (do _not_ include the trailing slash or the path portion).
 
-6. Additionally, Depending on your PWA site's configuration, user's attempting to authenticate may need to be added as members of the site before authentication.
+6. Additionally, depending on your PWA site's configuration, users attempting to authenticate may need to be added as members of the site before authentication.
 
 To configure the OAuth 2.0 connection:
 
@@ -80,7 +80,7 @@ To configure the OAuth 2.0 connection:
 - Replace `<pwaSite>` in the **Token URL** with the **PWA Site** value.
 - Use the same **PWA Site** value for that field.
 
-Save your integration and you should be able to authenticate a user through MS Project Online with Auth 2.0.
+Save your integration and you should be able to authenticate a user through MS Project Online with OAuth 2.0.
 
 #### App Verification and Admin Consent
 
@@ -134,7 +134,7 @@ Read about how OAuth 2.0 works [here](../oauth2.md).
 | Token URL     | The OAuth 2.0 Token URL for Microsoft Project; replace `<pwaSite>` with the protocol and domain of the PWA Site. Example: https://example.sharepoint.com |                                                           |
 | Client ID     | This value is obtained by creating a new app in Active Directory with the same tenant as your user with a Microsoft Project license                      |                                                           |
 | Client Secret | This value can be generated inside your Active Directory application.                                                                                    |                                                           |
-| PWA Site      | The Project Web App Sharepoint Site domain. This is the same value that is supplied for the resource argument of the Token URL.                          |                                                           |
+| PWA Site      | The Project Web App SharePoint Site domain. This is the same value that is supplied for the resource argument of the Token URL.                          |                                                           |
 
 ## Triggers
 
@@ -171,17 +171,17 @@ Mark an existing project's status as 'Checked Out'
 
 ### Create Draft Assignment {#createdraftassignment}
 
-Create a new assignment in a given draft product
+Create a new assignment in a given draft project
 
-| Input                 | Comments                                                              | Default |
-| --------------------- | --------------------------------------------------------------------- | ------- |
-| Connection            |                                                                       |         |
-| Project GUID          | Provide a string value for the GUID                                   |         |
-| Draft Task Id         | Provide a unique identifier for the draft task.                       |         |
-| Resource Id           | Provide the unique identifier for the resource.                       |         |
-| Assignment Start Date | Provide a valid date time value for the start date of the assignment  |         |
-| Finish Date           | Provide a valid date time value for the finish date of the assignment |         |
-| Notes                 | Provide a string value for notes.                                     |         |
+| Input                  | Comments                                                              | Default |
+| ---------------------- | --------------------------------------------------------------------- | ------- |
+| Connection             |                                                                       |         |
+| Project GUID           | Provide a string value for the GUID                                   |         |
+| Draft Task Id          | Provide a unique identifier for the draft task.                       |         |
+| Resource Id            | Provide the unique identifier for the resource.                       |         |
+| Assignment Start Date  | Provide a valid date time value for the start date of the assignment  |         |
+| Assignment Finish Date | Provide a valid date time value for the finish date of the assignment |         |
+| Notes                  | Provide a string value for notes.                                     |         |
 
 ### Create Draft Project Resources {#createdraftprojectresources}
 
@@ -308,7 +308,7 @@ List all the assignments in a given draft project
 | Connection   |                                     |         |
 | Project GUID | Provide a string value for the GUID |         |
 
-### list Draft Project Resources {#listdraftprojectresources}
+### List Draft Project Resources {#listdraftprojectresources}
 
 List all resources in a draft project
 
@@ -330,7 +330,7 @@ List all tasks in a draft project
 | Page Size    | Provide an integer value for the maximum results returned per page when paginating results. |         |
 | Page Number  | Provide an integer value for which page to return when paginating results.                  |         |
 
-### list Project Resources {#listprojectresources}
+### List Project Resources {#listprojectresources}
 
 List all resources in an existing project
 
@@ -341,7 +341,7 @@ List all resources in an existing project
 
 ### List Projects {#listprojects}
 
-List all the projects in a given sharepoint site
+List all the projects in a given SharePoint site
 
 | Input        | Comments                                                                                    | Default |
 | ------------ | ------------------------------------------------------------------------------------------- | ------- |
@@ -401,7 +401,7 @@ Remove the contents and metadata of an existing project by Id
 | Connection   |                                     |         |
 | Project GUID | Provide a string value for the GUID |         |
 
-### Submit Product To Workflow {#submitproject}
+### Submit Project To Workflow {#submitproject}
 
 Submit an existing project to a given workflow
 
